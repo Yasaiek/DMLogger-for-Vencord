@@ -92,5 +92,9 @@
  "site.bug": "Report a bug",
  "site.mockNote": "This is how it looks in Discord 👀 – the plugin's real look and texts. Click “show full versions” or the 📄 icon by the message box.",
  "site.looksT": "🎨 Your style",
- "site.looksD": "6 themes, 4 ways to show edits, 4 ways to show deleted messages and animations you can switch off – all in the plugin's settings. Click around, the preview changes live."
+ "site.looksD": "6 themes, 4 ways to show edits, 4 ways to show deleted messages and animations you can switch off – all in the plugin's settings. Click around, the preview changes live.",
+ "site.pvT": "Preview",
+ "site.pvFast": "⚡ Show the result at once",
+ "site.pvTyping": "💬 Play the conversation",
+ "site.pvReplay": "↻ Again"
 }

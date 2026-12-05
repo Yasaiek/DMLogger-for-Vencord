@@ -92,5 +92,9 @@
  "site.bug": "Segnala un bug",
  "site.mockNote": "Ecco come appare in Discord 👀 – aspetto e testi reali del plugin. Clicca «mostra versioni complete» o l'icona 📄 accanto alla casella.",
  "site.looksT": "🎨 Il tuo stile",
- "site.looksD": "6 temi, 4 modi di mostrare le modifiche, 4 stili per gli eliminati e animazioni disattivabili – tutto nelle impostazioni del plugin. Clicca, l'anteprima cambia dal vivo."
+ "site.looksD": "6 temi, 4 modi di mostrare le modifiche, 4 stili per gli eliminati e animazioni disattivabili – tutto nelle impostazioni del plugin. Clicca, l'anteprima cambia dal vivo.",
+ "site.pvT": "Anteprima",
+ "site.pvFast": "⚡ Mostra subito il risultato",
+ "site.pvTyping": "💬 Riproduci la conversazione",
+ "site.pvReplay": "↻ Di nuovo"
 }

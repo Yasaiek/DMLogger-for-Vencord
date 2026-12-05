@@ -169,17 +169,20 @@ footer { padding: 70px 0 40px; text-align: center; color: var(--dim); font-size:
 <script>
 const LANGS = { en: "English", pl: "Polski", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", pt: "Português", ru: "Русский", uk: "Українська", tr: "Türkçe", ja: "日本語", zh: "简体中文" };
 // style switcher: the plugin's own option names, the preview reloads with the chosen look
-let PI = {}, LOOK = { theme: "discord", edit: "below", del: "badge", anim: "subtle" };
+let PI = {}, LOOK = { theme: "discord", edit: "below", del: "badge", anim: "subtle" }, FAST = "1";
 const LOOK_OPTS = [["theme", "sTheme", "th_", ["discord", "cyber", "anime", "terminal", "vapor", "minimal"]], ["edit", "sLayout", "ly_", ["below", "inline", "compact", "minimal"]],
   ["del", "sDelLayout", "dl_", ["badge", "tint", "strike", "faded"]], ["anim", "sAnim", "an_", ["off", "subtle", "fun"]]];
 function renderLooks(c) {
   const P = PI[c] || PI.en || {}, E = PI.en || {}, pt = k => P[k] ?? E[k] ?? k;
   $("#looks").innerHTML = LOOK_OPTS.map(([key, title, pre, vals]) => `<div class="lk"><b>${esc(pt(title))}</b><div>${vals.map(v => `<button data-k="${key}" data-v="${v}" class="${LOOK[key] === v ? "on" : ""}">${esc(pt(pre + v))}</button>`).join("")}</div></div>`).join("");
-  $$("#looks button").forEach(b => b.onclick = () => { LOOK[b.dataset.k] = b.dataset.v; renderLooks(c); loadMock(c); });
+  // how the preview plays: the result at once (default) or the whole conversation being typed
+  $("#looks").insertAdjacentHTML("afterbegin", `<div class="lk" style="grid-column:1/-1"><b>${esc(t("site.pvT"))}</b><div><button data-f="1" class="${FAST === "1" ? "on" : ""}">${esc(t("site.pvFast"))}</button><button data-f="0" class="${FAST === "0" ? "on" : ""}">${esc(t("site.pvTyping"))}</button><button data-f="r">${esc(t("site.pvReplay"))}</button></div></div>`);
+  $$("#looks button[data-k]").forEach(b => b.onclick = () => { LOOK[b.dataset.k] = b.dataset.v; renderLooks(c); loadMock(c); });
+  $$("#looks button[data-f]").forEach(b => b.onclick = () => { if (b.dataset.f === "r") { $("#mock").src = $("#mock").src; return; } FAST = b.dataset.f; renderLooks(c); loadMock(c); });
   loadMock(c);
 }
 function loadMock(c) {
-  const mk = $("#mock"), want = `mock.html?lang=${c}&theme=${LOOK.theme}&edit=${LOOK.edit}&del=${LOOK.del}&anim=${LOOK.anim}`;
+  const mk = $("#mock"), want = `mock.html?lang=${c}&theme=${LOOK.theme}&edit=${LOOK.edit}&del=${LOOK.del}&anim=${LOOK.anim}&fast=${FAST}`;
   if (!mk.src.endsWith(want)) mk.src = want;
 }
 const ICONS = ["👁️", "🔎", "📁", "🔄", "🧩", "🌍"];

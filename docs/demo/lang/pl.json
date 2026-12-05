@@ -92,5 +92,9 @@
  "site.bug": "Zgłoś błąd",
  "site.mockNote": "Tak to wygląda w Discordzie 👀 – prawdziwy wygląd i teksty pluginu. Kliknij „pokaż pełne wersje” albo ikonkę 📄 przy polu pisania.",
  "site.looksT": "🎨 Twój styl",
- "site.looksD": "6 motywów, 4 sposoby pokazywania edycji, 4 style usuniętych i animacje, które można wyłączyć – wszystko w ustawieniach pluginu. Poklikaj, podgląd zmienia się na żywo."
+ "site.looksD": "6 motywów, 4 sposoby pokazywania edycji, 4 style usuniętych i animacje, które można wyłączyć – wszystko w ustawieniach pluginu. Poklikaj, podgląd zmienia się na żywo.",
+ "site.pvT": "Podgląd",
+ "site.pvFast": "⚡ Od razu pokaż loggera",
+ "site.pvTyping": "💬 Pokaż, jak piszą",
+ "site.pvReplay": "↻ Jeszcze raz"
 }

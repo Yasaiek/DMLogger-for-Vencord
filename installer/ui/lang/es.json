@@ -92,5 +92,9 @@
  "site.bug": "Reportar un error",
  "site.mockNote": "Así se ve en Discord 👀 – el aspecto y los textos reales del plugin. Pulsa «ver versiones completas» o el icono 📄 junto a la caja de mensaje.",
  "site.looksT": "🎨 Tu estilo",
- "site.looksD": "6 temas, 4 formas de mostrar ediciones, 4 estilos para borrados y animaciones que puedes apagar – todo en los ajustes del plugin. Haz clic, la vista previa cambia al instante."
+ "site.looksD": "6 temas, 4 formas de mostrar ediciones, 4 estilos para borrados y animaciones que puedes apagar – todo en los ajustes del plugin. Haz clic, la vista previa cambia al instante.",
+ "site.pvT": "Vista previa",
+ "site.pvFast": "⚡ Mostrar el resultado ya",
+ "site.pvTyping": "💬 Reproducir la conversación",
+ "site.pvReplay": "↻ Otra vez"
 }
