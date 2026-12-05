@@ -61,7 +61,7 @@
  "a8": "Abra este instalador, escolha a pasta e clique em <b>Desinstalar</b>. Ele remove o plugin, recompila o Vencord e desliga o plugin. Seu log não é apagado.",
  "site.title": "DMLogger for Vencord – guarde mensagens apagadas e editadas do Discord",
  "site.eyebrow": "Plugin para Vencord · grátis · código aberto",
- "site.h1": "Veja o que apagaram.",
+ "site.h1": "Veja o que você não deveria 🤫",
  "site.lead": "O DMLogger é um plugin para Vencord que guarda mensagens apagadas e editadas das suas DMs: no chat, num painel e num arquivo no seu computador. Um instalador pequeno prepara tudo, e ele se atualiza sozinho dentro do Discord.",
  "site.dl": "Baixar o instalador",
  "site.zip": "Pasta do plugin (.zip)",

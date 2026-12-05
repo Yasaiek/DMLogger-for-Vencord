@@ -9,7 +9,7 @@
 
 <p align="center"><a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/DMLogger-Setup.exe"><b>⬇ 下载安装器</b></a> · <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmLogger.zip">插件文件夹（.zip）</a> · <a href="https://yasaiek.github.io/DMLogger-for-Vencord/?lang=zh">网站</a></p>
 
-## 看看他们删了什么。
+## 看看你不该看的 🤫
 
 DMLogger 是一个 Vencord 插件，会保留私信中被删除和编辑的消息：在聊天里、在面板中，以及你电脑上的文件里。一个小安装器搞定一切，更新直接在 Discord 内完成。
 

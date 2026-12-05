@@ -61,7 +61,7 @@
  "a8": "打开这个安装器，选择文件夹并点击 <b>卸载</b>。它会移除插件、重新构建 Vencord 并停用插件。日志不会被删除。",
  "site.title": "DMLogger for Vencord – 保留被删除和编辑的 Discord 消息",
  "site.eyebrow": "Vencord 插件 · 免费 · 开源",
- "site.h1": "看看他们删了什么。",
+ "site.h1": "看看你不该看的 🤫",
  "site.lead": "DMLogger 是一个 Vencord 插件，会保留私信中被删除和编辑的消息：在聊天里、在面板中，以及你电脑上的文件里。一个小安装器搞定一切，更新直接在 Discord 内完成。",
  "site.dl": "下载安装器",
  "site.zip": "插件文件夹（.zip）",

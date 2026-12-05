@@ -9,7 +9,7 @@
 
 <p align="center"><a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/DMLogger-Setup.exe"><b>⬇ Yükleyiciyi indir</b></a> · <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmLogger.zip">Eklenti klasörü (.zip)</a> · <a href="https://yasaiek.github.io/DMLogger-for-Vencord/?lang=tr">Web sitesi</a></p>
 
-## Ne sildiklerini gör.
+## Görmemen gerekeni gör 🤫
 
 DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir Vencord eklentisidir: sohbette, bir panelde ve bilgisayarındaki bir dosyada. Küçük bir yükleyici her şeyi kurar, güncellemeler de doğrudan Discord'da gelir.
 

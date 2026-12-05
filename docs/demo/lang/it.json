@@ -61,7 +61,7 @@
  "a8": "Apri questo installer, scegli la cartella e clicca <b>Disinstalla</b>. Rimuove il plugin, ricompila Vencord e disattiva il plugin. Il log non viene cancellato.",
  "site.title": "DMLogger for Vencord – conserva i messaggi Discord eliminati e modificati",
  "site.eyebrow": "Plugin per Vencord · gratis · open source",
- "site.h1": "Guarda cosa hanno eliminato.",
+ "site.h1": "Guarda ciò che non dovresti 🤫",
  "site.lead": "DMLogger è un plugin per Vencord che conserva i messaggi eliminati e modificati dei tuoi DM: nella chat, in un pannello e in un file sul tuo computer. Un piccolo installer prepara tutto, e si aggiorna da solo dentro Discord.",
  "site.dl": "Scarica l'installer",
  "site.zip": "Cartella del plugin (.zip)",

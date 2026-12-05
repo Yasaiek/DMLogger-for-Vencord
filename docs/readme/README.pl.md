@@ -9,7 +9,7 @@
 
 <p align="center"><a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/DMLogger-Setup.exe"><b>⬇ Pobierz instalator</b></a> · <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmLogger.zip">Folder pluginu (.zip)</a> · <a href="https://yasaiek.github.io/DMLogger-for-Vencord/?lang=pl">Strona</a></p>
 
-## Zobacz, co usunęli.
+## Zobacz to, czego nie powinieneś 🤫
 
 DMLogger to plugin do Vencorda, który zatrzymuje usunięte i edytowane wiadomości z Twoich DM-ów: na czacie, w panelu i w pliku na Twoim komputerze. Wszystko ustawia jeden mały instalator, a aktualizuje się sam w Discordzie.
 

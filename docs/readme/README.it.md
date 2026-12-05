@@ -9,7 +9,7 @@
 
 <p align="center"><a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/DMLogger-Setup.exe"><b>⬇ Scarica l'installer</b></a> · <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmLogger.zip">Cartella del plugin (.zip)</a> · <a href="https://yasaiek.github.io/DMLogger-for-Vencord/?lang=it">Sito</a></p>
 
-## Guarda cosa hanno eliminato.
+## Guarda ciò che non dovresti 🤫
 
 DMLogger è un plugin per Vencord che conserva i messaggi eliminati e modificati dei tuoi DM: nella chat, in un pannello e in un file sul tuo computer. Un piccolo installer prepara tutto, e si aggiorna da solo dentro Discord.
 

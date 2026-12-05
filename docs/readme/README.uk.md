@@ -9,7 +9,7 @@
 
 <p align="center"><a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/DMLogger-Setup.exe"><b>⬇ Завантажити інсталятор</b></a> · <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmLogger.zip">Папка плагіна (.zip)</a> · <a href="https://yasaiek.github.io/DMLogger-for-Vencord/?lang=uk">Сайт</a></p>
 
-## Подивись, що вони видалили.
+## Дивись те, чого не мав би 🤫
 
 DMLogger — плагін для Vencord, що зберігає видалені й змінені повідомлення з твоїх особистих: у чаті, у панелі та у файлі на комп'ютері. Маленький інсталятор усе налаштує, а оновлюється плагін просто в Discord.
 

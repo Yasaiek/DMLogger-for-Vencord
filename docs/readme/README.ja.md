@@ -9,7 +9,7 @@
 
 <p align="center"><a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/DMLogger-Setup.exe"><b>⬇ インストーラーをダウンロード</b></a> · <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmLogger.zip">プラグインフォルダー（.zip）</a> · <a href="https://yasaiek.github.io/DMLogger-for-Vencord/?lang=ja">サイト</a></p>
 
-## 消されたメッセージ、見えます。
+## 見ちゃいけないものを見よう 🤫
 
 DMLogger は DM の削除・編集されたメッセージを残す Vencord プラグインです。チャット内、パネル、そしてパソコン上のファイルに。小さなインストーラーですべて準備でき、更新は Discord の中で行われます。
 
