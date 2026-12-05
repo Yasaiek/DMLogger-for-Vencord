@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Fix: updating from inside Discord failed with "'git' is not recognized" when Discord was started without git in its PATH. The updater now reads the Vencord commit straight from the .git folder and does not need git at all.
+
 ## 1.3.0
 
 - Panel redesigned: entries look like Discord messages (avatar, nickname, time, a small DELETED/EDITED tag), edits show before/after with the changed words marked, like in the chat.

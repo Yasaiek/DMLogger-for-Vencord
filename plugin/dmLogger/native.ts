@@ -237,12 +237,46 @@ function run(cmd: string, args: string[], cwd: string, env: NodeJS.ProcessEnv, s
     });
 }
 
+/**
+ * Commit i zdalne repo czytane prosto z plików .git (bez programu git).
+ * Build Vencorda pyta o nie gita, a Discord uruchomiony przez swój updater często nie ma gita w PATH.
+ */
+function gitInfo(vdir: string): { hash: string; remote: string; } {
+    const out = { hash: "unknown", remote: "Vendicated/Vencord" };
+    for (const n of [".vencord-commit", ".orbek-vencord-commit"]) { // Vencord pobrany jako zip przez instalator/Orbka
+        try {
+            const c = readFileSync(join(vdir, n), "utf8").trim();
+            if (/^[0-9a-f]{40}$/.test(c)) { out.hash = c.slice(0, 7); break; }
+        } catch { /* brak */ }
+    }
+    const git = join(vdir, ".git");
+    try {
+        const head = readFileSync(join(git, "HEAD"), "utf8").trim();
+        let sha = "";
+        if (head.startsWith("ref: ")) {
+            const ref = head.slice(5);
+            try { sha = readFileSync(join(git, ref), "utf8").trim(); } catch {
+                const packed = readFileSync(join(git, "packed-refs"), "utf8");
+                sha = packed.split("\n").find(l => l.endsWith(" " + ref))?.split(" ")[0] ?? "";
+            }
+        } else sha = head;
+        if (/^[0-9a-f]{40}$/.test(sha)) out.hash = sha.slice(0, 7);
+    } catch { /* nie repozytorium */ }
+    try {
+        const cfg = readFileSync(join(git, "config"), "utf8");
+        const url = cfg.match(/\[remote "origin"\][^[]*?url\s*=\s*(\S+)/)?.[1] ?? "";
+        const m = url.match(/github\.com[/:]([^/]+\/[^/.\s]+)/);
+        if (m) out.remote = m[1];
+    } catch { /* brak */ }
+    return out;
+}
+
 async function build(vdir: string) {
     const env: NodeJS.ProcessEnv = { ...process.env, CI: "1", npm_config_update_notifier: "false" };
-    if (!existsSync(join(vdir, ".git"))) { // Vencord z zipa: build pyta gita o commit
-        env.VENCORD_HASH ??= "unknown";
-        env.VENCORD_REMOTE ??= "Vendicated/Vencord";
-    }
+    const g = gitInfo(vdir);
+    env.VENCORD_HASH ||= g.hash;
+    env.VENCORD_REMOTE ||= g.remote;
+    say(`Vencord ${g.hash} (${g.remote})`);
     const tools = findTools();
     if (tools) {
         env.PATH = dirname(tools.node) + ";" + (env.PATH ?? "");
