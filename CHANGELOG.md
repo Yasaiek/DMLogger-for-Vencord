@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+
+- Panel redesigned: entries look like Discord messages (avatar, nickname, time, a small DELETED/EDITED tag), edits show before/after with the changed words marked, like in the chat.
+- Day separators, attachments as small file chips instead of long links, a "Go to" button on hover.
+- One tidy toolbar: All / Deleted / Edited with counts, search, and icon buttons (refresh, folder, hide from chat, clear – clear asks "Sure?" first).
+- The header shows who you are looking at (avatar and name); thin scrollbars; the list on the left no longer cuts names.
+- Website and README: the 🤫 in the headline is now the "SH…" sticker.
+
 ## 1.2.0
 
 - New icon by the message box: a message bubble with a history clock, plus a red number with how many messages were deleted or edited in the open chat.

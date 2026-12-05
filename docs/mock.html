@@ -57,40 +57,22 @@ body { font: 16px/1.375 "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-seri
 .bar svg { width: 22px; height: 22px; }
 .cnt { position: absolute; right: -7px; top: -6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; box-shadow: 0 0 0 3px var(--input); animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
 .cnt:empty { display: none; }
-/* ---- panel (S.* styles of the plugin) ---- */
+/* ---- panel: the modal frame is Discord's; everything inside uses the plugin's own CSS (demo/panel.css) ---- */
+:root { --background-secondary: #2b2d31; --background-tertiary: #1e1f22; --background-modifier-hover: rgba(78,80,88,.3); --background-modifier-selected: rgba(78,80,88,.6); --background-modifier-accent: rgba(255,255,255,.06); --background-message-hover: rgba(2,2,6,.08); --interactive-normal: #b5bac1; --interactive-hover: #dbdee1; --interactive-active: #fff; --text-normal: #dbdee1; --text-muted: #949ba4; --text-link: #00a8fc; --header-primary: #f2f3f5; --status-danger: #f23f43; --status-warning: #f0b232; --brand-500: #5865f2; }
 .shade { position: absolute; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 5; }
 .shade.on { display: flex; animation: fade .2s; } @keyframes fade { from { opacity: 0; } }
-.modal { width: 100%; max-width: 980px; max-height: 100%; background: var(--bg); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 18px 60px rgba(0,0,0,.5); animation: zoom .25s cubic-bezier(.2,.8,.2,1); }
+.modal { width: 100%; max-width: 1000px; max-height: 100%; background: var(--bg); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 18px 60px rgba(0,0,0,.5); animation: zoom .25s cubic-bezier(.2,.8,.2,1); }
 @keyframes zoom { from { transform: scale(.94); opacity: 0; } }
-.mh { display: flex; align-items: center; padding: 16px; } .mh b { flex: 1; font-size: 20px; color: var(--head); font-weight: 600; } .mh .x { color: #b5bac1; font-size: 22px; cursor: pointer; line-height: 1; }
-.mc { padding: 0 16px 16px; overflow: hidden; display: flex; gap: 14px; }
-.side { width: 230px; flex-shrink: 0; padding-right: 10px; border-right: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; gap: 2px; }
-.sh { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 10px 8px 4px; }
-.sr { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; min-width: 0; }
-.sr:hover { background: rgba(78,80,88,.3); } .sr.on { background: rgba(78,80,88,.6); }
-.sr .a { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex-shrink: 0; }
-.sr .a.sq { border-radius: 11px; }
-.sr .n { flex: 1; min-width: 0; } .sr .n b { display: block; color: var(--head); font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sr .n i { display: block; font-style: normal; color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pl { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 8px; padding: 0 6px; line-height: 16px; }
-.chk { display: flex; align-items: center; gap: 10px; padding: 6px 8px; margin-top: 8px; font-size: 13px; }
-.chk span { width: 16px; height: 16px; border-radius: 4px; background: #5865f2; color: #fff; display: grid; place-items: center; font-size: 11px; }
-.main { flex: 1; min-width: 0; }
-.toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
-.btn { border: 0; border-radius: 4px; padding: 0 12px; height: 32px; font: inherit; font-size: 14px; font-weight: 500; color: #fff; background: #4e5058; cursor: pointer; }
-.btn.p { background: #5865f2; } .btn.r { background: #da373c; }
-.search { flex: 1 1 160px; min-width: 140px; height: 32px; border-radius: 4px; background: var(--bg3); color: #87898c; font-size: 14px; display: flex; align-items: center; padding: 0 10px; }
-.meta { color: var(--muted); font-size: 12px; }
-.list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-.card { background: var(--bg2); border-radius: 8px; padding: 12px 14px; border-left: 4px solid; box-shadow: 0 1px 0 rgba(0,0,0,.2); animation: in .35s cubic-bezier(.2,.8,.2,1) both; }
-.card .tp { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .3px; padding: 2px 8px; border-radius: 10px; color: #fff; }
-.where { color: var(--head); font-weight: 600; font-size: 15px; }
-.cb { color: var(--text); font-size: 15px; line-height: 1.35; margin-top: 2px; }
-.cb .lb { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-right: 6px; }
+.mh { display: flex; align-items: center; gap: 12px; padding: 16px; } .mh .x { margin-left: auto; color: #b5bac1; font-size: 22px; cursor: pointer; line-height: 1; }
+.mh .tt b { display: block; color: var(--head); font-size: 20px; font-weight: 600; line-height: 1.2; } .mh .tt small { color: var(--muted); font-size: 12px; }
+.mc { padding: 0 16px 16px; }
+.dml-wrap { height: 470px !important; }
+.av32 { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex-shrink: 0; }
 /* pointer */
 html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
 #ptr { position: absolute; z-index: 9; left: 60%; top: 110%; pointer-events: none; transition: left .7s cubic-bezier(.2,.8,.2,1), top .7s cubic-bezier(.2,.8,.2,1), transform .15s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
 </style>
+<link rel="stylesheet" href="demo/panel.css">
 </head>
 <body>
 <div class="app" id="app">
@@ -107,15 +89,8 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
     <svg viewBox="0 0 24 24" fill="#b5bac1"><circle cx="12" cy="12" r="10" fill="none" stroke="#b5bac1" stroke-width="2"/><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/><path d="M8 14.5c1 1.4 2.4 2 4 2s3-.6 4-2" fill="none" stroke="#b5bac1" stroke-width="2" stroke-linecap="round"/></svg>
   </div>
   <div class="shade" id="shade"><div class="modal">
-    <div class="mh"><b id="pTitle"></b><span class="x" id="pClose">×</span></div>
-    <div class="mc">
-      <div class="side" id="side"></div>
-      <div class="main">
-        <div class="toolbar" id="tbar"></div>
-        <div class="meta" id="count"></div>
-        <div class="list" id="cards"></div>
-      </div>
-    </div>
+    <div class="mh" id="mh"></div>
+    <div class="mc"><div class="dml-wrap"><div class="dml-side" id="side"></div><div class="dml-main"><div class="dml-bar" id="tbar"></div><div class="dml-meta" id="count"></div><div class="dml-scroll" id="cards"></div></div></div></div>
   </div></div>
   <div id="ptr"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
 </div>
@@ -175,31 +150,58 @@ function hist(el, before, after, at, full) {
   h.querySelector(".tg").onclick = () => hist(el, before, after, at, !full);
   el.querySelector(".body").appendChild(h);
 }
+const IC = {
+  all: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  hide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.5 10.5 0 0 1 12 20C5 20 1 12 1 12a18.4 18.4 0 0 1 5.06-5.94M9.9 4.24A9.7 9.7 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
+};
+let panelFilter = "all";
 function panel(open) {
   $("#shade").classList.toggle("on", open);
   if (!open) return;
-  const sel = panelSel;
-  $("#pTitle").textContent = t("pTitle") + (sel === "all" ? "" : " · " + SRC.find(x => x.k === sel).n);
-  const row = (x, on) => `<div class="sr${on ? " on" : ""}" data-k="${x.k}"><div class="a${x.sq ? " sq" : ""}" style="background:${x.c}">${x.l}</div><div class="n"><b>${esc(x.n)}</b>${x.s ? `<i>${esc(x.s)}</i>` : ""}</div>${x.d ? `<span class="pl" style="background:var(--danger)">${x.d}</span>` : ""}${x.e ? `<span class="pl" style="background:var(--warn)">${x.e}</span>` : ""}</div>`;
-  const ALL = { k: "all", n: t("srcAll"), c: "#4e5058", l: "∗", sq: true, d: 4, e: 3 };
-  $("#side").innerHTML = row(ALL, sel === "all") + `<div class="sh">${esc(t("srcChats"))}</div>` + SRC.filter(x => !x.g).map(x => row(x.k === "grp" ? { ...x, s: t("srcMembers", { n: 4 }) } : x, sel === x.k)).join("")
-    + `<div class="sh">${esc(t("srcServers"))}</div>` + SRC.filter(x => x.g).map(x => row({ ...x, s: t("srcLogged") }, sel === x.k)).join("")
-    + `<div class="chk"><span>✓</span>${esc(t("logGroups"))}</div>`;
-  document.querySelectorAll("#side .sr").forEach(el => el.onclick = () => { panelSel = el.dataset.k; panel(true); });
-  $("#tbar").innerHTML = `<button class="btn p">${esc(t("fAll"))}</button><button class="btn">${esc(t("fDel"))}</button><button class="btn">${esc(t("fEd"))}</button><div class="search">${esc(t("search"))}</div><button class="btn">${esc(t("refresh"))}</button><button class="btn">${esc(t("folder"))}</button><button class="btn r">${esc(t("clear"))}</button><button class="btn">${esc(t("hide"))}</button>`;
-  const shown = sel === "all" || sel === "sam" ? 2 : 0;
-  $("#count").textContent = t("count", { a: shown, b: 7, p: "%APPDATA%\\Vencord\\dmLogger\\dm-log.txt" });
-  if (!shown) { $("#cards").innerHTML = `<div class="meta" style="padding:16px;text-align:center;font-size:15px">${esc(t("srcNothingHere"))}</div>`; return; }
+  const sel = panelSel, cur = SRC.find(x => x.k === sel);
+  const av = (x, size = 32) => `<div class="av32" style="width:${size}px;height:${size}px;background:${x.c};border-radius:${x.sq ? Math.round(size / 3) + "px" : "50%"};font-size:${Math.round(size * .4)}px">${x.l}</div>`;
+  const allIcon = `<div style="width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:#5865f2;color:#fff;flex-shrink:0">${IC.all}</div>`;
+  $("#mh").innerHTML = (sel === "all" ? allIcon.replace(/32px/g, "36px") : av(cur, 36)) + `<div class="tt"><b>${esc(sel === "all" ? t("srcAll") : cur.n)}</b><small>${esc(t("pTitle"))}</small></div><span class="x" id="pClose">×</span>`;
+    const row = (x, on, icon) => `<div class="dml-src${on ? " on" : ""}" data-k="${x.k}">${icon || av(x)}<div class="n"><b>${esc(x.n)}</b>${x.s ? `<i>${esc(x.s)}</i>` : ""}</div><div class="dml-cnt">${x.d ? `<span class="dml-pill dml-pd">${x.d}</span>` : ""}${x.e ? `<span class="dml-pill dml-pe">${x.e}</span>` : ""}</div>${x.g ? '<span class="dml-x">✕</span>' : ""}</div>`;
+  $("#side").innerHTML = row({ k: "all", n: t("srcAll"), d: 4, e: 3 }, sel === "all", allIcon) + `<div class="dml-sh">${esc(t("srcChats"))}</div>`
+    + SRC.filter(x => !x.g).map(x => row(x.k === "grp" ? { ...x, s: t("srcMembers", { n: 4 }) } : x, sel === x.k)).join("")
+    + `<div class="dml-sh">${esc(t("srcServers"))}</div>` + SRC.filter(x => x.g).map(x => row({ ...x, s: t("srcLogged") }, sel === x.k)).join("")
+    + `<div class="dml-chk"><span class="dml-box on">✓</span>${esc(t("logGroups"))}</div>`;
+  document.querySelectorAll("#side .dml-src").forEach(el => el.onclick = () => { panelSel = el.dataset.k; panel(true); });
+  const list = ENTRIES().filter(e => sel === "all" || e.src === sel);
+  const nDel = list.filter(e => e.del).length;
+  const seg = (v, label, n) => `<button class="${panelFilter === v ? "on" : ""}" data-f="${v}">${esc(label)}<small>${n}</small></button>`;
+  $("#tbar").innerHTML = `<div class="dml-seg">${seg("all", t("fAll"), list.length)}${seg("del", t("fDel"), nDel)}${seg("ed", t("fEd"), list.length - nDel)}</div>`
+    + `<label class="dml-search">${IC.search}<input placeholder="${esc(t("search"))}"></label>`
+    + `<button class="dml-ib" title="${esc(t("refresh"))}">${IC.refresh}</button><button class="dml-ib" title="${esc(t("folder"))}">${IC.folder}</button><button class="dml-ib" title="${esc(t("hide"))}">${IC.hide}</button><button class="dml-ib danger" title="${esc(t("clear"))}">${IC.trash}</button>`;
+  document.querySelectorAll("#tbar [data-f]").forEach(b => b.onclick = () => { panelFilter = b.dataset.f; panel(true); });
+  const shown = list.filter(e => panelFilter === "all" || (panelFilter === "del") === e.del);
+  $("#count").textContent = t("count", { a: shown.length, b: 7, p: "%APPDATA%\\Vencord\\dmLogger\\dm-log.txt" });
+  if (!shown.length) { $("#cards").innerHTML = `<div class="dml-empty"><div>🤫</div>${esc(t("srcNothingHere"))}</div>`; return; }
+  const dayStr = day(0, 0).toLocaleDateString(dateTag(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("#cards").innerHTML = `<div class="dml-day">${esc(dayStr)}</div>` + shown.map(e => {
+    const who = SRC.find(x => x.k === e.who) || e.whoObj;
+    const where = sel === "all" ? `<div class="dml-where">${av(SRC.find(x => x.k === e.src), 16)}${esc(e.where)}</div>` : "";
+    const body = e.del ? `<div class="dml-text">${esc(e.text)}</div>`
+      : `<div style="font-size:14.5px;margin-top:2px"><div class="hist" style="all:unset"></div>
+         <div class="ln" style="margin-top:3px;line-height:1.5"><span class="sl" style="display:inline-block;min-width:38px;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;margin-right:6px;opacity:.8">${esc(t("before"))}</span>${e.before}</div>
+         <div class="ln" style="margin-top:3px;line-height:1.5"><span class="sl" style="display:inline-block;min-width:38px;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;margin-right:6px;opacity:.8">${esc(t("after"))}</span>${e.after}</div></div>`;
+    return `<div class="dml-msg ${e.del ? "dml-del" : "dml-ed"}">${av(who, 40)}<div class="dml-mb"><div class="dml-mh"><span class="who">${esc(who.n)}</span><span class="at">${esc(who.s || "")}</span><span class="dml-tag ${e.del ? "dml-del" : "dml-ed"}">${esc(e.del ? t("bDel") : t("bEd"))}</span><span class="time">${esc(e.time)}</span></div>${where}${body}${e.att ? `<div class="dml-atts"><a class="dml-att">📎 <span>${e.att}</span></a></div>` : ""}</div><button class="dml-go">${esc(t("jumpBtn"))} ↗</button></div>`;
+  }).join("");
+}
+function ENTRIES() {
   const [b1, b2] = mm("m2").split("{t}");
-  const full = d => d.toLocaleString(dateTag());
-  $("#cards").innerHTML = `
-    <div class="card" style="border-left-color:var(--danger)"><div class="tp"><span class="badge" style="background:var(--danger)">${esc(t("bDel"))}</span><span class="meta">${esc(full(day(21, 18)))}</span></div>
-      <div class="where">${esc(t("wDm", { n: "sam" }))}</div><div class="meta" style="margin:4px 0 8px;display:flex;align-items:center;gap:6px"><span style="width:18px;height:18px;border-radius:50%;background:#e67e22;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center">S</span>sam · ${esc(t("sent", { d: full(day(21, 17)) }))}</div>
-      <div class="cb">${esc(mm("m3"))}</div></div>
-    <div class="card" style="border-left-color:var(--warn);animation-delay:.08s"><div class="tp"><span class="badge" style="background:var(--warn)">${esc(t("bEd"))}</span><span class="meta">${esc(full(day(21, 16)))}</span></div>
-      <div class="where">${esc(t("wDm", { n: "sam" }))}</div><div class="meta" style="margin:4px 0 8px;display:flex;align-items:center;gap:6px"><span style="width:18px;height:18px;border-radius:50%;background:#e67e22;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center">S</span>sam · ${esc(t("sent", { d: full(day(21, 15)) }))}</div>
-      <div class="cb"><span class="lb">${esc(t("lBefore"))}</span><span style="text-decoration:line-through;opacity:.7">${esc(b1 + "8" + b2)}</span></div>
-      <div class="cb"><span class="lb">${esc(t("lAfter"))}</span>${esc(b1 + "9" + b2)}</div></div>`;
+  const D = '<span class="d">', I = '<span class="i">', E = "</span>";
+  return [
+    { src: "sam", who: "sam", del: true, text: mm("m3"), time: "21:18", where: t("wDm", { n: "sam" }) },
+    { src: "sam", who: "sam", del: false, before: esc(b1) + D + "8" + E + esc(b2), after: esc(b1) + I + "9" + E + esc(b2), time: "21:16", where: t("wDm", { n: "sam" }) },
+    { src: "grp", who: "maya", del: true, text: "😂😂😂", time: "20:41", where: t("wGroup", { n: "ekipa 🎮" }), att: "IMG_2041.jpg" },
+    { src: "srv", who: "maya", del: false, before: "gg " + D + "ez" + E, after: "gg " + I + "wp" + E, time: "19:02", where: t("wSrv", { g: "Gaming Hub", c: "general" }) }
+  ];
 }
 let panelSel = "sam";
 const SRC = [
@@ -230,7 +232,7 @@ async function play() {
       const tag = document.createElement("div"); tag.innerHTML = `<span class="del">${esc(t("del"))}</span>`; c.querySelector(".body").appendChild(tag); $("#cnt").textContent = "2";
       if (still) break;
       await wait(2800);
-      if (!scene) { await point($("#barBtn")); panel(true); await wait(5500); await point($("#pClose")); panel(false); await wait(1200); }
+      if (!scene) { await point($("#barBtn")); panel(true); await wait(5500); await point(document.getElementById("pClose")); panel(false); await wait(1200); }
       else await wait(3000);
     } else {
       panel(true); if (still) break; await wait(8000);
@@ -239,7 +241,6 @@ async function play() {
   document.body.dataset.ready = "1";
 }
 $("#barBtn").onclick = $("#topBtn").onclick = () => panel(true);
-$("#pClose").onclick = () => panel(false);
 $("#shade").onclick = e => { if (e.target.id === "shade") panel(false); };
 addEventListener("message", e => { if (e.data && e.data.lang) { lang = e.data.lang; load().then(() => { $("#ph").textContent = mm("ph"); }); } });
 async function load() {

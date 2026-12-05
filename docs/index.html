@@ -50,7 +50,7 @@ header a.gh { color: var(--sub); text-decoration: none; font-size: 14px; } heade
 h1 { font-size: clamp(36px, 5.2vw, 62px); line-height: 1.05; letter-spacing: -.03em; margin: 18px 0 16px; color: #fff; animation: rise .9s var(--ease) .1s both; }
 h1 .g { background: linear-gradient(100deg, #fff 25%, var(--a2) 55%, var(--pink) 75%, #fff 95%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 8s linear 1s infinite; }
 @keyframes sheen { from { background-position: 100% 0; } to { background-position: -150% 0; } }
-h1 .emo { display: inline-block; -webkit-text-fill-color: initial; color: initial; background: none; transform-origin: 50% 80%; animation: shh 3.2s ease-in-out 1.2s infinite; }
+h1 .emo { display: inline-block; height: 1.25em; vertical-align: -.28em; transform-origin: 50% 85%; animation: shh 3.2s ease-in-out 1.2s infinite; }
 @keyframes shh { 0%, 70%, 100% { transform: none; } 76% { transform: rotate(-12deg) scale(1.08); } 82% { transform: rotate(9deg) scale(1.08); } 88% { transform: rotate(-5deg); } }
 .lead { color: var(--sub); font-size: clamp(16px, 1.5vw, 18.5px); margin: 0; animation: rise .9s var(--ease) .25s both; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; animation: rise .9s var(--ease) .4s both; }
@@ -182,7 +182,7 @@ async function setLang(c) {
   $$("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   // an emoji at the end of the headline gets its own colours (the headline's gradient would paint over it)
   const h1m = t("site.h1").match(/^(.*?)\s*(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*$/u);
-  $("h1").innerHTML = h1m ? '<span class="g">' + esc(h1m[1]) + '</span> <span class="emo">' + h1m[2] + "</span>" : '<span class="g">' + esc(t("site.h1")) + "</span>";
+  $("h1").innerHTML = h1m ? '<span class="g">' + esc(h1m[1]) + '</span> <img class="emo" src="img/shh.gif" alt="' + h1m[2] + '">' : '<span class="g">' + esc(t("site.h1")) + "</span>";
   $("#feat").innerHTML = [1, 2, 3, 4, 5, 6].map(i => `<div class="card"><div class="ic">${ICONS[i - 1]}</div><b>${esc(t("site.f" + i + "t"))}</b><p>${esc(t("site.f" + i))}</p></div>`).join("");
   const qs = []; for (let i = 1; t("q" + i); i++) qs.push(`<div class="qa${i <= 2 ? " open" : ""}"><button>${esc(t("q" + i))}</button><div class="a"><div>${t("a" + i)}</div></div></div>`);
   $("#faq").innerHTML = qs.join("");

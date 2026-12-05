@@ -99,7 +99,9 @@
   "logGroups": "Log group DMs",
   "srcNothingHere": "Nothing deleted or edited here yet.",
   "srcMembers": "{n} members",
-  "tipCount": "DMLogger — {n} deleted/edited in this chat"
+  "tipCount": "DMLogger — {n} deleted/edited in this chat",
+  "jumpBtn": "Go to",
+  "sure": "Sure?"
  },
  "pl": {
   "del": "🗑 usunięto (DMLogger)",
@@ -201,7 +203,9 @@
   "logGroups": "Loguj grupy DM",
   "srcNothingHere": "Tu jeszcze nikt nic nie usunął ani nie zedytował.",
   "srcMembers": "{n} osób",
-  "tipCount": "DMLogger — {n} usuniętych/edytowanych w tym czacie"
+  "tipCount": "DMLogger — {n} usuniętych/edytowanych w tym czacie",
+  "jumpBtn": "Przejdź",
+  "sure": "Na pewno?"
  },
  "de": {
   "del": "🗑 gelöscht (DMLogger)",
@@ -303,7 +307,9 @@
   "logGroups": "Gruppen-DMs loggen",
   "srcNothingHere": "Hier wurde noch nichts gelöscht oder bearbeitet.",
   "srcMembers": "{n} Mitglieder",
-  "tipCount": "DMLogger — {n} gelöscht/bearbeitet in diesem Chat"
+  "tipCount": "DMLogger — {n} gelöscht/bearbeitet in diesem Chat",
+  "jumpBtn": "Hingehen",
+  "sure": "Sicher?"
  },
  "fr": {
   "del": "🗑 supprimé (DMLogger)",
@@ -405,7 +411,9 @@
   "logGroups": "Journaliser les groupes",
   "srcNothingHere": "Rien de supprimé ni modifié ici pour l'instant.",
   "srcMembers": "{n} membres",
-  "tipCount": "DMLogger — {n} supprimés/modifiés dans ce chat"
+  "tipCount": "DMLogger — {n} supprimés/modifiés dans ce chat",
+  "jumpBtn": "Aller",
+  "sure": "Sûr ?"
  },
  "es": {
   "del": "🗑 borrado (DMLogger)",
@@ -507,7 +515,9 @@
   "logGroups": "Registrar grupos",
   "srcNothingHere": "Aquí aún no se ha borrado ni editado nada.",
   "srcMembers": "{n} miembros",
-  "tipCount": "DMLogger — {n} borrados/editados en este chat"
+  "tipCount": "DMLogger — {n} borrados/editados en este chat",
+  "jumpBtn": "Ir",
+  "sure": "¿Seguro?"
  },
  "it": {
   "del": "🗑 eliminato (DMLogger)",
@@ -609,7 +619,9 @@
   "logGroups": "Registra i gruppi",
   "srcNothingHere": "Qui non è ancora stato eliminato o modificato nulla.",
   "srcMembers": "{n} membri",
-  "tipCount": "DMLogger — {n} eliminati/modificati in questa chat"
+  "tipCount": "DMLogger — {n} eliminati/modificati in questa chat",
+  "jumpBtn": "Vai",
+  "sure": "Sicuro?"
  },
  "pt": {
   "del": "🗑 apagada (DMLogger)",
@@ -711,7 +723,9 @@
   "logGroups": "Registrar grupos",
   "srcNothingHere": "Nada apagado nem editado aqui ainda.",
   "srcMembers": "{n} membros",
-  "tipCount": "DMLogger — {n} apagadas/editadas neste chat"
+  "tipCount": "DMLogger — {n} apagadas/editadas neste chat",
+  "jumpBtn": "Ir",
+  "sure": "Certeza?"
  },
  "ru": {
   "del": "🗑 удалено (DMLogger)",
@@ -813,7 +827,9 @@
   "logGroups": "Логировать группы",
   "srcNothingHere": "Здесь пока ничего не удаляли и не меняли.",
   "srcMembers": "участников: {n}",
-  "tipCount": "DMLogger — {n} удалённых/изменённых в этом чате"
+  "tipCount": "DMLogger — {n} удалённых/изменённых в этом чате",
+  "jumpBtn": "Перейти",
+  "sure": "Точно?"
  },
  "uk": {
   "del": "🗑 видалено (DMLogger)",
@@ -915,7 +931,9 @@
   "logGroups": "Логувати групи",
   "srcNothingHere": "Тут поки нічого не видаляли й не змінювали.",
   "srcMembers": "учасників: {n}",
-  "tipCount": "DMLogger — {n} видалених/змінених у цьому чаті"
+  "tipCount": "DMLogger — {n} видалених/змінених у цьому чаті",
+  "jumpBtn": "Перейти",
+  "sure": "Точно?"
  },
  "tr": {
   "del": "🗑 silindi (DMLogger)",
@@ -1017,7 +1035,9 @@
   "logGroups": "Grup DM'lerini kaydet",
   "srcNothingHere": "Burada henüz silinen ya da düzenlenen bir şey yok.",
   "srcMembers": "{n} üye",
-  "tipCount": "DMLogger — bu sohbette {n} silinen/düzenlenen"
+  "tipCount": "DMLogger — bu sohbette {n} silinen/düzenlenen",
+  "jumpBtn": "Git",
+  "sure": "Emin misin?"
  },
  "ja": {
   "del": "🗑 削除済み (DMLogger)",
@@ -1119,7 +1139,9 @@
   "logGroups": "グループDMを記録",
   "srcNothingHere": "ここではまだ削除・編集はありません。",
   "srcMembers": "{n} 人",
-  "tipCount": "DMLogger — このチャットで {n} 件の削除・編集"
+  "tipCount": "DMLogger — このチャットで {n} 件の削除・編集",
+  "jumpBtn": "移動",
+  "sure": "本当に？"
  },
  "zh": {
   "del": "🗑 已删除 (DMLogger)",
@@ -1221,6 +1243,8 @@
   "logGroups": "记录群聊",
   "srcNothingHere": "这里还没有删除或编辑过的内容。",
   "srcMembers": "{n} 名成员",
-  "tipCount": "DMLogger — 此聊天中有 {n} 条删除/编辑"
+  "tipCount": "DMLogger — 此聊天中有 {n} 条删除/编辑",
+  "jumpBtn": "前往",
+  "sure": "确定？"
  }
 }

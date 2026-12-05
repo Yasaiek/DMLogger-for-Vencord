@@ -9,7 +9,7 @@
 
 <p align="center"><a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/DMLogger-Setup.exe"><b>⬇ Baixar o instalador</b></a> · <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmLogger.zip">Pasta do plugin (.zip)</a> · <a href="https://yasaiek.github.io/DMLogger-for-Vencord/?lang=pt">Site</a></p>
 
-## Veja o que você não deveria 🤫
+## Veja o que você não deveria <img src="../img/shh.gif" height="40" alt="🤫">
 
 O DMLogger é um plugin para Vencord que guarda mensagens apagadas e editadas das suas DMs: no chat, num painel e num arquivo no seu computador. Um instalador pequeno prepara tudo, e ele se atualiza sozinho dentro do Discord.
 
