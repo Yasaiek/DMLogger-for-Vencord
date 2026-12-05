@@ -1,0 +1,9 @@
+# build output
+*.exe
+*.bin
+installer/plugin/
+_backup/
+# never commit a log of messages
+dm-log.*
+install.json
+__pycache__/

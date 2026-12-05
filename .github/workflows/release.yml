@@ -1,0 +1,70 @@
+name: Release
+
+# Every push to main that carries a new version (PLUGIN_VERSION in plugin/dmLogger/index.tsx) builds the
+# installer and publishes a release. The installer and the plugin inside Discord update from these releases:
+#   DMLogger-Setup.exe          the installer (what people download)
+#   DMLogger-Setup-update.bin   the same file for the installer's own updater
+#   dmLogger.zip                the plugin folder, for a manual install
+#   index.tsx, native.ts        the plugin files, for the updater inside Discord
+#   version.json                version, notes and the SHA-256 of all of the above
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - name: Read version
+        id: v
+        run: |
+          V=$(grep -oP 'PLUGIN_VERSION = "\K[0-9]+\.[0-9]+\.[0-9]+' plugin/dmLogger/index.tsx)
+          test -n "$V"
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Build
+        if: steps.v.outputs.exists != '1'
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: '0'
+        run: |
+          V="${{ steps.v.outputs.v }}"
+          rm -rf installer/plugin && mkdir -p installer/plugin
+          cp plugin/dmLogger/index.tsx plugin/dmLogger/native.ts installer/plugin/
+          (cd installer && go vet ./... && go build -trimpath -ldflags "-H=windowsgui -s -w -X main.version=$V" -o ../DMLogger-Setup.exe .)
+          cp DMLogger-Setup.exe DMLogger-Setup-update.bin
+          (cd plugin && zip -r ../dmLogger.zip dmLogger)
+          cp plugin/dmLogger/index.tsx plugin/dmLogger/native.ts .
+          awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md | sed '/^$/d' > notes.md
+          test -s notes.md || echo "DMLogger $V" > notes.md
+          python3 - "$V" <<'EOF'
+          import hashlib, json, os, sys
+          sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+          info = {
+              "version": sys.argv[1],
+              "notes": open("notes.md", encoding="utf-8").read().strip(),
+              "files": {f: sha(f) for f in ("index.tsx", "native.ts")},
+              "zip": sha("dmLogger.zip"),
+              "installer": {"sha256": sha("DMLogger-Setup.exe"), "size": os.path.getsize("DMLogger-Setup.exe")},
+          }
+          json.dump(info, open("version.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(info, ensure_ascii=False, indent=1))
+          EOF
+      - name: Publish release
+        if: steps.v.outputs.exists != '1'
+        run: |
+          V="${{ steps.v.outputs.v }}"
+          gh release create "v$V" DMLogger-Setup.exe DMLogger-Setup-update.bin dmLogger.zip index.tsx native.ts version.json \
+            --title "DMLogger $V" --notes-file notes.md
