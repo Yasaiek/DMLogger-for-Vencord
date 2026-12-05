@@ -107,6 +107,7 @@ export async function pickFolder(e: IpcMainInvokeEvent, current: string): Promis
 interface VersionInfo {
     version: string;
     notes?: string;
+    notesI18n?: Record<string, string>; // opis zmian w innych językach (pl, de, …)
     files: Record<string, string>; // nazwa pliku -> sha256
 }
 
@@ -153,9 +154,9 @@ async function fetchInfo(tag: string): Promise<VersionInfo> {
 }
 
 /** Sprawdza najnowsze wydanie. */
-export async function checkUpdate(_: IpcMainInvokeEvent): Promise<{ version: string; notes: string; }> {
+export async function checkUpdate(_: IpcMainInvokeEvent): Promise<{ version: string; notes: string; notesI18n: Record<string, string>; }> {
     const info = await fetchInfo(await latestTag());
-    return { version: info.version, notes: info.notes ?? "" };
+    return { version: info.version, notes: info.notes ?? "", notesI18n: info.notesI18n ?? {} };
 }
 
 export function updateStatus(_: IpcMainInvokeEvent): UpdState {

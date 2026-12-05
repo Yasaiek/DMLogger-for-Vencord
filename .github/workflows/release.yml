@@ -50,11 +50,26 @@ jobs:
           awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md | sed '/^$/d' > notes.md
           test -s notes.md || echo "DMLogger $V" > notes.md
           python3 - "$V" <<'EOF'
-          import hashlib, json, os, sys
+          import glob, hashlib, json, os, sys
           sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+          def notes_i18n(v):
+              # changelog/<lang>.md: the same "## x.y.z" sections as CHANGELOG.md, in another language
+              out = {}
+              for f in sorted(glob.glob("changelog/*.md")):
+                  lines, on = [], False
+                  for line in open(f, encoding="utf-8").read().splitlines():
+                      if line.startswith("## "):
+                          on = line.strip() == "## " + v
+                          continue
+                      if on and line.strip():
+                          lines.append(line)
+                  if lines:
+                      out[os.path.basename(f)[:-3]] = "\n".join(lines)
+              return out
           info = {
               "version": sys.argv[1],
               "notes": open("notes.md", encoding="utf-8").read().strip(),
+              "notesI18n": notes_i18n(sys.argv[1]),
               "files": {f: sha(f) for f in ("index.tsx", "native.ts")},
               "zip": sha("dmLogger.zip"),
               "installer": {"sha256": sha("DMLogger-Setup.exe"), "size": os.path.getsize("DMLogger-Setup.exe")},

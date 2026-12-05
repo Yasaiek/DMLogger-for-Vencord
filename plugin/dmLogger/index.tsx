@@ -40,7 +40,7 @@ type ModalProps = { transitionState: any; onClose: () => void; };
 const Native = VencordNative.pluginHelpers.DMLogger as PluginNative<typeof import("./native")>;
 
 /** Wersja pluginu — wydanie na GitHubie powstaje, gdy ta liczba wzrośnie. */
-export const PLUGIN_VERSION = "1.3.1";
+export const PLUGIN_VERSION = "1.3.2";
 const REPO_URL = "https://github.com/Yasaiek/DMLogger-for-Vencord";
 
 // ---------- języki (12, jak instalator) ----------
@@ -1554,7 +1554,10 @@ let updTimer: ReturnType<typeof setInterval> | undefined;
 let updStartTimer: ReturnType<typeof setTimeout> | undefined;
 let updModalOpen = false;
 
-interface Latest { version: string; notes: string; }
+interface Latest { version: string; notes: string; notesI18n?: Record<string, string>; }
+
+/** Opis zmian w języku Discorda, a jeśli go nie ma – po angielsku. */
+const notesOf = (l: Latest) => l.notesI18n?.[lang()] || l.notes;
 
 function verNums(v: string) {
     return v.replace(/^v/, "").split(".").map(x => parseInt(x, 10) || 0);
@@ -1627,8 +1630,8 @@ function UpdateModal({ modalProps, latest }: { modalProps: ModalProps; latest: L
             <ModalContent>
                 <div style={{ padding: "12px 0", display: "flex", flexDirection: "column", gap: 8 }}>
                     <Text size="sm">{t("uHave", { v: PLUGIN_VERSION })}</Text>
-                    {latest.notes && (
-                        <Text size="sm" style={{ whiteSpace: "pre-wrap", color: "var(--text-muted)" }}>{latest.notes}</Text>
+                    {notesOf(latest) && (
+                        <Text size="sm" style={{ whiteSpace: "pre-wrap", color: "var(--text-muted)" }}>{notesOf(latest)}</Text>
                     )}
                     {phase === "ask" && (
                         <Text size="xs" style={{ color: "var(--text-muted)" }}>

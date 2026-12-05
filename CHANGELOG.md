@@ -1,5 +1,12 @@
 # Changelog
 
+<!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
+
+## 1.3.2
+
+- The update window shows what's new in your Discord language.
+- Updating inside Discord works without git (Vencord's version is read straight from its folder).
+
 ## 1.3.1
 
 - Fix: updating from inside Discord failed with "'git' is not recognized" when Discord was started without git in its PATH. The updater now reads the Vencord commit straight from the .git folder and does not need git at all.
