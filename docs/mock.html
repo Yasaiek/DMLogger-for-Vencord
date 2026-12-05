@@ -55,13 +55,26 @@ body { font: 16px/1.375 "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-seri
 .bar #ph { flex: 1; }
 .bar .dl { color: #b5bac1; cursor: pointer; display: grid; transition: color .15s; } .bar .dl:hover, .bar .dl.hot { color: var(--head); }
 .bar svg { width: 22px; height: 22px; }
+.cnt { position: absolute; right: -7px; top: -6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; box-shadow: 0 0 0 3px var(--input); animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
+.cnt:empty { display: none; }
 /* ---- panel (S.* styles of the plugin) ---- */
 .shade { position: absolute; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 5; }
 .shade.on { display: flex; animation: fade .2s; } @keyframes fade { from { opacity: 0; } }
-.modal { width: 100%; max-width: 780px; max-height: 100%; background: var(--bg); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 18px 60px rgba(0,0,0,.5); animation: zoom .25s cubic-bezier(.2,.8,.2,1); }
+.modal { width: 100%; max-width: 980px; max-height: 100%; background: var(--bg); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 18px 60px rgba(0,0,0,.5); animation: zoom .25s cubic-bezier(.2,.8,.2,1); }
 @keyframes zoom { from { transform: scale(.94); opacity: 0; } }
 .mh { display: flex; align-items: center; padding: 16px; } .mh b { flex: 1; font-size: 20px; color: var(--head); font-weight: 600; } .mh .x { color: #b5bac1; font-size: 22px; cursor: pointer; line-height: 1; }
-.mc { padding: 0 16px 16px; overflow: hidden; }
+.mc { padding: 0 16px 16px; overflow: hidden; display: flex; gap: 14px; }
+.side { width: 230px; flex-shrink: 0; padding-right: 10px; border-right: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; gap: 2px; }
+.sh { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 10px 8px 4px; }
+.sr { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; min-width: 0; }
+.sr:hover { background: rgba(78,80,88,.3); } .sr.on { background: rgba(78,80,88,.6); }
+.sr .a { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.sr .a.sq { border-radius: 11px; }
+.sr .n { flex: 1; min-width: 0; } .sr .n b { display: block; color: var(--head); font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sr .n i { display: block; font-style: normal; color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 8px; padding: 0 6px; line-height: 16px; }
+.chk { display: flex; align-items: center; gap: 10px; padding: 6px 8px; margin-top: 8px; font-size: 13px; }
+.chk span { width: 16px; height: 16px; border-radius: 4px; background: #5865f2; color: #fff; display: grid; place-items: center; font-size: 11px; }
+.main { flex: 1; min-width: 0; }
 .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
 .btn { border: 0; border-radius: 4px; padding: 0 12px; height: 32px; font: inherit; font-size: 14px; font-weight: 500; color: #fff; background: #4e5058; cursor: pointer; }
 .btn.p { background: #5865f2; } .btn.r { background: #da373c; }
@@ -82,23 +95,26 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
 <body>
 <div class="app" id="app">
   <div class="top" id="top">
-    <div class="av" style="background:#5865f2">A</div><b id="peer">alex</b>
+    <div class="av" style="background:#e67e22">S</div><b id="peer">sam</b>
     <div class="tb">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-      <span class="dl" id="topBtn" title=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
+      <span class="dl" id="topBtn" title=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1v3.5L10.5 17H12"/><line x1="7" y1="8.5" x2="15" y2="8.5"/><line x1="7" y1="12.5" x2="11" y2="12.5"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.3v2.4l1.6 1"/></svg></span>
     </div>
   </div>
   <div class="msgs" id="msgs"></div>
   <div class="bar"><div class="plus">+</div><span id="ph"></span>
-    <span class="dl" id="barBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
+    <span class="dl" id="barBtn" style="position:relative"><span class="cnt" id="cnt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1v3.5L10.5 17H12"/><line x1="7" y1="8.5" x2="15" y2="8.5"/><line x1="7" y1="12.5" x2="11" y2="12.5"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.3v2.4l1.6 1"/></svg></span>
     <svg viewBox="0 0 24 24" fill="#b5bac1"><circle cx="12" cy="12" r="10" fill="none" stroke="#b5bac1" stroke-width="2"/><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/><path d="M8 14.5c1 1.4 2.4 2 4 2s3-.6 4-2" fill="none" stroke="#b5bac1" stroke-width="2" stroke-linecap="round"/></svg>
   </div>
   <div class="shade" id="shade"><div class="modal">
     <div class="mh"><b id="pTitle"></b><span class="x" id="pClose">×</span></div>
     <div class="mc">
-      <div class="toolbar" id="tbar"></div>
-      <div class="meta" id="count"></div>
-      <div class="list" id="cards"></div>
+      <div class="side" id="side"></div>
+      <div class="main">
+        <div class="toolbar" id="tbar"></div>
+        <div class="meta" id="count"></div>
+        <div class="list" id="cards"></div>
+      </div>
     </div>
   </div></div>
   <div id="ptr"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
@@ -106,18 +122,18 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
 <script>
 // texts of the made-up conversation; the plugin's own labels come from plugin-i18n.json
 const M = {
-  en: { m1: "are you coming tonight? 🎉", m2: "yeah, at {t} at the station 🚉", m3: "don't tell anyone about the surprise 🤫", ed: "(edited)", ph: "Message @alex" },
-  pl: { m1: "idziesz dziś wieczorem? 🎉", m2: "jasne, o {t} na dworcu 🚉", m3: "tylko nikomu nie mów o niespodziance 🤫", ed: "(edytowano)", ph: "Napisz do @alex" },
-  de: { m1: "kommst du heute Abend? 🎉", m2: "ja, um {t} am Bahnhof 🚉", m3: "sag niemandem was von der Überraschung 🤫", ed: "(bearbeitet)", ph: "Nachricht an @alex" },
-  fr: { m1: "tu viens ce soir ? 🎉", m2: "oui, à {t}h à la gare 🚉", m3: "ne dis à personne pour la surprise 🤫", ed: "(modifié)", ph: "Envoyer un message à @alex" },
-  es: { m1: "¿vienes esta noche? 🎉", m2: "sí, a las {t} en la estación 🚉", m3: "no le cuentes a nadie lo de la sorpresa 🤫", ed: "(editado)", ph: "Enviar mensaje a @alex" },
-  it: { m1: "vieni stasera? 🎉", m2: "sì, alle {t} in stazione 🚉", m3: "non dire a nessuno della sorpresa 🤫", ed: "(modificato)", ph: "Invia un messaggio a @alex" },
-  pt: { m1: "você vem hoje à noite? 🎉", m2: "sim, às {t} na estação 🚉", m3: "não conta pra ninguém da surpresa 🤫", ed: "(editado)", ph: "Conversar com @alex" },
-  ru: { m1: "придёшь сегодня вечером? 🎉", m2: "да, в {t} на вокзале 🚉", m3: "никому не говори про сюрприз 🤫", ed: "(изменено)", ph: "Написать @alex" },
-  uk: { m1: "прийдеш сьогодні ввечері? 🎉", m2: "так, о {t} на вокзалі 🚉", m3: "нікому не кажи про сюрприз 🤫", ed: "(змінено)", ph: "Написати @alex" },
-  tr: { m1: "bu akşam geliyor musun? 🎉", m2: "evet, saat {t}'da istasyonda 🚉", m3: "sürprizi kimseye söyleme 🤫", ed: "(düzenlendi)", ph: "@alex kişisine mesaj gönder" },
-  ja: { m1: "今夜来る？ 🎉", m2: "うん、{t}時に駅で 🚉", m3: "サプライズのことは誰にも言わないで 🤫", ed: "(編集済み)", ph: "@alex へメッセージを送信" },
-  zh: { m1: "今晚来吗？🎉", m2: "来，{t}点在车站 🚉", m3: "惊喜的事别告诉任何人 🤫", ed: "(已编辑)", ph: "给 @alex 发消息" }
+  en: { m1: "are you coming tonight? 🎉", m2: "yeah, at {t} at the station 🚉", m3: "don't tell anyone about the surprise 🤫", ed: "(edited)", ph: "Message @sam" },
+  pl: { m1: "idziesz dziś wieczorem? 🎉", m2: "jasne, o {t} na dworcu 🚉", m3: "tylko nikomu nie mów o niespodziance 🤫", ed: "(edytowano)", ph: "Napisz do @sam" },
+  de: { m1: "kommst du heute Abend? 🎉", m2: "ja, um {t} am Bahnhof 🚉", m3: "sag niemandem was von der Überraschung 🤫", ed: "(bearbeitet)", ph: "Nachricht an @sam" },
+  fr: { m1: "tu viens ce soir ? 🎉", m2: "oui, à {t}h à la gare 🚉", m3: "ne dis à personne pour la surprise 🤫", ed: "(modifié)", ph: "Envoyer un message à @sam" },
+  es: { m1: "¿vienes esta noche? 🎉", m2: "sí, a las {t} en la estación 🚉", m3: "no le cuentes a nadie lo de la sorpresa 🤫", ed: "(editado)", ph: "Enviar mensaje a @sam" },
+  it: { m1: "vieni stasera? 🎉", m2: "sì, alle {t} in stazione 🚉", m3: "non dire a nessuno della sorpresa 🤫", ed: "(modificato)", ph: "Invia un messaggio a @sam" },
+  pt: { m1: "você vem hoje à noite? 🎉", m2: "sim, às {t} na estação 🚉", m3: "não conta pra ninguém da surpresa 🤫", ed: "(editado)", ph: "Conversar com @sam" },
+  ru: { m1: "придёшь сегодня вечером? 🎉", m2: "да, в {t} на вокзале 🚉", m3: "никому не говори про сюрприз 🤫", ed: "(изменено)", ph: "Написать @sam" },
+  uk: { m1: "прийдеш сьогодні ввечері? 🎉", m2: "так, о {t} на вокзалі 🚉", m3: "нікому не кажи про сюрприз 🤫", ed: "(змінено)", ph: "Написати @sam" },
+  tr: { m1: "bu akşam geliyor musun? 🎉", m2: "evet, saat {t}'da istasyonda 🚉", m3: "sürprizi kimseye söyleme 🤫", ed: "(düzenlendi)", ph: "@sam kişisine mesaj gönder" },
+  ja: { m1: "今夜来る？ 🎉", m2: "うん、{t}時に駅で 🚉", m3: "サプライズのことは誰にも言わないで 🤫", ed: "(編集済み)", ph: "@sam へメッセージを送信" },
+  zh: { m1: "今晚来吗？🎉", m2: "来，{t}点在车站 🚉", m3: "惊喜的事别告诉任何人 🤫", ed: "(已编辑)", ph: "给 @sam 发消息" }
 };
 const q = new URLSearchParams(location.search);
 let lang = q.get("lang") || "en", P = {}, PEN = {};
@@ -162,20 +178,36 @@ function hist(el, before, after, at, full) {
 function panel(open) {
   $("#shade").classList.toggle("on", open);
   if (!open) return;
-  $("#pTitle").textContent = t("pTitle");
+  const sel = panelSel;
+  $("#pTitle").textContent = t("pTitle") + (sel === "all" ? "" : " · " + SRC.find(x => x.k === sel).n);
+  const row = (x, on) => `<div class="sr${on ? " on" : ""}" data-k="${x.k}"><div class="a${x.sq ? " sq" : ""}" style="background:${x.c}">${x.l}</div><div class="n"><b>${esc(x.n)}</b>${x.s ? `<i>${esc(x.s)}</i>` : ""}</div>${x.d ? `<span class="pl" style="background:var(--danger)">${x.d}</span>` : ""}${x.e ? `<span class="pl" style="background:var(--warn)">${x.e}</span>` : ""}</div>`;
+  const ALL = { k: "all", n: t("srcAll"), c: "#4e5058", l: "∗", sq: true, d: 4, e: 3 };
+  $("#side").innerHTML = row(ALL, sel === "all") + `<div class="sh">${esc(t("srcChats"))}</div>` + SRC.filter(x => !x.g).map(x => row(x.k === "grp" ? { ...x, s: t("srcMembers", { n: 4 }) } : x, sel === x.k)).join("")
+    + `<div class="sh">${esc(t("srcServers"))}</div>` + SRC.filter(x => x.g).map(x => row({ ...x, s: t("srcLogged") }, sel === x.k)).join("")
+    + `<div class="chk"><span>✓</span>${esc(t("logGroups"))}</div>`;
+  document.querySelectorAll("#side .sr").forEach(el => el.onclick = () => { panelSel = el.dataset.k; panel(true); });
   $("#tbar").innerHTML = `<button class="btn p">${esc(t("fAll"))}</button><button class="btn">${esc(t("fDel"))}</button><button class="btn">${esc(t("fEd"))}</button><div class="search">${esc(t("search"))}</div><button class="btn">${esc(t("refresh"))}</button><button class="btn">${esc(t("folder"))}</button><button class="btn r">${esc(t("clear"))}</button><button class="btn">${esc(t("hide"))}</button>`;
-  $("#count").textContent = t("count", { a: 2, b: 2, p: "%APPDATA%\\Vencord\\dmLogger\\dm-log.txt" });
+  const shown = sel === "all" || sel === "sam" ? 2 : 0;
+  $("#count").textContent = t("count", { a: shown, b: 7, p: "%APPDATA%\\Vencord\\dmLogger\\dm-log.txt" });
+  if (!shown) { $("#cards").innerHTML = `<div class="meta" style="padding:16px;text-align:center;font-size:15px">${esc(t("srcNothingHere"))}</div>`; return; }
   const [b1, b2] = mm("m2").split("{t}");
   const full = d => d.toLocaleString(dateTag());
   $("#cards").innerHTML = `
     <div class="card" style="border-left-color:var(--danger)"><div class="tp"><span class="badge" style="background:var(--danger)">${esc(t("bDel"))}</span><span class="meta">${esc(full(day(21, 18)))}</span></div>
-      <div class="where">${esc(t("wDm", { n: "sam" }))}</div><div class="meta" style="margin:2px 0 8px">sam · ${esc(t("sent", { d: full(day(21, 17)) }))}</div>
+      <div class="where">${esc(t("wDm", { n: "sam" }))}</div><div class="meta" style="margin:4px 0 8px;display:flex;align-items:center;gap:6px"><span style="width:18px;height:18px;border-radius:50%;background:#e67e22;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center">S</span>sam · ${esc(t("sent", { d: full(day(21, 17)) }))}</div>
       <div class="cb">${esc(mm("m3"))}</div></div>
     <div class="card" style="border-left-color:var(--warn);animation-delay:.08s"><div class="tp"><span class="badge" style="background:var(--warn)">${esc(t("bEd"))}</span><span class="meta">${esc(full(day(21, 16)))}</span></div>
-      <div class="where">${esc(t("wDm", { n: "sam" }))}</div><div class="meta" style="margin:2px 0 8px">sam · ${esc(t("sent", { d: full(day(21, 15)) }))}</div>
+      <div class="where">${esc(t("wDm", { n: "sam" }))}</div><div class="meta" style="margin:4px 0 8px;display:flex;align-items:center;gap:6px"><span style="width:18px;height:18px;border-radius:50%;background:#e67e22;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center">S</span>sam · ${esc(t("sent", { d: full(day(21, 15)) }))}</div>
       <div class="cb"><span class="lb">${esc(t("lBefore"))}</span><span style="text-decoration:line-through;opacity:.7">${esc(b1 + "8" + b2)}</span></div>
       <div class="cb"><span class="lb">${esc(t("lAfter"))}</span>${esc(b1 + "9" + b2)}</div></div>`;
 }
+let panelSel = "sam";
+const SRC = [
+  { k: "sam", n: "sam", s: "@sam", c: "#e67e22", l: "S", d: 1, e: 1 },
+  { k: "grp", n: "ekipa 🎮", s: "", c: "#3ba55d", l: "E", d: 2 },
+  { k: "maya", n: "maya", s: "@maya.art", c: "#eb459e", l: "M", e: 1 },
+  { k: "srv", n: "Gaming Hub", c: "#5865f2", l: "GH", sq: true, d: 1, e: 1, g: true }
+];
 const ptr = $("#ptr");
 async function point(el) {
   const a = $("#app").getBoundingClientRect(), r = el.getBoundingClientRect();
@@ -185,17 +217,17 @@ async function point(el) {
 
 async function play() {
   for (;;) {
-    $("#msgs").innerHTML = ""; panel(false); ptr.style.top = "110%";
+    $("#msgs").innerHTML = ""; panel(false); ptr.style.top = "110%"; $("#cnt").textContent = ""; panelSel = "sam";
     $("#ph").textContent = mm("ph"); $("#barBtn").title = t("tip");
     if (scene !== "panel") {
       const a = msg("alex", "#5865f2", day(21, 14)); await type(a, mm("m1")); await wait(700);
       const b = msg("sam", "#e67e22", day(21, 15)); await type(b, mm("m2").replace("{t}", "8")); await wait(1500);
       // sam edits the message: Discord shows the new text, DMLogger shows what it was
       b.querySelector(".tx").innerHTML = esc(mm("m2").replace("{t}", "9")) + `<span class="edl">${esc(mm("ed"))}</span>`;
-      hist(b, "8", "9", day(21, 16), false); await wait(2600);
+      hist(b, "8", "9", day(21, 16), false); $("#cnt").textContent = "1"; await wait(2600);
       const c = msg("sam", "#e67e22", day(21, 17)); await type(c, mm("m3")); await wait(1500);
       // sam deletes it: the message stays, with the red label
-      const tag = document.createElement("div"); tag.innerHTML = `<span class="del">${esc(t("del"))}</span>`; c.querySelector(".body").appendChild(tag);
+      const tag = document.createElement("div"); tag.innerHTML = `<span class="del">${esc(t("del"))}</span>`; c.querySelector(".body").appendChild(tag); $("#cnt").textContent = "2";
       if (still) break;
       await wait(2800);
       if (!scene) { await point($("#barBtn")); panel(true); await wait(5500); await point($("#pClose")); panel(false); await wait(1200); }

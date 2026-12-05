@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- New icon by the message box: a message bubble with a history clock, plus a red number with how many messages were deleted or edited in the open chat.
+- The panel opens on the chat you are in and shows only that person's (or group's, or channel's) deleted and edited messages.
+- New list on the left of the panel: every chat with its avatar and nickname, groups, and the servers you log (with their icons), each with red/yellow counters. Click one to show only it; "All chats" shows everything.
+- Stop logging a server right from that list (×), and switch group DM logging on or off there.
+- Every entry shows the author's avatar.
+
 ## 1.1.0
 
 - The plugin speaks 12 languages (it follows Discord's language): the deleted label, the edit box, the panel, the settings and the update window.

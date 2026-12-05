@@ -14,9 +14,9 @@ CANDS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\P
 browser = next((c for c in CANDS if os.path.exists(c)), None) or sys.exit("no Edge/Chrome found")
 for lang in LANGS:
     os.makedirs("docs/img/" + lang, exist_ok=True)
-    for scene, h in (("chat", 520), ("panel", 600)):
+    for scene, w, h in (("chat", 760, 520), ("panel", 980, 640)):
         out = os.path.abspath("docs/img/%s/%s.png" % (lang, scene))
         subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
-                        "--window-size=760,%d" % h, "--virtual-time-budget=4000", "--screenshot=" + out,
+                        "--window-size=%d,%d" % (w, h), "--virtual-time-budget=4000", "--screenshot=" + out,
                         "%s?lang=%s&scene=%s&static=1" % (BASE, lang, scene)], check=True, capture_output=True, timeout=60)
         print(out)
