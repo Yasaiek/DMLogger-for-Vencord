@@ -116,6 +116,7 @@ footer button { background: none; border: 0; color: var(--sub); padding: 0; } fo
   <section class="view" id="v-how"><div id="faq"></div></section>
 </main>
 <footer><button data-open="repo">GitHub</button><button data-open="site" data-t="site"></button><button data-open="logs" data-t="openLogs"></button></footer>
+<script>window.DMLOGGER_VERSION = "1.2.0";</script>
 <script src="demo.js"></script>
 <script>
 const KEY = new URLSearchParams(location.search).get("k") || "";
@@ -130,8 +131,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 async function loadLang(c) {
   lang = LANGS[c] ? c : "en";
-  L = await fetch("lang/" + lang + ".json").then(r => r.json()).catch(() => ({}));
-  if (!EN.tabInstall) EN = lang === "en" ? L : await fetch("lang/en.json").then(r => r.json()).catch(() => ({}));
+  L = await fetch("lang/" + lang + ".json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({}));
+  if (!EN.tabInstall) EN = lang === "en" ? L : await fetch("lang/en.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({}));
   try { localStorage.lang = lang; } catch {}
   document.documentElement.lang = lang;
   $("#langFlag").src = "flags/" + lang + ".svg"; $("#langName").textContent = lang.toUpperCase();

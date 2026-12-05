@@ -170,8 +170,8 @@ function pickLang() {
   return "en";
 }
 async function setLang(c) {
-  L = await fetch("demo/lang/" + c + ".json").then(r => r.json());
-  if (!EN["site.h1"]) EN = c === "en" ? L : await fetch("demo/lang/en.json").then(r => r.json());
+  L = await fetch("demo/lang/" + c + ".json", { cache: "no-cache" }).then(r => r.json());
+  if (!EN["site.h1"]) EN = c === "en" ? L : await fetch("demo/lang/en.json", { cache: "no-cache" }).then(r => r.json());
   try { localStorage.siteLang = c; } catch {}
   document.documentElement.lang = c; document.title = t("site.title");
   $("#langFlag").src = "demo/flags/" + c + ".svg"; $("#langName").textContent = LANGS[c];

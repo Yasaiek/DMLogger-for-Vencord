@@ -243,7 +243,7 @@ $("#pClose").onclick = () => panel(false);
 $("#shade").onclick = e => { if (e.target.id === "shade") panel(false); };
 addEventListener("message", e => { if (e.data && e.data.lang) { lang = e.data.lang; load().then(() => { $("#ph").textContent = mm("ph"); }); } });
 async function load() {
-  const all = await fetch("demo/plugin-i18n.json").then(r => r.json());
+  const all = await fetch("demo/plugin-i18n.json", { cache: "no-cache" }).then(r => r.json());
   PEN = all.en; P = all[lang] || all.en; document.documentElement.lang = lang;
 }
 load().then(play);

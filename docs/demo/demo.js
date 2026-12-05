@@ -10,7 +10,7 @@ window.DMLOGGER_DEMO = true;
     node: ["Node.js: looking up the current LTS…", "Node.js v22.12.0: downloading…", "Node.js v22.12.0: unpacking…"],
     vencord: ["Vencord: C:\\Users\\you\\Documents\\Vencord"],
     backup: ["backup → %LOCALAPPDATA%\\Yasaiek\\DMLogger\\backup\\2026-12-05_17-02-11"],
-    plugin: ["DMLogger 1.0.0 → src\\userplugins\\dmLogger", "other folders in userplugins are left as they are"],
+    plugin: ["DMLogger " + (window.DMLOGGER_VERSION || "") + " → src\\userplugins\\dmLogger", "other folders in userplugins are left as they are"],
     build: ["pnpm install…", "Lockfile is up to date, resolution step is skipped", "Packages: +412", "pnpm build…", "dist/patcher.js  412.6kb", "dist/renderer.js  2.1mb", "Done in 6.4s"],
     inject: ["Discord already loads Vencord from this folder"],
     enable: ["settings.json: DMLogger on"],
@@ -46,7 +46,7 @@ window.DMLOGGER_DEMO = true;
   }
   window.demoApi = async (p, b) => {
     switch (p) {
-      case "info": return { version: "1.0.0", plugin: "1.0.0", lang: "en", folders: folders.map(f => ({ ...f })), logDir: "C:\\Users\\you\\AppData\\Roaming\\Vencord\\dmLogger" };
+      case "info": return { version: window.DMLOGGER_VERSION || "1.0.0", plugin: window.DMLOGGER_VERSION || "1.0.0", lang: "en", folders: folders.map(f => ({ ...f })), logDir: "C:\\Users\\you\\AppData\\Roaming\\Vencord\\dmLogger" };
       case "update": return { available: false };
       case "pick": return { path: "" };
       case "run": simulate(b.action, b.dir); return true;

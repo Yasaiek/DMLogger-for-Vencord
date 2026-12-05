@@ -128,8 +128,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 async function loadLang(c) {
   lang = LANGS[c] ? c : "en";
-  L = await fetch("lang/" + lang + ".json").then(r => r.json()).catch(() => ({}));
-  if (!EN.tabInstall) EN = lang === "en" ? L : await fetch("lang/en.json").then(r => r.json()).catch(() => ({}));
+  L = await fetch("lang/" + lang + ".json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({}));
+  if (!EN.tabInstall) EN = lang === "en" ? L : await fetch("lang/en.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({}));
   try { localStorage.lang = lang; } catch {}
   document.documentElement.lang = lang;
   $("#langFlag").src = "flags/" + lang + ".svg"; $("#langName").textContent = lang.toUpperCase();
