@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Screenshots for the READMEs: docs/mock.html (the plugin's real look and texts) in every language,
+taken with headless Edge/Chrome. Serve docs/ first:  python -m http.server 47811 --directory docs
+then:  python tools/shots.py
+"""
+import os
+import subprocess
+import sys
+
+LANGS = ["en", "pl", "de", "fr", "es", "it", "pt", "ru", "uk", "tr", "ja", "zh"]
+BASE = "http://127.0.0.1:47811/mock.html"
+CANDS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+         r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
+browser = next((c for c in CANDS if os.path.exists(c)), None) or sys.exit("no Edge/Chrome found")
+for lang in LANGS:
+    os.makedirs("docs/img/" + lang, exist_ok=True)
+    for scene, h in (("chat", 520), ("panel", 600)):
+        out = os.path.abspath("docs/img/%s/%s.png" % (lang, scene))
+        subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+                        "--window-size=760,%d" % h, "--virtual-time-budget=4000", "--screenshot=" + out,
+                        "%s?lang=%s&scene=%s&static=1" % (BASE, lang, scene)], check=True, capture_output=True, timeout=60)
+        print(out)

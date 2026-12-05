@@ -13,6 +13,10 @@
 
 DMLogger ist ein Vencord-Plugin, das gelöschte und bearbeitete Nachrichten aus deinen DMs behält: im Chat, in einem Panel und in einer Datei auf deinem Computer. Ein kleiner Installer richtet alles ein, und es aktualisiert sich direkt in Discord.
 
+<p align="center"><img src="../img/de/chat.png" width="720" alt="DMLogger in Discord"></p>
+
+<p align="center"><img src="../img/de/panel.png" width="720" alt="DMLogger panel"></p>
+
 - **Gelöschtes bleibt sichtbar** – Ein rotes Label an gelöschten Nachrichten, der alte Text unter bearbeiteten – auch nach einem Neustart.
 - **Panel und Suche** – Jede gelöschte und bearbeitete Nachricht mit wer, wo und wann, durchsuchbar.
 - **Dein Ordner, deine Daten** – Nur auf deinem Computer gespeichert, in einem Ordner, den du in den Plugin-Einstellungen änderst.

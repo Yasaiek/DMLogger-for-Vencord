@@ -13,6 +13,10 @@
 
 DMLogger to plugin do Vencorda, który zatrzymuje usunięte i edytowane wiadomości z Twoich DM-ów: na czacie, w panelu i w pliku na Twoim komputerze. Wszystko ustawia jeden mały instalator, a aktualizuje się sam w Discordzie.
 
+<p align="center"><img src="../img/pl/chat.png" width="720" alt="DMLogger in Discord"></p>
+
+<p align="center"><img src="../img/pl/panel.png" width="720" alt="DMLogger panel"></p>
+
 - **Usunięte zostają widoczne** – Czerwona plakietka przy usuniętych, starsza treść pod edytowanymi, nawet po restarcie Discorda.
 - **Panel i wyszukiwanie** – Każda usunięta i edytowana wiadomość: kto, gdzie i kiedy, z wyszukiwarką.
 - **Twój folder, Twoje dane** – Zapis tylko na Twoim komputerze, w folderze, który zmienisz w ustawieniach pluginu.

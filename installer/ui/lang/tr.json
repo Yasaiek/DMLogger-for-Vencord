@@ -89,5 +89,6 @@
  "site.supD": "DMLogger ücretsiz ve boş zamanlarımda yapılıyor. İşine yarıyorsa bir kahve devam etmesine yardım eder. Teşekkürler! ♥",
  "site.foot": "DMLogger, Discord veya Vencord ile bağlantılı değildir. GPL-3.0 lisansı.",
  "site.changelog": "Değişiklikler",
- "site.bug": "Hata bildir"
+ "site.bug": "Hata bildir",
+ "site.mockNote": "Discord'da böyle görünüyor 👀 – eklentinin gerçek görünümü ve metinleri. “tam sürümleri göster”e ya da mesaj kutusunun yanındaki 📄 simgesine tıkla."
 }

@@ -13,6 +13,10 @@
 
 O DMLogger é um plugin para Vencord que guarda mensagens apagadas e editadas das suas DMs: no chat, num painel e num arquivo no seu computador. Um instalador pequeno prepara tudo, e ele se atualiza sozinho dentro do Discord.
 
+<p align="center"><img src="../img/pt/chat.png" width="720" alt="DMLogger in Discord"></p>
+
+<p align="center"><img src="../img/pt/panel.png" width="720" alt="DMLogger panel"></p>
+
 - **O apagado continua visível** – Uma etiqueta vermelha nas mensagens apagadas e o texto anterior sob as editadas, mesmo depois de reiniciar.
 - **Painel e busca** – Cada mensagem apagada e editada com quem, onde e quando, com busca.
 - **Sua pasta, seus dados** – Salvo só no seu computador, numa pasta que você muda nas configurações do plugin.

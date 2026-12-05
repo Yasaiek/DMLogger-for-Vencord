@@ -13,6 +13,10 @@
 
 DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir Vencord eklentisidir: sohbette, bir panelde ve bilgisayarındaki bir dosyada. Küçük bir yükleyici her şeyi kurar, güncellemeler de doğrudan Discord'da gelir.
 
+<p align="center"><img src="../img/tr/chat.png" width="720" alt="DMLogger in Discord"></p>
+
+<p align="center"><img src="../img/tr/panel.png" width="720" alt="DMLogger panel"></p>
+
 - **Silinen görünür kalır** – Silinen mesajlarda kırmızı etiket, düzenlenenlerin altında eski metin – yeniden başlatmadan sonra bile.
 - **Panel ve arama** – Silinen ve düzenlenen her mesaj: kim, nerede, ne zaman, aranabilir.
 - **Senin klasörün, senin verin** – Yalnızca bilgisayarına, eklenti ayarlarından değiştirebileceğin bir klasöre kaydedilir.

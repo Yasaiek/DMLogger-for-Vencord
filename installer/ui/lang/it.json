@@ -89,5 +89,6 @@
  "site.supD": "DMLogger è gratuito e lo faccio nel tempo libero. Se ti è utile, un caffè aiuta a portarlo avanti. Grazie! ♥",
  "site.foot": "DMLogger non è affiliato a Discord né a Vencord. Licenza GPL-3.0.",
  "site.changelog": "Novità",
- "site.bug": "Segnala un bug"
+ "site.bug": "Segnala un bug",
+ "site.mockNote": "Ecco come appare in Discord 👀 – aspetto e testi reali del plugin. Clicca «mostra versioni complete» o l'icona 📄 accanto alla casella."
 }

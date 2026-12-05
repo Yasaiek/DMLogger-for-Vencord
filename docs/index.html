@@ -69,21 +69,11 @@ h1 { font-size: clamp(36px, 5.2vw, 62px); line-height: 1.05; letter-spacing: -.0
 .livenote { color: var(--dim); font-size: 13px; margin: 12px 0 0; text-align: center; }
 section { padding: 84px 0 0; }
 h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; margin: 0 0 26px; text-align: center; }
-/* chat mock */
-.chat { max-width: 640px; margin: 0 auto; background: #1e1f24; border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 120px -40px rgba(0,0,0,.9); }
-.chat-h { padding: 11px 16px; border-bottom: 1px solid rgba(0,0,0,.35); font-weight: 600; font-size: 14px; color: #dbdee1; }
-.chat-h span { color: #80848e; margin-right: 6px; }
-.msgs { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px; min-height: 270px; }
-.m { display: flex; gap: 12px; font-size: 15px; color: #dbdee1; transition: opacity .4s; }
-.av { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-weight: 700; color: #fff; }
-.m b { color: #fff; font-weight: 600; margin-right: 8px; } .m small { color: #80848e; font-size: 11.5px; }
-.m .tx { margin-top: 2px; }
-.m.del .tx { color: #f2a6a8; }
-.tagdel { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--red); color: #fff; border-radius: 4px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; animation: pop .4s cubic-bezier(.3,1.8,.5,1); }
-.old { font-size: 13px; color: #949ba4; border-left: 3px solid #4e5058; padding-left: 8px; margin-top: 4px; animation: rise .4s var(--ease); }
-.old s { opacity: .8; }
-@keyframes pop { from { transform: scale(.3); } }
-.m.typing .tx::after { content: "▍"; animation: blink 1s steps(2) infinite; } @keyframes blink { 50% { opacity: 0; } }
+/* Discord preview (mock.html) */
+.dc { max-width: 860px; margin: 0 auto; border-radius: 14px; overflow: hidden; border: 1px solid var(--line2); background: #1e1f22; box-shadow: 0 40px 120px -40px rgba(0,0,0,.9), 0 0 80px -30px rgba(88,101,242,.5); }
+.dc-bar { display: flex; align-items: center; gap: 7px; padding: 8px 12px; background: #1e1f22; font-size: 12px; color: #949ba4; }
+.dc-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2f3136; } .dc-bar span { margin-left: 6px; }
+#mock { display: block; width: 100%; height: 600px; border: 0; background: #313338; }
 /* features */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .card { position: relative; background: rgba(18,20,28,.75); border: 1px solid var(--line); border-radius: 14px; padding: 20px; transition: transform .3s var(--ease), border-color .3s; opacity: 0; transform: translateY(20px); }
@@ -144,10 +134,10 @@ footer { padding: 70px 0 40px; text-align: center; color: var(--dim); font-size:
   </div>
 
   <section>
-    <div class="chat">
-      <div class="chat-h"><span>@</span>alex</div>
-      <div class="msgs" id="msgs"></div>
-    </div>
+    <h2 data-t="site.f1t"></h2>
+    <div class="dc"><div class="dc-bar"><i></i><i></i><i></i><span>Discord</span></div>
+      <iframe id="mock" src="mock.html" title="DMLogger in Discord"></iframe></div>
+    <p class="livenote" data-t="site.mockNote"></p>
   </section>
 
   <section><div class="grid" id="feat"></div></section>
@@ -194,7 +184,7 @@ async function setLang(c) {
   $("#man").innerHTML = [1, 2, 3, 4].map(i => `<li>${esc(t("site.m" + i)).replace(/(src\/userplugins\/dmLogger|dmLogger\.zip|pnpm build|pnpm inject)/g, "<code>$1</code>")}</li>`).join("");
   watchCards();
   const f = $("#live"); try { f.contentWindow.postMessage({ lang: c }, "*"); } catch {}
-  chatLabels();
+  const mk = $("#mock"), want = "mock.html?lang=" + c; if (!mk.src.endsWith(want)) mk.src = want;
 }
 $("#langMenu").innerHTML = Object.entries(LANGS).map(([c, n]) => `<button class="lang-item" data-l="${c}"><img class="flag" src="demo/flags/${c}.svg" alt="">${n}</button>`).join("");
 $("#langBtn").onclick = e => { e.stopPropagation(); $("#lang").classList.toggle("open"); };
@@ -215,35 +205,6 @@ function watchCards() {
   io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add("in"), [...e.target.parentNode.children].indexOf(e.target) * 80); io.unobserve(e.target); } }), { threshold: .2 });
   $$(".card").forEach(c => io.observe(c));
 }
-
-// the chat: a message is sent, edited, then deleted – and DMLogger keeps both
-const DELETED = { en: "deleted", pl: "usunięto", de: "gelöscht", fr: "supprimé", es: "borrado", it: "eliminato", pt: "apagada", ru: "удалено", uk: "видалено", tr: "silindi", ja: "削除済み", zh: "已删除" };
-const EDITED = { en: "edited", pl: "edytowano", de: "bearbeitet", fr: "modifié", es: "editado", it: "modificato", pt: "editada", ru: "изменено", uk: "змінено", tr: "düzenlendi", ja: "編集済み", zh: "已编辑" };
-function chatLabels() { $$(".tagdel").forEach(e => e.textContent = DELETED[document.documentElement.lang] || "deleted"); $$(".ed").forEach(e => e.textContent = "(" + (EDITED[document.documentElement.lang] || "edited") + ")"); }
-const wait = ms => new Promise(r => setTimeout(r, ms));
-function msg(who, color, text, time) {
-  const d = document.createElement("div"); d.className = "m";
-  d.innerHTML = `<div class="av" style="background:${color}">${who[0].toUpperCase()}</div><div><b>${who}</b><small>${time}</small><div class="tx"></div></div>`;
-  d.querySelector(".tx").textContent = text; $("#msgs").appendChild(d); return d;
-}
-async function typeInto(el, text) { el.classList.add("typing"); const tx = el.querySelector(".tx"); tx.textContent = ""; for (const ch of text) { tx.textContent += ch; await wait(28); } el.classList.remove("typing"); }
-async function chat() {
-  for (;;) {
-    $("#msgs").innerHTML = "";
-    const a = msg("alex", "#5865f2", "", "21:14"); await typeInto(a, "you coming tonight?"); await wait(900);
-    const b = msg("sam", "#e67e22", "", "21:15"); await typeInto(b, "yeah, 8pm at the station"); await wait(1400);
-    // sam edits
-    const old = b.querySelector(".tx").textContent; b.querySelector(".tx").textContent = "yeah, 9pm at the station ";
-    const ed = document.createElement("small"); ed.className = "ed"; b.querySelector(".tx").appendChild(ed);
-    const o = document.createElement("div"); o.className = "old"; o.innerHTML = "<s></s>"; o.querySelector("s").textContent = old; b.querySelector(".tx").after(o); chatLabels();
-    await wait(1600);
-    const c = msg("sam", "#e67e22", "", "21:16"); await typeInto(c, "also don't tell anyone about the surprise 🤫"); await wait(1500);
-    // sam deletes
-    c.classList.add("del"); const tg = document.createElement("span"); tg.className = "tagdel"; c.querySelector("b").after(tg); chatLabels();
-    await wait(5200);
-  }
-}
-chat();
 
 // download counter from GitHub
 fetch("https://api.github.com/repos/Yasaiek/DMLogger-for-Vencord/releases").then(r => r.ok ? r.json() : []).then(rs => {

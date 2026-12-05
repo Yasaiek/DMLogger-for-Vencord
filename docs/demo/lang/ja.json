@@ -89,5 +89,6 @@
  "site.supD": "DMLogger は無料で、空き時間に作っています。役に立ったらコーヒーで応援してもらえると続けられます。ありがとう！ ♥",
  "site.foot": "DMLogger は Discord および Vencord とは無関係です。GPL-3.0 ライセンス。",
  "site.changelog": "更新履歴",
- "site.bug": "バグを報告"
+ "site.bug": "バグを報告",
+ "site.mockNote": "Discord ではこう見えます 👀 — プラグインの実際の見た目と文言です。「全バージョンを表示」か入力欄横の 📄 をクリック。"
 }

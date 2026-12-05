@@ -13,6 +13,10 @@
 
 DMLogger 是一个 Vencord 插件，会保留私信中被删除和编辑的消息：在聊天里、在面板中，以及你电脑上的文件里。一个小安装器搞定一切，更新直接在 Discord 内完成。
 
+<p align="center"><img src="../img/zh/chat.png" width="720" alt="DMLogger in Discord"></p>
+
+<p align="center"><img src="../img/zh/panel.png" width="720" alt="DMLogger panel"></p>
+
 - **删除的仍然可见** – 已删除消息带红色标签，已编辑消息下方显示旧文字——重启后依然保留。
 - **面板与搜索** – 每条被删除和编辑的消息：谁、在哪、何时，可搜索。
 - **你的文件夹，你的数据** – 只保存在你的电脑上，文件夹可在插件设置中更改。

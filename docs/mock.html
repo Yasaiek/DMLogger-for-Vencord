@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMLogger – preview</title>
+<!--
+  A faithful copy of how DMLogger looks inside Discord (same colours and layout as the plugin's own styles),
+  with the plugin's real texts from demo/plugin-i18n.json (taken from plugin/dmLogger/index.tsx by tools/site.py).
+  ?lang=xx           language
+  ?scene=chat|panel  what to show (default: both, animated)
+  ?static=1          the finished state, no animation (used for the screenshots in the README)
+-->
+<style>
+:root { --bg: #313338; --bg2: #2b2d31; --bg3: #1e1f22; --input: #383a40; --text: #dbdee1; --head: #f2f3f5; --muted: #949ba4; --link: #00a8fc; --warn: #f0b232; --danger: #f23f43; --pos: #23a55a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; }
+body { font: 16px/1.375 "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; user-select: none; }
+.app { position: relative; width: 100%; height: 100vh; min-height: 460px; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; border-radius: 0; }
+.top { height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid rgba(0,0,0,.28); box-shadow: 0 1px 0 rgba(4,4,5,.1); }
+.top .av { width: 24px; height: 24px; font-size: 11px; }
+.top b { color: var(--head); font-size: 16px; }
+.top .tb { margin-left: auto; display: flex; gap: 14px; color: #b5bac1; }
+.top .tb svg { width: 22px; height: 22px; }
+.top .tb .dl { color: var(--head); position: relative; cursor: pointer; }
+.msgs { flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 18px; }
+.m { position: relative; display: flex; gap: 16px; padding: 2px 48px 2px 16px; margin-top: 17px; animation: in .35s cubic-bezier(.2,.8,.2,1); }
+.m:hover { background: rgba(2,2,2,.06); }
+@keyframes in { from { opacity: 0; transform: translateY(8px); } }
+.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; flex-shrink: 0; }
+.body { min-width: 0; flex: 1; }
+.hd { display: flex; align-items: baseline; gap: 8px; }
+.hd b { color: var(--head); font-weight: 500; font-size: 16px; }
+.hd small { color: var(--muted); font-size: 12px; }
+.tx { white-space: pre-wrap; word-break: break-word; }
+.tx .edl { color: var(--muted); font-size: 10px; margin-left: 4px; }
+.typing::after { content: "▍"; color: var(--muted); animation: blink 1s steps(2) infinite; } @keyframes blink { 50% { opacity: 0; } }
+/* ---- the plugin's own styles (ACC_DELETED, ACC_HIST) ---- */
+.del { margin-top: 2px; display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--danger); border-radius: 8px; padding: 1px 8px; animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+.hist { margin-top: 4px; padding: 6px 10px; border-left: 3px solid var(--warn); border-radius: 4px; background: var(--bg2); font-size: 13px; max-width: 720px; animation: in .4s cubic-bezier(.2,.8,.2,1); }
+.hist .h { color: var(--warn); font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+.hist .tg { margin-left: 8px; color: var(--link); cursor: pointer; font-weight: 600; font-size: 11px; }
+.hist .tg:hover { text-decoration: underline; }
+.hist .vl { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-top: 4px; }
+.hist .ln { margin-top: 3px; line-height: 1.5; }
+.hist .sl { display: inline-block; min-width: 38px; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; margin-right: 6px; opacity: .8; }
+.hist .vt { opacity: .8; white-space: pre-wrap; }
+.hist .now { margin-top: 6px; color: var(--muted); font-size: 11px; font-style: italic; }
+.d { background: rgba(242,63,67,.22); color: var(--danger); text-decoration: line-through; border: 1px solid rgba(242,63,67,.55); border-radius: 4px; padding: 0 2px; }
+.i { background: rgba(35,165,90,.25); color: var(--pos); border: 1px solid rgba(35,165,90,.55); border-radius: 4px; padding: 0 2px; }
+/* message bar */
+.bar { margin: 0 16px 20px; height: 44px; flex-shrink: 0; border-radius: 8px; background: var(--input); display: flex; align-items: center; gap: 14px; padding: 0 14px; color: #6d6f78; font-size: 15px; }
+.bar .plus { width: 24px; height: 24px; border-radius: 50%; background: #b5bac1; color: var(--input); display: grid; place-items: center; font-weight: 800; }
+.bar #ph { flex: 1; }
+.bar .dl { color: #b5bac1; cursor: pointer; display: grid; transition: color .15s; } .bar .dl:hover, .bar .dl.hot { color: var(--head); }
+.bar svg { width: 22px; height: 22px; }
+/* ---- panel (S.* styles of the plugin) ---- */
+.shade { position: absolute; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 5; }
+.shade.on { display: flex; animation: fade .2s; } @keyframes fade { from { opacity: 0; } }
+.modal { width: 100%; max-width: 780px; max-height: 100%; background: var(--bg); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 18px 60px rgba(0,0,0,.5); animation: zoom .25s cubic-bezier(.2,.8,.2,1); }
+@keyframes zoom { from { transform: scale(.94); opacity: 0; } }
+.mh { display: flex; align-items: center; padding: 16px; } .mh b { flex: 1; font-size: 20px; color: var(--head); font-weight: 600; } .mh .x { color: #b5bac1; font-size: 22px; cursor: pointer; line-height: 1; }
+.mc { padding: 0 16px 16px; overflow: hidden; }
+.toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.btn { border: 0; border-radius: 4px; padding: 0 12px; height: 32px; font: inherit; font-size: 14px; font-weight: 500; color: #fff; background: #4e5058; cursor: pointer; }
+.btn.p { background: #5865f2; } .btn.r { background: #da373c; }
+.search { flex: 1 1 160px; min-width: 140px; height: 32px; border-radius: 4px; background: var(--bg3); color: #87898c; font-size: 14px; display: flex; align-items: center; padding: 0 10px; }
+.meta { color: var(--muted); font-size: 12px; }
+.list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.card { background: var(--bg2); border-radius: 8px; padding: 12px 14px; border-left: 4px solid; box-shadow: 0 1px 0 rgba(0,0,0,.2); animation: in .35s cubic-bezier(.2,.8,.2,1) both; }
+.card .tp { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .3px; padding: 2px 8px; border-radius: 10px; color: #fff; }
+.where { color: var(--head); font-weight: 600; font-size: 15px; }
+.cb { color: var(--text); font-size: 15px; line-height: 1.35; margin-top: 2px; }
+.cb .lb { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-right: 6px; }
+/* pointer */
+html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
+#ptr { position: absolute; z-index: 9; left: 60%; top: 110%; pointer-events: none; transition: left .7s cubic-bezier(.2,.8,.2,1), top .7s cubic-bezier(.2,.8,.2,1), transform .15s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top" id="top">
+    <div class="av" style="background:#5865f2">A</div><b id="peer">alex</b>
+    <div class="tb">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+      <span class="dl" id="topBtn" title=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
+    </div>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="bar"><div class="plus">+</div><span id="ph"></span>
+    <span class="dl" id="barBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
+    <svg viewBox="0 0 24 24" fill="#b5bac1"><circle cx="12" cy="12" r="10" fill="none" stroke="#b5bac1" stroke-width="2"/><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/><path d="M8 14.5c1 1.4 2.4 2 4 2s3-.6 4-2" fill="none" stroke="#b5bac1" stroke-width="2" stroke-linecap="round"/></svg>
+  </div>
+  <div class="shade" id="shade"><div class="modal">
+    <div class="mh"><b id="pTitle"></b><span class="x" id="pClose">×</span></div>
+    <div class="mc">
+      <div class="toolbar" id="tbar"></div>
+      <div class="meta" id="count"></div>
+      <div class="list" id="cards"></div>
+    </div>
+  </div></div>
+  <div id="ptr"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+</div>
+<script>
+// texts of the made-up conversation; the plugin's own labels come from plugin-i18n.json
+const M = {
+  en: { m1: "are you coming tonight? 🎉", m2: "yeah, at {t} at the station 🚉", m3: "don't tell anyone about the surprise 🤫", ed: "(edited)", ph: "Message @alex" },
+  pl: { m1: "idziesz dziś wieczorem? 🎉", m2: "jasne, o {t} na dworcu 🚉", m3: "tylko nikomu nie mów o niespodziance 🤫", ed: "(edytowano)", ph: "Napisz do @alex" },
+  de: { m1: "kommst du heute Abend? 🎉", m2: "ja, um {t} am Bahnhof 🚉", m3: "sag niemandem was von der Überraschung 🤫", ed: "(bearbeitet)", ph: "Nachricht an @alex" },
+  fr: { m1: "tu viens ce soir ? 🎉", m2: "oui, à {t}h à la gare 🚉", m3: "ne dis à personne pour la surprise 🤫", ed: "(modifié)", ph: "Envoyer un message à @alex" },
+  es: { m1: "¿vienes esta noche? 🎉", m2: "sí, a las {t} en la estación 🚉", m3: "no le cuentes a nadie lo de la sorpresa 🤫", ed: "(editado)", ph: "Enviar mensaje a @alex" },
+  it: { m1: "vieni stasera? 🎉", m2: "sì, alle {t} in stazione 🚉", m3: "non dire a nessuno della sorpresa 🤫", ed: "(modificato)", ph: "Invia un messaggio a @alex" },
+  pt: { m1: "você vem hoje à noite? 🎉", m2: "sim, às {t} na estação 🚉", m3: "não conta pra ninguém da surpresa 🤫", ed: "(editado)", ph: "Conversar com @alex" },
+  ru: { m1: "придёшь сегодня вечером? 🎉", m2: "да, в {t} на вокзале 🚉", m3: "никому не говори про сюрприз 🤫", ed: "(изменено)", ph: "Написать @alex" },
+  uk: { m1: "прийдеш сьогодні ввечері? 🎉", m2: "так, о {t} на вокзалі 🚉", m3: "нікому не кажи про сюрприз 🤫", ed: "(змінено)", ph: "Написати @alex" },
+  tr: { m1: "bu akşam geliyor musun? 🎉", m2: "evet, saat {t}'da istasyonda 🚉", m3: "sürprizi kimseye söyleme 🤫", ed: "(düzenlendi)", ph: "@alex kişisine mesaj gönder" },
+  ja: { m1: "今夜来る？ 🎉", m2: "うん、{t}時に駅で 🚉", m3: "サプライズのことは誰にも言わないで 🤫", ed: "(編集済み)", ph: "@alex へメッセージを送信" },
+  zh: { m1: "今晚来吗？🎉", m2: "来，{t}点在车站 🚉", m3: "惊喜的事别告诉任何人 🤫", ed: "(已编辑)", ph: "给 @alex 发消息" }
+};
+const q = new URLSearchParams(location.search);
+let lang = q.get("lang") || "en", P = {}, PEN = {};
+const scene = q.get("scene") || "", still = q.get("static") === "1";
+if (still) document.documentElement.classList.add("still");
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const t = (k, v = {}) => (P[k] ?? PEN[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
+const mm = k => (M[lang] || M.en)[k];
+const day = (h, m) => { const d = new Date(); d.setHours(h, m, 0, 0); return d; };
+const dateTag = () => lang === "en" ? "en-GB" : lang;
+const short = d => d.toLocaleString(dateTag(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const hm = d => d.toLocaleTimeString(dateTag(), { hour: "2-digit", minute: "2-digit" });
+const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+
+function msg(who, color, time) {
+  const d = document.createElement("div"); d.className = "m";
+  d.innerHTML = `<div class="av" style="background:${color}">${who[0].toUpperCase()}</div><div class="body"><div class="hd"><b>${who}</b><small>${esc(hm(time))}</small></div><div class="tx"></div></div>`;
+  $("#msgs").appendChild(d); return d;
+}
+async function type(el, text) {
+  const tx = el.querySelector(".tx");
+  if (still) { tx.textContent = text; return; }
+  tx.classList.add("typing"); tx.textContent = "";
+  for (const ch of [...text]) { tx.textContent += ch; await wait(32); }
+  tx.classList.remove("typing");
+}
+// the edit box, exactly like the plugin draws it (BeforeAfterDiff / full versions)
+function hist(el, before, after, at, full) {
+  const [b1, b2] = mm("m2").split("{t}");
+  el.querySelector(".hist")?.remove();
+  const h = document.createElement("div"); h.className = "hist";
+  const head = `<div class="h">${esc(t("ed1"))}<span class="tg">${esc(full ? t("showDiff") : t("showFull"))}</span></div>`;
+  h.innerHTML = head + (full
+    ? `<div class="vl">${esc(t("verN", { n: 1 }))}${esc(t("orig"))} · ${esc(t("changed", { d: short(at) }))}</div><div class="vt">${esc(b1 + before + b2)}</div><div class="now">${esc(t("verNow", { n: 2 }))}</div>`
+    : `<div class="vl">${esc(t("editN", { n: 1 }))} · ${esc(short(at))}</div>
+       <div class="ln"><span class="sl">${esc(t("before"))}</span>${esc(b1)}<span class="d">${before}</span>${esc(b2)}</div>
+       <div class="ln"><span class="sl">${esc(t("after"))}</span>${esc(b1)}<span class="i">${after}</span>${esc(b2)}</div>`);
+  h.querySelector(".tg").onclick = () => hist(el, before, after, at, !full);
+  el.querySelector(".body").appendChild(h);
+}
+function panel(open) {
+  $("#shade").classList.toggle("on", open);
+  if (!open) return;
+  $("#pTitle").textContent = t("pTitle");
+  $("#tbar").innerHTML = `<button class="btn p">${esc(t("fAll"))}</button><button class="btn">${esc(t("fDel"))}</button><button class="btn">${esc(t("fEd"))}</button><div class="search">${esc(t("search"))}</div><button class="btn">${esc(t("refresh"))}</button><button class="btn">${esc(t("folder"))}</button><button class="btn r">${esc(t("clear"))}</button><button class="btn">${esc(t("hide"))}</button>`;
+  $("#count").textContent = t("count", { a: 2, b: 2, p: "%APPDATA%\\Vencord\\dmLogger\\dm-log.txt" });
+  const [b1, b2] = mm("m2").split("{t}");
+  const full = d => d.toLocaleString(dateTag());
+  $("#cards").innerHTML = `
+    <div class="card" style="border-left-color:var(--danger)"><div class="tp"><span class="badge" style="background:var(--danger)">${esc(t("bDel"))}</span><span class="meta">${esc(full(day(21, 18)))}</span></div>
+      <div class="where">${esc(t("wDm", { n: "sam" }))}</div><div class="meta" style="margin:2px 0 8px">sam · ${esc(t("sent", { d: full(day(21, 17)) }))}</div>
+      <div class="cb">${esc(mm("m3"))}</div></div>
+    <div class="card" style="border-left-color:var(--warn);animation-delay:.08s"><div class="tp"><span class="badge" style="background:var(--warn)">${esc(t("bEd"))}</span><span class="meta">${esc(full(day(21, 16)))}</span></div>
+      <div class="where">${esc(t("wDm", { n: "sam" }))}</div><div class="meta" style="margin:2px 0 8px">sam · ${esc(t("sent", { d: full(day(21, 15)) }))}</div>
+      <div class="cb"><span class="lb">${esc(t("lBefore"))}</span><span style="text-decoration:line-through;opacity:.7">${esc(b1 + "8" + b2)}</span></div>
+      <div class="cb"><span class="lb">${esc(t("lAfter"))}</span>${esc(b1 + "9" + b2)}</div></div>`;
+}
+const ptr = $("#ptr");
+async function point(el) {
+  const a = $("#app").getBoundingClientRect(), r = el.getBoundingClientRect();
+  ptr.style.left = (r.left - a.left + r.width / 2) + "px"; ptr.style.top = (r.top - a.top + r.height / 2) + "px";
+  await wait(850); ptr.style.transform = "scale(.8)"; await wait(140); ptr.style.transform = "";
+}
+
+async function play() {
+  for (;;) {
+    $("#msgs").innerHTML = ""; panel(false); ptr.style.top = "110%";
+    $("#ph").textContent = mm("ph"); $("#barBtn").title = t("tip");
+    if (scene !== "panel") {
+      const a = msg("alex", "#5865f2", day(21, 14)); await type(a, mm("m1")); await wait(700);
+      const b = msg("sam", "#e67e22", day(21, 15)); await type(b, mm("m2").replace("{t}", "8")); await wait(1500);
+      // sam edits the message: Discord shows the new text, DMLogger shows what it was
+      b.querySelector(".tx").innerHTML = esc(mm("m2").replace("{t}", "9")) + `<span class="edl">${esc(mm("ed"))}</span>`;
+      hist(b, "8", "9", day(21, 16), false); await wait(2600);
+      const c = msg("sam", "#e67e22", day(21, 17)); await type(c, mm("m3")); await wait(1500);
+      // sam deletes it: the message stays, with the red label
+      const tag = document.createElement("div"); tag.innerHTML = `<span class="del">${esc(t("del"))}</span>`; c.querySelector(".body").appendChild(tag);
+      if (still) break;
+      await wait(2800);
+      if (!scene) { await point($("#barBtn")); panel(true); await wait(5500); await point($("#pClose")); panel(false); await wait(1200); }
+      else await wait(3000);
+    } else {
+      panel(true); if (still) break; await wait(8000);
+    }
+  }
+  document.body.dataset.ready = "1";
+}
+$("#barBtn").onclick = $("#topBtn").onclick = () => panel(true);
+$("#pClose").onclick = () => panel(false);
+$("#shade").onclick = e => { if (e.target.id === "shade") panel(false); };
+addEventListener("message", e => { if (e.data && e.data.lang) { lang = e.data.lang; load().then(() => { $("#ph").textContent = mm("ph"); }); } });
+async function load() {
+  const all = await fetch("demo/plugin-i18n.json").then(r => r.json());
+  PEN = all.en; P = all[lang] || all.en; document.documentElement.lang = lang;
+}
+load().then(play);
+</script>
+</body>
+</html>

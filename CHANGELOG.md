@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- The plugin speaks 12 languages (it follows Discord's language): the deleted label, the edit box, the panel, the settings and the update window.
+- Updates take every file the release lists, so later versions can add files.
+- README and website: screenshots and a live preview of how DMLogger really looks in Discord, in every language.
+
 ## 1.0.0
 
 - First public release of DMLogger for Vencord.

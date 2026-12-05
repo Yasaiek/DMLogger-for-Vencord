@@ -270,8 +270,10 @@ export function installUpdate(_: IpcMainInvokeEvent): boolean {
         const tag = await latestTag();
         const info = await fetchInfo(tag);
         const base = `https://github.com/${REPO}/releases/download/${tag || "v" + info.version}/`;
+        // every file the release lists (newer versions may bring more than index.tsx and native.ts)
+        const names = Object.keys(info.files).filter(f => /^[\w.-]+\.(tsx?|css|json)$/.test(f));
         const got: Record<string, Buffer> = {};
-        for (const f of FILES) {
+        for (const f of names) {
             say("Pobieram " + f + "…");
             const buf = Buffer.from(await (await get(base + f)).arrayBuffer());
             const sum = createHash("sha256").update(buf).digest("hex");
@@ -281,15 +283,15 @@ export function installUpdate(_: IpcMainInvokeEvent): boolean {
         say("SHA-256 OK");
         // kopia starych plików – wracają, jeśli build się nie uda
         const old: Record<string, Buffer | null> = {};
-        for (const f of FILES) old[f] = existsSync(join(pdir, f)) ? await readFile(join(pdir, f)) : null;
+        for (const f of names) old[f] = existsSync(join(pdir, f)) ? await readFile(join(pdir, f)) : null;
         await mkdir(pdir, { recursive: true });
-        for (const f of FILES) await writeFile(join(pdir, f), got[f]);
+        for (const f of names) await writeFile(join(pdir, f), got[f]);
         say("Pliki pluginu podmienione → " + pdir);
         try {
             await build(vdir);
         } catch (e) {
             say("Build nie wyszedł – przywracam poprzednią wersję plików.");
-            for (const f of FILES) if (old[f]) await writeFile(join(pdir, f), old[f]!);
+            for (const f of names) if (old[f]) await writeFile(join(pdir, f), old[f]!);
             throw e;
         }
         say("Gotowe: DMLogger " + info.version);

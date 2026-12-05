@@ -89,5 +89,6 @@
  "site.supD": "DMLogger 是免费的，我利用业余时间开发。如果它对你有帮助，请我喝杯咖啡吧。谢谢！ ♥",
  "site.foot": "DMLogger 与 Discord 和 Vencord 无关。GPL-3.0 许可证。",
  "site.changelog": "更新日志",
- "site.bug": "报告问题"
+ "site.bug": "报告问题",
+ "site.mockNote": "在 Discord 中就是这样 👀——插件真实的外观和文字。点击“显示完整版本”或输入框旁的 📄 图标。"
 }

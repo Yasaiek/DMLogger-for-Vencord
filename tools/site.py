@@ -33,6 +33,21 @@ for d in ("lang", "flags"):
 shutil.copyfile(UI + "/icon.svg", "docs/demo/icon.svg")
 shutil.copyfile(UI + "/icon.svg", "docs/icon.svg")
 
+# ---- the plugin's texts: tools/plugin-i18n.json -> plugin/dmLogger/index.tsx and the site's preview ----
+pi = json.load(open("tools/plugin-i18n.json", encoding="utf-8"))
+for k in pi["en"]:
+    for c, _ in LANGS:
+        assert k in pi[c], (c, k)
+tsx_path = "plugin/dmLogger/index.tsx"
+tsx = open(tsx_path, encoding="utf-8").read()
+blob = json.dumps(pi, ensure_ascii=False, separators=(",", ":"))
+new = re.sub(r"/\*I18N\*/.*?/\*I18N\*/", lambda m: "/*I18N*/" + blob + "/*I18N*/", tsx, count=1, flags=re.S)
+assert "/*I18N*/" in new
+if new != tsx:
+    open(tsx_path, "w", encoding="utf-8", newline="\n").write(new)
+json.dump(pi, open("docs/demo/plugin-i18n.json", "w", encoding="utf-8"), ensure_ascii=False)
+
+
 # ---- READMEs ----
 def strip(s):
     s = re.sub(r"</?b>", "**", s)
@@ -68,6 +83,9 @@ for code, name in LANGS:
     md.append('<p align="center"><a href="%sDMLogger-Setup.exe"><b>⬇ %s</b></a> · <a href="%sdmLogger.zip">%s</a> · <a href="%s">%s</a></p>\n'
               % (rel, d["site.dl"], rel, d["site.zip"], SITE + ("" if code == "en" else "?lang=" + code), d["site"]))
     md.append("## %s\n\n%s\n" % (d["site.h1"], d["site.lead"]))
+    img = "docs/img/%s/" % code if code == "en" else "../img/%s/" % code
+    md.append('<p align="center"><img src="%schat.png" width="720" alt="DMLogger in Discord"></p>\n' % img)
+    md.append('<p align="center"><img src="%spanel.png" width="720" alt="DMLogger panel"></p>\n' % img)
     for i in range(1, 7):
         md.append("- **%s** – %s" % (d["site.f%dt" % i], d["site.f%d" % i]))
     md.append("\n## %s\n" % d["site.howT"])
