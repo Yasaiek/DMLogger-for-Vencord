@@ -2,6 +2,10 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.3.3
+
+- Fix: since 1.3.0 Discord could freeze on start (the window showed but nothing could be clicked). If that happened to you, run the installer once and click Repair.
+
 ## 1.3.2
 
 - The update window shows what's new in your Discord language.

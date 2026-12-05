@@ -40,7 +40,7 @@ type ModalProps = { transitionState: any; onClose: () => void; };
 const Native = VencordNative.pluginHelpers.DMLogger as PluginNative<typeof import("./native")>;
 
 /** Wersja pluginu — wydanie na GitHubie powstaje, gdy ta liczba wzrośnie. */
-export const PLUGIN_VERSION = "1.3.2";
+export const PLUGIN_VERSION = "1.3.3";
 const REPO_URL = "https://github.com/Yasaiek/DMLogger-for-Vencord";
 
 // ---------- języki (12, jak instalator) ----------
@@ -1133,13 +1133,14 @@ const PANEL_CSS = `
 .dml-empty div { font-size: 38px; margin-bottom: 8px; }
 `;
 
+// funkcje, nie gotowe elementy: JSX na poziomie modułu wykonuje się, zanim React Discorda jest gotowy
 const I = {
-    refresh: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>,
-    folder: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>,
-    hide: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.94 17.94A10.5 10.5 0 0 1 12 20C5 20 1 12 1 12a18.4 18.4 0 0 1 5.06-5.94M9.9 4.24A9.7 9.7 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>,
-    trash: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" /></svg>,
-    search: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>,
-    all: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+    refresh: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>,
+    folder: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>,
+    hide: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.94 17.94A10.5 10.5 0 0 1 12 20C5 20 1 12 1 12a18.4 18.4 0 0 1 5.06-5.94M9.9 4.24A9.7 9.7 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>,
+    trash: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" /></svg>,
+    search: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>,
+    all: () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
 };
 
 /** "Melbi (@nr_1)" → ["Melbi", "@nr_1"]; "@nick" → ["nick", ""] */
@@ -1386,7 +1387,7 @@ function Panel({ modalProps, channelId }: { modalProps: ModalProps; channelId?: 
             <ModalHeader>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, flexGrow: 1, minWidth: 0 }}>
                     {sel.kind === "all"
-                        ? <div style={{ width: 36, height: 36, borderRadius: 12, display: "grid", placeItems: "center", background: "var(--brand-500, #5865f2)", color: "#fff" }}>{I.all}</div>
+                        ? <div style={{ width: 36, height: 36, borderRadius: 12, display: "grid", placeItems: "center", background: "var(--brand-500, #5865f2)", color: "#fff" }}>{I.all()}</div>
                         : <Avatar src={selInfo.avatar} name={selInfo.name} size={36} round={selInfo.round} />}
                     <div style={{ minWidth: 0 }}>
                         <Text size="lg" weight="semibold" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{selInfo.name}</Text>
@@ -1402,7 +1403,7 @@ function Panel({ modalProps, channelId }: { modalProps: ModalProps; channelId?: 
                             row={{ key: "all", sel: { kind: "all" }, info: { name: t("srcAll"), sub: "", avatar: null, round: false }, del: entries.filter(e => e.kind === "USUNIĘTO").length, ed: entries.filter(e => e.kind !== "USUNIĘTO").length, last: "" }}
                             on={sel.kind === "all"}
                             onPick={() => setSel({ kind: "all" })}
-                            icon={<div style={{ width: 32, height: 32, borderRadius: 11, display: "grid", placeItems: "center", background: "var(--brand-500, #5865f2)", color: "#fff", flexShrink: 0 }}>{I.all}</div>}
+                            icon={<div style={{ width: 32, height: 32, borderRadius: 11, display: "grid", placeItems: "center", background: "var(--brand-500, #5865f2)", color: "#fff", flexShrink: 0 }}>{I.all()}</div>}
                         />
                         <div className="dml-sh">{t("srcChats")}</div>
                         {allChats.length === 0 && <div style={{ color: "var(--text-muted)", fontSize: 13, padding: "2px 8px" }}>{t("srcEmpty")}</div>}
@@ -1432,12 +1433,12 @@ function Panel({ modalProps, channelId }: { modalProps: ModalProps; channelId?: 
                                 <Seg v="EDYTOWANO" label={t("fEd")} n={inSel.length - nDel} />
                             </div>
                             <label className="dml-search">
-                                {I.search}
+                                {I.search()}
                                 <input value={query} onChange={e => setQuery(e.currentTarget.value)} placeholder={t("search")} />
                             </label>
-                            <button className="dml-ib" title={t("refresh")} onClick={load} disabled={loading} style={loading ? { opacity: .5 } : undefined}>{I.refresh}</button>
-                            <button className="dml-ib" title={t("folder")} onClick={() => Native.openFolder(settings.store.logDir)}>{I.folder}</button>
-                            <button className="dml-ib" title={t("hide")} onClick={clearGhosts}>{I.hide}</button>
+                            <button className="dml-ib" title={t("refresh")} onClick={load} disabled={loading} style={loading ? { opacity: .5 } : undefined}>{I.refresh()}</button>
+                            <button className="dml-ib" title={t("folder")} onClick={() => Native.openFolder(settings.store.logDir)}>{I.folder()}</button>
+                            <button className="dml-ib" title={t("hide")} onClick={clearGhosts}>{I.hide()}</button>
                             <button
                                 className={"dml-ib danger" + (sure ? " sure" : "")}
                                 title={t("clear")}
@@ -1448,7 +1449,7 @@ function Panel({ modalProps, channelId }: { modalProps: ModalProps; channelId?: 
                                     setEntries([]);
                                     setSure(false);
                                 }}
-                            >{sure ? t("sure") : I.trash}</button>
+                            >{sure ? t("sure") : I.trash()}</button>
                         </div>
                         <div className="dml-meta" title={logPath}>{t("count", { a: shown.length, b: entries.length, p: logPath })}</div>
                         <div className="dml-scroll">
