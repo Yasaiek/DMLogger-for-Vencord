@@ -90,5 +90,7 @@
  "site.foot": "DMLogger, Discord veya Vencord ile bağlantılı değildir. GPL-3.0 lisansı.",
  "site.changelog": "Değişiklikler",
  "site.bug": "Hata bildir",
- "site.mockNote": "Discord'da böyle görünüyor 👀 – eklentinin gerçek görünümü ve metinleri. “tam sürümleri göster”e ya da mesaj kutusunun yanındaki 📄 simgesine tıkla."
+ "site.mockNote": "Discord'da böyle görünüyor 👀 – eklentinin gerçek görünümü ve metinleri. “tam sürümleri göster”e ya da mesaj kutusunun yanındaki 📄 simgesine tıkla.",
+ "site.looksT": "🎨 Senin tarzın",
+ "site.looksD": "6 tema, düzenlemeler için 4 görünüm, silinenler için 4 stil ve kapatılabilen animasyonlar – hepsi eklenti ayarlarında. Tıkla, önizleme anında değişir."
 }

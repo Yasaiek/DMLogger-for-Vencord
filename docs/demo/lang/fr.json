@@ -90,5 +90,7 @@
  "site.foot": "DMLogger n'est affilié ni à Discord ni à Vencord. Licence GPL-3.0.",
  "site.changelog": "Nouveautés",
  "site.bug": "Signaler un bug",
- "site.mockNote": "Voilà à quoi ça ressemble dans Discord 👀 – le vrai look et les vrais textes du plugin. Clique sur « voir les versions complètes » ou sur l'icône 📄 près de la zone de saisie."
+ "site.mockNote": "Voilà à quoi ça ressemble dans Discord 👀 – le vrai look et les vrais textes du plugin. Clique sur « voir les versions complètes » ou sur l'icône 📄 près de la zone de saisie.",
+ "site.looksT": "🎨 Ton style",
+ "site.looksD": "6 thèmes, 4 façons d'afficher les modifications, 4 styles pour les supprimés et des animations désactivables – tout dans les réglages du plugin. Clique, l'aperçu change en direct."
 }

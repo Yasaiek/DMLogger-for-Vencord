@@ -24,6 +24,17 @@ DMLogger è un plugin per Vencord che conserva i messaggi eliminati e modificati
 - **Non rompe nulla** – Scrive solo la propria cartella. Impostazioni, temi, Orbek e altri plugin restano.
 - **12 lingue** – L'installer, questo sito e la guida parlano la tua lingua.
 
+## 🎨 Il tuo stile
+
+6 temi, 4 modi di mostrare le modifiche, 4 stili per gli eliminati e animazioni disattivabili – tutto nelle impostazioni del plugin. Clicca, l'anteprima cambia dal vivo.
+
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (predefinito)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – neon, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastello, brillantini</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminale – verde su nero</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – rosa e ciano</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – senza colori</sub></td></tr></table>
+
+- **Aspetto delle modifiche:** Riquadro sotto il messaggio · Nel messaggio (modifiche segnate nel testo) · Compatto – piccola etichetta, clicca per aprire · Minimal – solo il vecchio testo in grigio
+- **Aspetto degli eliminati:** Etichetta rossa · Testo rosso · Barrato · Sbiadito
+- **Animazioni:** Disattivate · Leggere · Pazze (secondo il tema)
+
+
 ## Come funziona
 
 ### Cosa fa DMLogger?

@@ -90,5 +90,7 @@
  "site.foot": "DMLogger steht in keiner Verbindung zu Discord oder Vencord. GPL-3.0-Lizenz.",
  "site.changelog": "Änderungen",
  "site.bug": "Fehler melden",
- "site.mockNote": "So sieht es in Discord aus 👀 – echtes Aussehen und echte Texte des Plugins. Klick auf „ganze Versionen zeigen“ oder das 📄-Symbol am Eingabefeld."
+ "site.mockNote": "So sieht es in Discord aus 👀 – echtes Aussehen und echte Texte des Plugins. Klick auf „ganze Versionen zeigen“ oder das 📄-Symbol am Eingabefeld.",
+ "site.looksT": "🎨 Dein Stil",
+ "site.looksD": "6 Designs, 4 Arten für Bearbeitungen, 4 Stile für Gelöschtes und abschaltbare Animationen – alles in den Plugin-Einstellungen. Klick dich durch, die Vorschau ändert sich live."
 }

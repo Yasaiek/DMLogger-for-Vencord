@@ -20,3 +20,13 @@ for lang in LANGS:
                         "--window-size=%d,%d" % (w, h), "--virtual-time-budget=4000", "--screenshot=" + out,
                         "%s?lang=%s&scene=%s&static=1" % (BASE, lang, scene)], check=True, capture_output=True, timeout=60)
         print(out)
+
+# theme gallery for the READMEs (English texts, the same pictures for every language)
+os.makedirs("docs/img/themes", exist_ok=True)
+for theme, edit, dl in (("discord", "below", "badge"), ("cyber", "below", "badge"), ("anime", "below", "tint"),
+                        ("terminal", "below", "strike"), ("vapor", "compact", "badge"), ("minimal", "minimal", "faded")):
+    out = os.path.abspath("docs/img/themes/%s.png" % theme)
+    subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+                    "--window-size=640,440", "--virtual-time-budget=4000", "--screenshot=" + out,
+                    "%s?lang=en&scene=chat&static=1&theme=%s&edit=%s&del=%s&anim=off" % (BASE, theme, edit, dl)], check=True, capture_output=True, timeout=60)
+    print(out)

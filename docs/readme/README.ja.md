@@ -24,6 +24,17 @@ DMLogger は DM の削除・編集されたメッセージを残す Vencord プ�
 - **ほかを壊さない** – 書くのは自分のフォルダーだけ。設定・テーマ・Orbek・ほかのプラグインはそのまま。
 - **12 言語** – インストーラー、このサイト、ガイドがあなたの言語に対応。
 
+## 🎨 あなたのスタイル
+
+6 つのテーマ、編集の表示 4 種、削除の表示 4 種、オフにできるアニメーション。すべてプラグイン設定で。クリックするとプレビューがすぐ変わります。
+
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord（既定）</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 サイバー – ネオン、グリッチ</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 アニメ UwU – パステル、キラキラ</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 ターミナル – 黒地に緑</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 ヴェイパーウェイヴ – ピンクとシアン</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ ミニマル – 色なし</sub></td></tr></table>
+
+- **編集の表示:** メッセージの下に枠 · メッセージ内（本文で変更を表示） · コンパクト – 小さなラベル、クリックで展開 · ミニマル – 古い文だけをグレーで
+- **削除の表示:** 赤いラベル · 赤い文字 · 取り消し線 · 薄く表示
+- **アニメーション:** オフ · 控えめ · ハデ（テーマにより変化）
+
+
 ## 使い方と仕組み
 
 ### DMLogger は何をするの？

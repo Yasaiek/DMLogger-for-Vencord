@@ -76,6 +76,13 @@ h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; margin: 0 0 26px
 .dc { max-width: 860px; margin: 0 auto; border-radius: 14px; overflow: hidden; border: 1px solid var(--line2); background: #1e1f22; box-shadow: 0 40px 120px -40px rgba(0,0,0,.9), 0 0 80px -30px rgba(88,101,242,.5); }
 .dc-bar { display: flex; align-items: center; gap: 7px; padding: 8px 12px; background: #1e1f22; font-size: 12px; color: #949ba4; }
 .dc-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2f3136; } .dc-bar span { margin-left: 6px; }
+.looks { max-width: 860px; margin: 0 auto 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 18px; }
+.lk b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin-bottom: 6px; }
+.lk div { display: flex; flex-wrap: wrap; gap: 6px; }
+.lk button { font: inherit; font-size: 13px; color: var(--sub); background: rgba(18,20,28,.8); border: 1px solid var(--line2); border-radius: 99px; padding: 5px 12px; cursor: pointer; transition: border-color .2s, color .2s, background .2s, transform .15s; }
+.lk button:hover { color: var(--text); border-color: var(--a2); transform: translateY(-1px); }
+.lk button.on { color: #fff; background: linear-gradient(135deg, var(--a), #7c4dff); border-color: transparent; }
+@media (max-width: 700px) { .looks { grid-template-columns: 1fr; } }
 #mock { display: block; width: 100%; height: 600px; border: 0; background: #313338; }
 /* features */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -137,7 +144,9 @@ footer { padding: 70px 0 40px; text-align: center; color: var(--dim); font-size:
   </div>
 
   <section>
-    <h2 data-t="site.f1t"></h2>
+    <h2 data-t="site.looksT"></h2>
+    <p class="livenote" data-t="site.looksD" style="max-width:720px;margin:-12px auto 22px;text-align:center"></p>
+    <div class="looks" id="looks"></div>
     <div class="dc"><div class="dc-bar"><i></i><i></i><i></i><span>Discord</span></div>
       <iframe id="mock" src="mock.html" title="DMLogger in Discord"></iframe></div>
     <p class="livenote" data-t="site.mockNote"></p>
@@ -159,6 +168,20 @@ footer { padding: 70px 0 40px; text-align: center; color: var(--dim); font-size:
 
 <script>
 const LANGS = { en: "English", pl: "Polski", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", pt: "Português", ru: "Русский", uk: "Українська", tr: "Türkçe", ja: "日本語", zh: "简体中文" };
+// style switcher: the plugin's own option names, the preview reloads with the chosen look
+let PI = {}, LOOK = { theme: "discord", edit: "below", del: "badge", anim: "subtle" };
+const LOOK_OPTS = [["theme", "sTheme", "th_", ["discord", "cyber", "anime", "terminal", "vapor", "minimal"]], ["edit", "sLayout", "ly_", ["below", "inline", "compact", "minimal"]],
+  ["del", "sDelLayout", "dl_", ["badge", "tint", "strike", "faded"]], ["anim", "sAnim", "an_", ["off", "subtle", "fun"]]];
+function renderLooks(c) {
+  const P = PI[c] || PI.en || {}, E = PI.en || {}, pt = k => P[k] ?? E[k] ?? k;
+  $("#looks").innerHTML = LOOK_OPTS.map(([key, title, pre, vals]) => `<div class="lk"><b>${esc(pt(title))}</b><div>${vals.map(v => `<button data-k="${key}" data-v="${v}" class="${LOOK[key] === v ? "on" : ""}">${esc(pt(pre + v))}</button>`).join("")}</div></div>`).join("");
+  $$("#looks button").forEach(b => b.onclick = () => { LOOK[b.dataset.k] = b.dataset.v; renderLooks(c); loadMock(c); });
+  loadMock(c);
+}
+function loadMock(c) {
+  const mk = $("#mock"), want = `mock.html?lang=${c}&theme=${LOOK.theme}&edit=${LOOK.edit}&del=${LOOK.del}&anim=${LOOK.anim}`;
+  if (!mk.src.endsWith(want)) mk.src = want;
+}
 const ICONS = ["👁️", "🔎", "📁", "🔄", "🧩", "🌍"];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 let L = {}, EN = {};
@@ -190,7 +213,8 @@ async function setLang(c) {
   $("#man").innerHTML = [1, 2, 3, 4].map(i => `<li>${esc(t("site.m" + i)).replace(/(src\/userplugins\/dmLogger|dmLogger\.zip|pnpm build|pnpm inject)/g, "<code>$1</code>")}</li>`).join("");
   watchCards();
   const f = $("#live"); try { f.contentWindow.postMessage({ lang: c }, "*"); } catch {}
-  const mk = $("#mock"), want = "mock.html?lang=" + c; if (!mk.src.endsWith(want)) mk.src = want;
+  PI = await fetch("demo/plugin-i18n.json", { cache: "no-cache" }).then(r => r.json()).catch(() => PI);
+  renderLooks(c);
 }
 $("#langMenu").innerHTML = Object.entries(LANGS).map(([c, n]) => `<button class="lang-item" data-l="${c}"><img class="flag" src="demo/flags/${c}.svg" alt="">${n}</button>`).join("");
 $("#langBtn").onclick = e => { e.stopPropagation(); $("#lang").classList.toggle("open"); };

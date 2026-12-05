@@ -2,6 +2,13 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.4.0
+
+- 🎨 6 themes: Discord, Cyber (neon, glitch), Anime UwU (pastel, sparkles), Terminal, Vaporwave and Minimal – the panel follows the theme too.
+- ✏ 4 ways to show edits: box under the message, inside the message (changes marked in the text), compact chip or just the old text.
+- 🗑 4 ways to show deleted messages: red label, red text, struck through or faded.
+- ✨ Animations: off, subtle or fun (each theme has its own). Everything is in the plugin's settings, with a live preview.
+
 ## 1.3.3
 
 - Fix: since 1.3.0 Discord could freeze on start (the window showed but nothing could be clicked). If that happened to you, run the installer once and click Repair.

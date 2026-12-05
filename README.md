@@ -24,6 +24,17 @@ DMLogger is a Vencord plugin that keeps deleted and edited messages from your DM
 - **Plays nice** – Writes only its own folder. Settings, themes, Orbek and other plugins stay.
 - **12 languages** – The installer, this site and the guide speak your language.
 
+## 🎨 Your style
+
+6 themes, 4 ways to show edits, 4 ways to show deleted messages and animations you can switch off – all in the plugin's settings. Click around, the preview changes live.
+
+<table><tr><td align="center"><img src="docs/img/themes/discord.png" width="300"><br><sub>🎮 Discord (default)</sub></td><td align="center"><img src="docs/img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – neon, glitch</sub></td><td align="center"><img src="docs/img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastel, sparkles</sub></td></tr><tr><td align="center"><img src="docs/img/themes/terminal.png" width="300"><br><sub>💻 Terminal – green on black</sub></td><td align="center"><img src="docs/img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – pink & cyan</sub></td><td align="center"><img src="docs/img/themes/minimal.png" width="300"><br><sub>◻ Minimal – no colours</sub></td></tr></table>
+
+- **How edits look:** Box under the message · In the message (changes marked in the text) · Compact – a small chip, click to open · Minimal – just the old text in grey
+- **How deleted messages look:** Red label · Red text · Struck through · Faded
+- **Animations:** Off · Subtle · Fun (depends on the theme)
+
+
 ## How it works
 
 ### What does DMLogger do?

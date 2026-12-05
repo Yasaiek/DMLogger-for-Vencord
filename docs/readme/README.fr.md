@@ -24,6 +24,17 @@ DMLogger est un plugin Vencord qui garde les messages supprimés et modifiés de
 - **Respectueux** – N'écrit que son propre dossier. Réglages, thèmes, Orbek et autres plugins restent.
 - **12 langues** – L'installateur, ce site et le guide parlent ta langue.
 
+## 🎨 Ton style
+
+6 thèmes, 4 façons d'afficher les modifications, 4 styles pour les supprimés et des animations désactivables – tout dans les réglages du plugin. Clique, l'aperçu change en direct.
+
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (par défaut)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – néon, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastel, paillettes</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – vert sur noir</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – rose et cyan</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – sans couleurs</sub></td></tr></table>
+
+- **Apparence des modifications:** Cadre sous le message · Dans le message (changements marqués dans le texte) · Compact – petite étiquette, clique pour ouvrir · Minimal – juste l'ancien texte en gris
+- **Apparence des supprimés:** Étiquette rouge · Texte rouge · Barré · Estompé
+- **Animations:** Désactivées · Discrètes · Folles (selon le thème)
+
+
 ## Comment ça marche
 
 ### Que fait DMLogger ?

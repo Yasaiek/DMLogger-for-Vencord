@@ -24,6 +24,17 @@ DMLogger to plugin do Vencorda, który zatrzymuje usunięte i edytowane wiadomo�
 - **Nic nie psuje** – Zapisuje tylko swój folder. Ustawienia, motywy, Orbek i inne pluginy zostają.
 - **12 języków** – Instalator, ta strona i poradnik mówią w Twoim języku.
 
+## 🎨 Twój styl
+
+6 motywów, 4 sposoby pokazywania edycji, 4 style usuniętych i animacje, które można wyłączyć – wszystko w ustawieniach pluginu. Poklikaj, podgląd zmienia się na żywo.
+
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (domyślny)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – neon, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastele, iskierki</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – zielone na czarnym</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – róż i cyjan</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimalny – bez kolorów</sub></td></tr></table>
+
+- **Jak wyglądają edycje:** Ramka pod wiadomością · W wiadomości (zmiany zaznaczone w tekście) · Kompaktowo – mała plakietka, kliknij, żeby rozwinąć · Minimalnie – sama stara treść na szaro
+- **Jak wyglądają usunięte:** Czerwona plakietka · Czerwony tekst · Przekreślone · Przygaszone
+- **Animacje:** Wyłączone · Delikatne · Szalone (zależą od motywu)
+
+
 ## Jak to działa
 
 ### Co robi DMLogger?

@@ -90,5 +90,7 @@
  "site.foot": "DMLogger 与 Discord 和 Vencord 无关。GPL-3.0 许可证。",
  "site.changelog": "更新日志",
  "site.bug": "报告问题",
- "site.mockNote": "在 Discord 中就是这样 👀——插件真实的外观和文字。点击“显示完整版本”或输入框旁的 📄 图标。"
+ "site.mockNote": "在 Discord 中就是这样 👀——插件真实的外观和文字。点击“显示完整版本”或输入框旁的 📄 图标。",
+ "site.looksT": "🎨 你的风格",
+ "site.looksD": "6 个主题、4 种编辑显示、4 种删除样式，以及可关闭的动画——全在插件设置里。点一点，预览实时变化。"
 }

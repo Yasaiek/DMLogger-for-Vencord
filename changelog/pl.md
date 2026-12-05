@@ -1,5 +1,12 @@
 # DMLogger – pl
 
+## 1.4.0
+
+- 🎨 6 motywów: Discord, Cyber (neon, glitch), Anime UwU (pastele, iskierki), Terminal, Vaporwave i Minimalny – panel też zmienia wygląd.
+- ✏ 4 sposoby pokazywania edycji: ramka pod wiadomością, w samej wiadomości (zmiany zaznaczone w tekście), mała plakietka albo sama stara treść.
+- 🗑 4 style usuniętych: czerwona plakietka, czerwony tekst, przekreślone albo przygaszone.
+- ✨ Animacje: wyłączone, delikatne albo szalone (każdy motyw ma swoje). Wszystko w ustawieniach pluginu, z podglądem na żywo.
+
 ## 1.3.3
 
 - Poprawka: od 1.3.0 Discord mógł się zawieszać przy starcie (okno było widać, ale nic nie dało się kliknąć). Jeśli Ci się to zdarzyło, uruchom raz instalator i kliknij Napraw.

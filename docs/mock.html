@@ -73,6 +73,7 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
 #ptr { position: absolute; z-index: 9; left: 60%; top: 110%; pointer-events: none; transition: left .7s cubic-bezier(.2,.8,.2,1), top .7s cubic-bezier(.2,.8,.2,1), transform .15s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
 </style>
 <link rel="stylesheet" href="demo/panel.css">
+<link rel="stylesheet" href="demo/theme.css">
 </head>
 <body>
 <div class="app" id="app">
@@ -137,18 +138,35 @@ async function type(el, text) {
   tx.classList.remove("typing");
 }
 // the edit box, exactly like the plugin draws it (BeforeAfterDiff / full versions)
-function hist(el, before, after, at, full) {
+// how DMLogger draws edits/deletions: the same classes as the plugin (demo/theme.css comes from its THEME_CSS)
+const LOOK = { theme: q.get("theme") || "discord", edit: q.get("edit") || "below", del: q.get("del") || "badge", anim: q.get("anim") || "subtle" };
+const lookCls = () => `dml-t-${LOOK.theme} dml-an-${LOOK.anim}`;
+function hist(el, before, after, at, full, open) {
   const [b1, b2] = mm("m2").split("{t}");
-  el.querySelector(".hist")?.remove();
-  const h = document.createElement("div"); h.className = "hist";
-  const head = `<div class="h">${esc(t("ed1"))}<span class="tg">${esc(full ? t("showDiff") : t("showFull"))}</span></div>`;
-  h.innerHTML = head + (full
-    ? `<div class="vl">${esc(t("verN", { n: 1 }))}${esc(t("orig"))} · ${esc(t("changed", { d: short(at) }))}</div><div class="vt">${esc(b1 + before + b2)}</div><div class="now">${esc(t("verNow", { n: 2 }))}</div>`
-    : `<div class="vl">${esc(t("editN", { n: 1 }))} · ${esc(short(at))}</div>
-       <div class="ln"><span class="sl">${esc(t("before"))}</span>${esc(b1)}<span class="d">${before}</span>${esc(b2)}</div>
-       <div class="ln"><span class="sl">${esc(t("after"))}</span>${esc(b1)}<span class="i">${after}</span>${esc(b2)}</div>`);
-  h.querySelector(".tg").onclick = () => hist(el, before, after, at, !full);
-  el.querySelector(".body").appendChild(h);
+  el.querySelector(".dml-acc.ed")?.remove();
+  const w = document.createElement("div"); w.className = "dml-acc ed " + lookCls();
+  const tx = el.querySelector(".tx");
+  tx.style.display = LOOK.edit === "inline" ? "none" : "";
+  const box = () => `<div class="dml-ebox"><div class="dml-h">${esc(t("ed1"))}<span class="dml-tg" data-a="full">${esc(full ? t("showDiff") : t("showFull"))}</span>${LOOK.edit !== "below" ? '<span class="dml-tg" data-a="close">✕</span>' : ""}</div>` + (full
+    ? `<div class="dml-vl">${esc(t("verN", { n: 1 }))}${esc(t("orig"))} · ${esc(t("changed", { d: short(at) }))}</div><div class="dml-vt">${esc(b1 + before + b2)}</div><div class="dml-now">${esc(t("verNow", { n: 2 }))}</div>`
+    : `<div class="dml-vl">${esc(t("editN", { n: 1 }))} · ${esc(short(at))}</div>`
+      + `<div class="dml-vt" style="opacity:1"><div class="dml-ln"><span class="dml-sl">${esc(t("before"))}</span>${esc(b1)}<span class="dml-d">${before}</span>${esc(b2)}</div>`
+      + `<div class="dml-ln"><span class="dml-sl">${esc(t("after"))}</span>${esc(b1)}<span class="dml-i">${after}</span>${esc(b2)}</div></div>`) + "</div>";
+  if (open || LOOK.edit === "below") w.innerHTML = box();
+  else if (LOOK.edit === "inline") w.innerHTML = `<div class="dml-inl">${esc(b1)}<span class="dml-d">${before}</span><span class="dml-i">${after}</span>${esc(b2)}<span class="dml-mark" data-a="open">✏</span></div>`;
+  else if (LOOK.edit === "compact") w.innerHTML = `<span class="dml-chip" data-a="open">✏ ${esc(t("chip", { n: 1 }))}</span>`;
+  else w.innerHTML = `<div class="dml-min" data-a="open" style="cursor:pointer">↳ ${esc(t("was"))} <s>${esc(b1 + before + b2)}</s></div>`;
+  w.querySelectorAll("[data-a]").forEach(x => x.onclick = () => {
+    const a = x.dataset.a;
+    hist(el, before, after, at, a === "full" ? !full : full, a === "close" ? false : a === "open" ? true : open);
+  });
+  el.querySelector(".body").appendChild(w);
+}
+function deleted(el) {
+  const w = document.createElement("div"); w.className = "dml-acc " + lookCls();
+  w.innerHTML = LOOK.del === "badge" ? `<span class="dml-badge">${esc(t("del"))}</span>` : `<span class="dml-badge sm" title="${esc(t("del"))}">🗑</span>`;
+  if (LOOK.del !== "badge") { el.querySelector(".body").classList.add(...lookCls().split(" ")); el.querySelector(".tx").classList.add("dml-c-" + LOOK.del); }
+  el.querySelector(".body").appendChild(w);
 }
 const IC = {
   all: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
@@ -162,6 +180,7 @@ let panelFilter = "all";
 function panel(open) {
   $("#shade").classList.toggle("on", open);
   if (!open) return;
+  document.querySelector(".dml-wrap").className = "dml-wrap " + lookCls();
   const sel = panelSel, cur = SRC.find(x => x.k === sel);
   const av = (x, size = 32) => `<div class="av32" style="width:${size}px;height:${size}px;background:${x.c};border-radius:${x.sq ? Math.round(size / 3) + "px" : "50%"};font-size:${Math.round(size * .4)}px">${x.l}</div>`;
   const allIcon = `<div style="width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:#5865f2;color:#fff;flex-shrink:0">${IC.all}</div>`;
@@ -229,7 +248,7 @@ async function play() {
       hist(b, "8", "9", day(21, 16), false); $("#cnt").textContent = "1"; await wait(2600);
       const c = msg("sam", "#e67e22", day(21, 17)); await type(c, mm("m3")); await wait(1500);
       // sam deletes it: the message stays, with the red label
-      const tag = document.createElement("div"); tag.innerHTML = `<span class="del">${esc(t("del"))}</span>`; c.querySelector(".body").appendChild(tag); $("#cnt").textContent = "2";
+      deleted(c); $("#cnt").textContent = "2";
       if (still) break;
       await wait(2800);
       if (!scene) { await point($("#barBtn")); panel(true); await wait(5500); await point(document.getElementById("pClose")); panel(false); await wait(1200); }

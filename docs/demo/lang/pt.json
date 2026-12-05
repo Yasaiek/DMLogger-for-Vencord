@@ -90,5 +90,7 @@
  "site.foot": "O DMLogger não é afiliado ao Discord nem ao Vencord. Licença GPL-3.0.",
  "site.changelog": "Novidades",
  "site.bug": "Relatar um bug",
- "site.mockNote": "É assim que fica no Discord 👀 – visual e textos reais do plugin. Clique em “ver versões completas” ou no ícone 📄 ao lado da caixa de mensagem."
+ "site.mockNote": "É assim que fica no Discord 👀 – visual e textos reais do plugin. Clique em “ver versões completas” ou no ícone 📄 ao lado da caixa de mensagem.",
+ "site.looksT": "🎨 Seu estilo",
+ "site.looksD": "6 temas, 4 jeitos de mostrar edições, 4 estilos para apagadas e animações que dá para desligar – tudo nas configurações do plugin. Clique, a prévia muda na hora."
 }

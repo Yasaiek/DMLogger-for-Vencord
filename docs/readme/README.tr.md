@@ -24,6 +24,17 @@ DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir V
 - **Hiçbir şeyi bozmaz** – Yalnızca kendi klasörünü yazar. Ayarlar, temalar, Orbek ve diğer eklentiler kalır.
 - **12 dil** – Yükleyici, bu site ve rehber senin dilini konuşur.
 
+## 🎨 Senin tarzın
+
+6 tema, düzenlemeler için 4 görünüm, silinenler için 4 stil ve kapatılabilen animasyonlar – hepsi eklenti ayarlarında. Tıkla, önizleme anında değişir.
+
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (varsayılan)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Siber – neon, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastel, ışıltı</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – siyah üstüne yeşil</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – pembe ve camgöbeği</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – renksiz</sub></td></tr></table>
+
+- **Düzenlemeler nasıl görünsün:** Mesajın altında kutu · Mesajın içinde (değişiklikler metinde işaretli) · Kompakt – küçük etiket, açmak için tıkla · Minimal – yalnızca gri eski metin
+- **Silinenler nasıl görünsün:** Kırmızı etiket · Kırmızı metin · Üstü çizili · Soluk
+- **Animasyonlar:** Kapalı · Hafif · Çılgın (temaya göre)
+
+
 ## Nasıl çalışır
 
 ### DMLogger ne yapar?

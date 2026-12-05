@@ -24,6 +24,17 @@ O DMLogger é um plugin para Vencord que guarda mensagens apagadas e editadas da
 - **Não quebra nada** – Grava só a própria pasta. Configurações, temas, Orbek e outros plugins ficam.
 - **12 idiomas** – O instalador, este site e o guia falam a sua língua.
 
+## 🎨 Seu estilo
+
+6 temas, 4 jeitos de mostrar edições, 4 estilos para apagadas e animações que dá para desligar – tudo nas configurações do plugin. Clique, a prévia muda na hora.
+
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (padrão)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – neon, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastel, brilhinhos</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – verde no preto</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – rosa e ciano</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – sem cores</sub></td></tr></table>
+
+- **Como as edições aparecem:** Caixa embaixo da mensagem · Na mensagem (mudanças marcadas no texto) · Compacto – etiqueta pequena, clique para abrir · Minimal – só o texto antigo em cinza
+- **Como as apagadas aparecem:** Etiqueta vermelha · Texto vermelho · Riscado · Apagado
+- **Animações:** Desligadas · Suaves · Doidas (depende do tema)
+
+
 ## Como funciona
 
 ### O que o DMLogger faz?

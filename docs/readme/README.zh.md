@@ -24,6 +24,17 @@ DMLogger 是一个 Vencord 插件，会保留私信中被删除和编辑的消�
 - **互不干扰** – 只写入自己的文件夹。设置、主题、Orbek 和其他插件都保留。
 - **12 种语言** – 安装器、本网站和指南都支持你的语言。
 
+## 🎨 你的风格
+
+6 个主题、4 种编辑显示、4 种删除样式，以及可关闭的动画——全在插件设置里。点一点，预览实时变化。
+
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord（默认）</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 赛博 – 霓虹、故障风</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 动漫 UwU – 粉彩、闪闪</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 终端 – 黑底绿字</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 蒸汽波 – 粉与青</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ 极简 – 无颜色</sub></td></tr></table>
+
+- **编辑的显示方式:** 消息下方的框 · 在消息中（在文字里标出改动） · 紧凑 – 小标签，点击展开 · 极简 – 只显示灰色旧文字
+- **删除的显示方式:** 红色标签 · 红色文字 · 删除线 · 变淡
+- **动画:** 关闭 · 轻微 · 疯狂（随主题变化）
+
+
 ## 工作原理
 
 ### DMLogger 能做什么？
