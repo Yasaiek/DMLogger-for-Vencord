@@ -13,6 +13,8 @@
 
 DMLogger es un plugin de Vencord que guarda los mensajes borrados y editados de tus MD: en el chat, en un panel y en un archivo en tu ordenador. Un pequeño instalador lo prepara todo, y se actualiza solo dentro de Discord.
 
+> **🔥 Discord Phoenix** – Discord está lanzando Phoenix, su nueva app reescrita en Rust, por ahora en acceso anticipado para Nitro. No tiene Vencord, así que DMLogger aún no funciona en ella. Por ahora usa el Discord normal: Ajustes → Phoenix y vuelve atrás. Hay una versión de DMLogger para Phoenix en camino: mediante Vencord si llega a Phoenix, o como plugin independiente sin Vencord.
+
 <p align="center"><img src="../img/es/chat.png" width="720" alt="DMLogger in Discord"></p>
 
 <p align="center"><img src="../img/es/panel.png" width="720" alt="DMLogger panel"></p>

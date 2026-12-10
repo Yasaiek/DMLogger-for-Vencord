@@ -13,6 +13,8 @@
 
 DMLogger ist ein Vencord-Plugin, das gelöschte und bearbeitete Nachrichten aus deinen DMs behält: im Chat, in einem Panel und in einer Datei auf deinem Computer. Ein kleiner Installer richtet alles ein, und es aktualisiert sich direkt in Discord.
 
+> **🔥 Discord Phoenix** – Discord führt Phoenix ein – die neue, in Rust neu gebaute App, vorerst im Early Access für Nitro. Sie hat kein Vencord, daher läuft DMLogger dort noch nicht. Nutze vorerst das normale Discord: Einstellungen → Phoenix und zurückwechseln. Eine DMLogger-Version für Phoenix ist unterwegs – über Vencord, falls es zu Phoenix kommt, oder als eigenständiges Plugin ohne Vencord.
+
 <p align="center"><img src="../img/de/chat.png" width="720" alt="DMLogger in Discord"></p>
 
 <p align="center"><img src="../img/de/panel.png" width="720" alt="DMLogger panel"></p>

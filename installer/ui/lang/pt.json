@@ -63,6 +63,8 @@
  "site.eyebrow": "Plugin para Vencord · grátis · código aberto",
  "site.h1": "Veja o que você não deveria 🤫",
  "site.lead": "O DMLogger é um plugin para Vencord que guarda mensagens apagadas e editadas das suas DMs: no chat, num painel e num arquivo no seu computador. Um instalador pequeno prepara tudo, e ele se atualiza sozinho dentro do Discord.",
+ "site.phxT": "Discord Phoenix",
+ "site.phx": "O Discord está lançando o Phoenix – seu novo app reescrito em Rust, por enquanto em acesso antecipado para Nitro. Ele não tem Vencord, então o DMLogger ainda não funciona nele. Por enquanto, use o Discord normal: Configurações → Phoenix e volte. Uma versão do DMLogger para o Phoenix está a caminho – pelo Vencord, se ele chegar ao Phoenix, ou como plugin independente sem Vencord.",
  "site.dl": "Baixar o instalador",
  "site.zip": "Pasta do plugin (.zip)",
  "site.gh": "Código no GitHub",

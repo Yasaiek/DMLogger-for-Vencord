@@ -12,6 +12,8 @@
 <style>
 @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 :root { --bg: #08090d; --panel: #12141c; --panel2: #191c27; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.15); --text: #f1f3f8; --sub: #a3a9b8; --dim: #6f7586; --a: #5865f2; --a2: #8b95ff; --pink: #c58bff; --red: #f2555a; --ok: #3ccf91; --ease: cubic-bezier(.2,.8,.2,1); }
+.phx { display: flex; gap: 16px; align-items: flex-start; max-width: 920px; margin: 0 auto; padding: 20px 24px; border-radius: 16px; background: linear-gradient(135deg, rgba(255,120,60,.12), rgba(255,60,120,.06)); border: 1px solid rgba(255,120,60,.4); }
+.phx .phxic { font-size: 30px; line-height: 1; } .phx h3 { margin: 0 0 6px; font-size: 18px; } .phx p { margin: 0; color: var(--sub); font-size: 15px; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -142,6 +144,8 @@ footer { padding: 70px 0 40px; text-align: center; color: var(--dim); font-size:
       <p class="livenote" data-t="site.demo"></p>
     </div>
   </div>
+
+  <section id="phoenix"><div class="phx"><span class="phxic">🔥</span><div><h3 data-t="site.phxT"></h3><p data-t="site.phx"></p></div></div></section>
 
   <section>
     <h2 data-t="site.looksT"></h2>

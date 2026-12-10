@@ -63,6 +63,8 @@
  "site.eyebrow": "Vencord プラグイン · 無料 · オープンソース",
  "site.h1": "見ちゃいけないものを見よう 🤫",
  "site.lead": "DMLogger は DM の削除・編集されたメッセージを残す Vencord プラグインです。チャット内、パネル、そしてパソコン上のファイルに。小さなインストーラーですべて準備でき、更新は Discord の中で行われます。",
+ "site.phxT": "Discord Phoenix",
+ "site.phx": "DiscordはRustで作り直した新しいアプリPhoenixを、まずNitroの早期アクセスで提供しています。Vencordが入っていないため、DMLoggerはまだ動きません。今は通常のDiscordを使ってください：設定 → Phoenixで元に戻せます。Phoenix向けのDMLoggerも準備中です。VencordがPhoenixに対応すればVencord経由で、そうでなければVencordなしの単体プラグインとして提供します。",
  "site.dl": "インストーラーをダウンロード",
  "site.zip": "プラグインフォルダー（.zip）",
  "site.gh": "GitHub のソース",

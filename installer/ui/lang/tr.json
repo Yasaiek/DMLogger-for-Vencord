@@ -63,6 +63,8 @@
  "site.eyebrow": "Vencord eklentisi · ücretsiz · açık kaynak",
  "site.h1": "Görmemen gerekeni gör 🤫",
  "site.lead": "DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir Vencord eklentisidir: sohbette, bir panelde ve bilgisayarındaki bir dosyada. Küçük bir yükleyici her şeyi kurar, güncellemeler de doğrudan Discord'da gelir.",
+ "site.phxT": "Discord Phoenix",
+ "site.phx": "Discord, Rust ile yeniden yazılmış yeni uygulaması Phoenix'i şimdilik Nitro erken erişimiyle sunuyor. İçinde Vencord yok, bu yüzden DMLogger onda henüz çalışmıyor. Şimdilik normal Discord'u kullan: Ayarlar → Phoenix ve geri geç. Phoenix için bir DMLogger sürümü yolda – Vencord Phoenix'e gelirse onun üzerinden, gelmezse Vencord olmadan bağımsız bir eklenti olarak.",
  "site.dl": "Yükleyiciyi indir",
  "site.zip": "Eklenti klasörü (.zip)",
  "site.gh": "GitHub'da kaynak",
