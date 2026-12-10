@@ -67,6 +67,7 @@
  "site.phx": "Discord führt Phoenix ein – die neue, in Rust neu gebaute App, vorerst im Early Access für Nitro. Sie hat kein Vencord, daher läuft DMLogger dort noch nicht. Nutze vorerst das normale Discord: Einstellungen → Phoenix und zurückwechseln. Eine DMLogger-Version für Phoenix ist unterwegs – über Vencord, falls es zu Phoenix kommt, oder als eigenständiges Plugin ohne Vencord.",
  "site.dl": "Installer herunterladen",
  "site.zip": "Plugin-Ordner (.zip)",
+ "site.next": "🔥 Neues Discord Phoenix ↓",
  "site.gh": "Quellcode auf GitHub",
  "site.demo": "Probier den Installer aus – hier läuft er mit erfundenen Daten.",
  "site.f1t": "Gelöschtes bleibt sichtbar",

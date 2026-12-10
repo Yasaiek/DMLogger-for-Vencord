@@ -67,6 +67,7 @@
  "site.phx": "DiscordはRustで作り直した新しいアプリPhoenixを、まずNitroの早期アクセスで提供しています。Vencordが入っていないため、DMLoggerはまだ動きません。今は通常のDiscordを使ってください：設定 → Phoenixで元に戻せます。Phoenix向けのDMLoggerも準備中です。VencordがPhoenixに対応すればVencord経由で、そうでなければVencordなしの単体プラグインとして提供します。",
  "site.dl": "インストーラーをダウンロード",
  "site.zip": "プラグインフォルダー（.zip）",
+ "site.next": "🔥 新しいDiscord Phoenix ↓",
  "site.gh": "GitHub のソース",
  "site.demo": "インストーラーを試してみよう。ここでは架空のデータで動きます。",
  "site.f1t": "削除されても見える",

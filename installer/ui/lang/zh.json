@@ -67,6 +67,7 @@
  "site.phx": "Discord 正在推出 Phoenix——用 Rust 重写的新应用，目前为 Nitro 抢先体验。它没有 Vencord，所以 DMLogger 暂时无法在其中使用。请暂时使用普通 Discord：设置 → Phoenix 并切换回去。适用于 Phoenix 的 DMLogger 版本正在准备中——如果 Vencord 支持 Phoenix 就通过 Vencord，否则作为不依赖 Vencord 的独立插件。",
  "site.dl": "下载安装器",
  "site.zip": "插件文件夹（.zip）",
+ "site.next": "🔥 全新 Discord Phoenix ↓",
  "site.gh": "GitHub 源码",
  "site.demo": "试试安装器——这里使用的是虚构数据。",
  "site.f1t": "删除的仍然可见",

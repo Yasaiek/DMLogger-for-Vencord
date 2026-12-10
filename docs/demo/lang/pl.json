@@ -67,6 +67,7 @@
  "site.phx": "Discord udostępnia Feniksa – nową aplikację przepisaną w Rust, na razie we wczesnym dostępie dla Nitro. Nie ma w niej Vencorda, więc DMLogger jeszcze w niej nie działa. Na razie korzystaj ze zwykłego Discorda: Ustawienia → Feniks i przełącz z powrotem. Wersja DMLoggera dla Feniksa jest w drodze – przez Vencorda, jeśli pojawi się w Feniksie, albo jako samodzielny plugin bez Vencorda.",
  "site.dl": "Pobierz instalator",
  "site.zip": "Folder pluginu (.zip)",
+ "site.next": "🔥 Nowy Discord Feniks ↓",
  "site.gh": "Kod na GitHubie",
  "site.demo": "Wypróbuj instalator. Tutaj działa na zmyślonych danych.",
  "site.f1t": "Usunięte zostają widoczne",

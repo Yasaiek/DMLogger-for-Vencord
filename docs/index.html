@@ -14,6 +14,10 @@
 :root { --bg: #08090d; --panel: #12141c; --panel2: #191c27; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.15); --text: #f1f3f8; --sub: #a3a9b8; --dim: #6f7586; --a: #5865f2; --a2: #8b95ff; --pink: #c58bff; --red: #f2555a; --ok: #3ccf91; --ease: cubic-bezier(.2,.8,.2,1); }
 .phx { display: flex; gap: 16px; align-items: flex-start; max-width: 920px; margin: 0 auto; padding: 20px 24px; border-radius: 16px; background: linear-gradient(135deg, rgba(255,120,60,.12), rgba(255,60,120,.06)); border: 1px solid rgba(255,120,60,.4); }
 .phx .phxic { font-size: 30px; line-height: 1; } .phx h3 { margin: 0 0 6px; font-size: 18px; } .phx p { margin: 0; color: var(--sub); font-size: 15px; }
+.btn.phxbtn { color: #fff; border: 0; background: linear-gradient(135deg, #ff4d3d, #e0115f); box-shadow: 0 10px 30px -10px rgba(255,60,60,.75); }
+.btn.phxbtn:hover { background: linear-gradient(135deg, #ff6a4d, #f0206f); }
+.phx.pulse { animation: phxPulse 1.9s ease; }
+@keyframes phxPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,120,60,0); } 25%, 60% { box-shadow: 0 0 0 4px rgba(255,120,60,.55), 0 0 40px rgba(255,120,60,.35); } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Hiragino Sans", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -133,6 +137,7 @@ footer { padding: 70px 0 40px; text-align: center; color: var(--dim); font-size:
         <a class="btn primary" href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/DMLogger-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg><span data-t="site.dl"></span></a>
         <a class="btn" href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmLogger.zip" data-t="site.zip"></a>
         <a class="btn" href="https://github.com/Yasaiek/DMLogger-for-Vencord" data-t="site.gh"></a>
+        <a class="btn phxbtn" href="#phoenix" id="nextBtn" data-t="site.next"></a>
       </div>
       <div class="count" id="count"></div>
     </div>
@@ -248,6 +253,13 @@ fetch("https://api.github.com/repos/Yasaiek/DMLogger-for-Vencord/releases").then
   let n = 0; for (const r of rs) for (const a of r.assets || []) if (/\.(exe|zip)$/.test(a.name)) n += a.download_count;
   if (rs.length) $("#count").textContent = "v" + rs[0].tag_name.replace(/^v/, "") + (n ? " · " + n.toLocaleString() + " ⬇" : "");
 }).catch(() => {});
+
+// after a download (and with "What next?"): the page goes down to the Phoenix note and the steps after it
+(() => {
+  const go = () => { const p = document.querySelector('#phoenix .phx'); if (!p) return; p.scrollIntoView({ behavior: 'smooth', block: 'center' }); p.classList.remove('pulse'); void p.offsetWidth; p.classList.add('pulse'); };
+  document.querySelectorAll('.cta .btn.primary').forEach((b) => b.addEventListener('click', () => setTimeout(go, 700)));
+  const n = document.getElementById('nextBtn'); if (n) n.addEventListener('click', (e) => { e.preventDefault(); go(); });
+})();
 </script>
 </body>
 </html>

@@ -67,6 +67,7 @@
  "site.phx": "Discord, Rust ile yeniden yazılmış yeni uygulaması Phoenix'i şimdilik Nitro erken erişimiyle sunuyor. İçinde Vencord yok, bu yüzden DMLogger onda henüz çalışmıyor. Şimdilik normal Discord'u kullan: Ayarlar → Phoenix ve geri geç. Phoenix için bir DMLogger sürümü yolda – Vencord Phoenix'e gelirse onun üzerinden, gelmezse Vencord olmadan bağımsız bir eklenti olarak.",
  "site.dl": "Yükleyiciyi indir",
  "site.zip": "Eklenti klasörü (.zip)",
+ "site.next": "🔥 Yeni Discord Phoenix ↓",
  "site.gh": "GitHub'da kaynak",
  "site.demo": "Yükleyiciyi dene – burada uydurma verilerle çalışıyor.",
  "site.f1t": "Silinen görünür kalır",
