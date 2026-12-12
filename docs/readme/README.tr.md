@@ -15,6 +15,8 @@ DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir V
 
 > **🔥 Discord Phoenix** – DMLogger artık Phoenix'te – Discord'un Rust ile yeniden yazılan yeni uygulamasında – onun için bir eklenti yükleyicisi olan Sunbird ile çalışıyor. Sunbird'ü kur ve Discord'u bir kez onunla aç, sonra kurulumu çalıştırıp Discord Phoenix (Sunbird) seç. Ya da Sunbird eklentisini (.zip) indir ve dmlogger.js'i Ayarlar → Sunbird → Plugins → + File ile ekle. Silinen mesajlar sohbette kırmızı kalır, düzenlenenlerde eski metin görünür ve Sunbird DMLogger'ı kendisi günceller.
 >
+> ⚠️ Sunbird 0.8.2'ye güncellendikten sonra DMLogger Phoenix'ten mi kayboldu? Normal Discord kurulumunun Phoenix'i için Sunbird 0.8.2 eklentilerini yeni bir klasörde (Discord\\phoenix\\sunbird) tutuyor ve eskisini geride bıraktı. Discord'u kapat ve yükleyiciyi bir kez çalıştır (1.5.7 veya daha yeni): DMLogger'ı yeni klasöre koyar, günlüğünü ve ayarlarını taşır. Diğer Sunbird eklentilerini ve temalarını Sunbird'de yeniden eklemen gerekir.
+>
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird eklentisi (.zip)</b></a> · <a href="https://sunbird.tools/">Sunbird'ü indir</a>
 
 <details open>

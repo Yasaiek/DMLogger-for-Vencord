@@ -15,6 +15,8 @@ DMLogger es un plugin de Vencord que guarda los mensajes borrados y editados de 
 
 > **🔥 Discord Phoenix** – DMLogger ya funciona en Phoenix –la nueva app de Discord reescrita en Rust– con Sunbird, un cargador de plugins para ella. Instala Sunbird y abre Discord una vez con él; luego ejecuta el instalador y elige Discord Phoenix (Sunbird). O descarga el plugin para Sunbird (.zip) y añade dmlogger.js en Ajustes → Sunbird → Plugins → + File. Los mensajes borrados se quedan en rojo en el chat, los editados muestran el texto anterior y Sunbird actualiza DMLogger solo.
 >
+> ⚠️ ¿DMLogger desapareció de Phoenix tras actualizar Sunbird a 0.8.2? Para el Phoenix de una instalación normal de Discord, Sunbird 0.8.2 guarda sus plugins en una carpeta nueva (Discord\\phoenix\\sunbird) y dejó atrás la antigua. Cierra Discord y ejecuta el instalador una vez (1.5.7 o más reciente): pone DMLogger en la carpeta nueva y trae tu registro y tus ajustes. Los demás plugins y temas de Sunbird hay que añadirlos de nuevo en Sunbird.
+>
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Plugin para Sunbird (.zip)</b></a> · <a href="https://sunbird.tools/">Conseguir Sunbird</a>
 
 <details open>

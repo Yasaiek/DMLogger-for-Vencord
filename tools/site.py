@@ -90,8 +90,8 @@ for code, name in LANGS:
     gif = "docs/img/shh.gif" if code == "en" else "../img/shh.gif"
     h1 = d["site.h1"].replace("🤫", '<img src="%s" height="40" alt="🤫">' % gif)
     md.append("## %s\n\n%s\n" % (h1, d["site.lead"]))
-    md.append("> **🔥 %s** – %s\n>\n> <a href=\"%sdmlogger-sunbird.zip\"><b>⬇ %s</b></a> · <a href=\"https://sunbird.tools/\">%s</a>\n"
-              % (d["site.phxT"], d["site.phx"], rel, d["site.sbZip"], d["site.sbGet"]))
+    md.append("> **🔥 %s** – %s\n>\n> %s\n>\n> <a href=\"%sdmlogger-sunbird.zip\"><b>⬇ %s</b></a> · <a href=\"https://sunbird.tools/\">%s</a>\n"
+              % (d["site.phxT"], d["site.phx"], d["site.phxMove"].replace("\\", "\\\\"), rel, d["site.sbZip"], d["site.sbGet"]))
     img = "docs/img/%s/" % code if code == "en" else "../img/%s/" % code
     # the same preview for both DMLoggers: GitHub has no scripts, so two collapsible sections stand in for the switch
     md.append('<details open>\n<summary><b>%s</b></summary>\n\n<p align="center"><img src="%schat.png" width="720" alt="DMLogger in Discord"></p>\n<p align="center"><img src="%spanel.png" width="720" alt="DMLogger panel"></p>\n</details>\n'

@@ -15,6 +15,8 @@ DMLogger ist ein Vencord-Plugin, das gelöschte und bearbeitete Nachrichten aus 
 
 > **🔥 Discord Phoenix** – DMLogger läuft jetzt in Phoenix – Discords neuer, in Rust gebauter App – über Sunbird, einen Plugin-Loader dafür. Installiere Sunbird und starte Discord einmal darüber, dann starte den Installer und wähle Discord Phoenix (Sunbird). Oder lade das Sunbird-Plugin (.zip) und füge dmlogger.js unter Einstellungen → Sunbird → Plugins → + File hinzu. Gelöschte Nachrichten bleiben rot im Chat, bei bearbeiteten steht der alte Text, und Sunbird aktualisiert DMLogger selbst.
 >
+> ⚠️ DMLogger nach dem Update von Sunbird auf 0.8.2 aus Phoenix verschwunden? Für das Phoenix einer normalen Discord-Installation legt Sunbird 0.8.2 seine Plugins in einem neuen Ordner ab (Discord\\phoenix\\sunbird) und hat den alten zurückgelassen. Schließe Discord und starte den Installer einmal (1.5.7 oder neuer): Er legt DMLogger in den neuen Ordner und übernimmt dein Log und deine Einstellungen. Andere Sunbird-Plugins und Themes musst du in Sunbird neu hinzufügen.
+>
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird-Plugin (.zip)</b></a> · <a href="https://sunbird.tools/">Sunbird holen</a>
 
 <details open>

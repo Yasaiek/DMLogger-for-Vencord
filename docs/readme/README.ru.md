@@ -15,6 +15,8 @@ DMLogger — плагин для Vencord, который сохраняет уд
 
 > **🔥 Discord Phoenix** – DMLogger теперь работает в Phoenix — новом приложении Discord на Rust — через Sunbird, загрузчик плагинов для него. Установите Sunbird и один раз запустите через него Discord, затем запустите установщик и выберите Discord Phoenix (Sunbird). Или скачайте плагин для Sunbird (.zip) и добавьте dmlogger.js в Настройки → Sunbird → Plugins → + File. Удалённые сообщения остаются в чате красным, у изменённых виден прежний текст, а Sunbird сам обновляет DMLogger.
 >
+> ⚠️ DMLogger пропал из Phoenix после обновления Sunbird до 0.8.2? Для Phoenix из обычной установки Discord Sunbird 0.8.2 хранит плагины в новой папке (Discord\\phoenix\\sunbird), а старую бросил. Закрой Discord и один раз запусти установщик (1.5.7 или новее): он положит DMLogger в новую папку и перенесёт твой журнал и настройки. Остальные плагины и темы Sunbird придётся добавить в Sunbird заново.
+>
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Плагин для Sunbird (.zip)</b></a> · <a href="https://sunbird.tools/">Скачать Sunbird</a>
 
 <details open>
