@@ -1,5 +1,9 @@
 # DMLogger – tr
 
+## 1.5.1
+
+- Discord Phoenix için kurulum artık normal Discord'daki günlüğünü taşıyor: orada yakalanan silinmiş ve düzenlenmiş mesajlar Phoenix'teki günlükte görünür, düzenlenen mesajlar Phoenix'te de eski metnini gösterir. Kurulumu yeniden çalıştırmak yalnızca yenileri ekler.
+
 ## 1.5.0
 
 - 🔥 Discord Phoenix: DMLogger artık Discord'un yeni uygulamasında da Sunbird ile çalışıyor. Silinen mesajlar kırmızı "silindi" satırıyla sohbette kalır, düzenlenenlerin altında eski metin görünür ve Sustur'un yanındaki düğme günlüğü açar. Varsayılan olarak DM'ler ve gruplar.

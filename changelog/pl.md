@@ -1,5 +1,9 @@
 # DMLogger – pl
 
+## 1.5.1
+
+- Instalacja do Discord Phoenix przenosi teraz log ze zwykłego Discorda: usunięte i edytowane wiadomości złapane tam pojawią się w logu w Phoenixie, a pod edytowanymi wiadomościami Phoenix też pokaże poprzednią treść. Ponowne uruchomienie instalatora dopisuje tylko nowe wpisy.
+
 ## 1.5.0
 
 - 🔥 Discord Phoenix: DMLogger działa też w nowej aplikacji Discorda, przez Sunbirda. Usunięte wiadomości zostają na czacie z czerwonym podpisem „usunięta”, pod edytowanymi widać poprzednią treść, a przycisk obok Wycisz otwiera log. Domyślnie DM-y i grupy.

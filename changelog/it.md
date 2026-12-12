@@ -1,5 +1,9 @@
 # DMLogger – it
 
+## 1.5.1
+
+- L'installazione per Discord Phoenix ora trasferisce il log del Discord normale: i messaggi eliminati e modificati registrati lì compaiono nel log di Phoenix, e quelli modificati mostrano anche in Phoenix il testo precedente. Rieseguire l'installer aggiunge solo le novità.
+
 ## 1.5.0
 
 - 🔥 Discord Phoenix: DMLogger funziona anche nella nuova app di Discord, tramite Sunbird. I messaggi eliminati restano in chat con una riga rossa «eliminato», sotto quelli modificati c'è il testo precedente e il pulsante accanto a Silenzia apre il log. DM e gruppi per impostazione predefinita.

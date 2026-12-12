@@ -1,5 +1,9 @@
 # DMLogger – es
 
+## 1.5.1
+
+- Instalar para Discord Phoenix ahora pasa tu registro del Discord normal: los mensajes borrados y editados capturados allí aparecen en el registro de Phoenix, y los editados también muestran su texto anterior en Phoenix. Volver a ejecutar el instalador solo añade lo nuevo.
+
 ## 1.5.0
 
 - 🔥 Discord Phoenix: DMLogger también funciona en la nueva app de Discord, con Sunbird. Los mensajes borrados se quedan en el chat con una línea roja «borrado», los editados muestran el texto anterior debajo y el botón junto a Silenciar abre el registro. MD y grupos por defecto.

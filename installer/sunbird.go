@@ -2,12 +2,16 @@ package main
 
 import (
 	"embed"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strings"
+	"time"
 )
 
 // DMLogger for Discord Phoenix, through Sunbird (https://github.com/sunbird-tools/sunbird).
@@ -145,6 +149,11 @@ func (s *setupState) installSunbird() error {
 			return err
 		}
 		s.line("DMLogger %s → %s", pluginVersion(), dst)
+		if added, had, err := importVencordLog(h); err != nil {
+			s.line("log from the regular Discord not moved over: %v", err)
+		} else if added+had > 0 {
+			s.line("log from the regular Discord: %d entries moved over to Phoenix (%d were there already)", added, had)
+		}
 		if err := addSunbirdRepo(h); err != nil {
 			s.line("updates through Sunbird not set up: %v", err)
 		} else {
@@ -155,6 +164,217 @@ func (s *setupState) installSunbird() error {
 		s.line("Discord Phoenix was not found: DMLogger starts with it once you have it (Discord → Settings → Phoenix)")
 	}
 	return nil
+}
+
+// ---- the regular Discord's log, moved over to Phoenix ----
+//
+// The Vencord plugin writes dm-log.jsonl (one LogEntry per line, plugin/dmLogger/index.tsx). The Phoenix plugin
+// keeps its log in Sunbird's storage\dmlogger.json: {"log": [...], "marks": {...}} (plugin/sunbird/dmlogger.js).
+// Sunbird reads that file once, when the plugin starts, so this runs while Discord is closed.
+
+const (
+	sunbirdLogMax  = 3000 // LOG_MAX in dmlogger.js
+	sunbirdMarkMax = 3000 // MARK_MAX in dmlogger.js
+)
+
+type vencordEntry struct {
+	At          string   `json:"at"`
+	Kind        string   `json:"kind"` // USUNIĘTO | EDYTOWANO
+	ChannelID   string   `json:"channelId"`
+	GuildID     *string  `json:"guildId"`
+	MessageID   string   `json:"messageId"`
+	AuthorID    *string  `json:"authorId"`
+	Author      *string  `json:"author"`
+	Content     *string  `json:"content"`
+	NewContent  *string  `json:"newContent"`
+	Attachments []string `json:"attachments"`
+}
+
+// vencordLogFiles: dm-log.jsonl in the folder set in the plugin's settings, the default one, and next to the
+// Vencord folders this installer knows (Vencord's dev install keeps its data there).
+func vencordLogFiles() []string {
+	var set struct {
+		Plugins map[string]struct {
+			LogDir string `json:"logDir"`
+		} `json:"plugins"`
+	}
+	readJSON(filepath.Join(vencordData(), "settings", "settings.json"), &set)
+	dirs := []string{}
+	if d := strings.TrimSpace(set.Plugins["DMLogger"].LogDir); d != "" {
+		dirs = append(dirs, d)
+	}
+	dirs = append(dirs, defaultLogDir())
+	for _, f := range findVencords() {
+		dirs = append(dirs, filepath.Join(f.Path, "dmLogger"))
+	}
+	var out []string
+	for _, d := range dirs {
+		p := filepath.Join(d, "dm-log.jsonl")
+		dup := false
+		for _, o := range out {
+			dup = dup || sameDir(o, p)
+		}
+		if !dup && exists(p) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+func readVencordLog(p string) []vencordEntry {
+	raw, err := os.ReadFile(p)
+	if err != nil {
+		return nil
+	}
+	var out []vencordEntry
+	for _, line := range strings.Split(string(raw), "\n") {
+		var e vencordEntry
+		if strings.TrimSpace(line) == "" || json.Unmarshal([]byte(line), &e) != nil || e.MessageID == "" {
+			continue // a broken line: skipped, like the plugin does
+		}
+		out = append(out, e)
+	}
+	return out
+}
+
+func str(p *string) string {
+	if p == nil {
+		return ""
+	}
+	return *p
+}
+
+// fileName: the name at the end of an attachment's address.
+func fileName(u string) string {
+	if i := strings.IndexAny(u, "?#"); i >= 0 {
+		u = u[:i]
+	}
+	if i := strings.LastIndex(u, "/"); i >= 0 {
+		u = u[i+1:]
+	}
+	return u
+}
+
+// importVencordLog merges the regular Discord's log into the Phoenix plugin's storage in home. It returns how many
+// entries it added and how many were there already (from an earlier run).
+func importVencordLog(home string) (added, had int, err error) {
+	var entries []vencordEntry
+	for _, f := range vencordLogFiles() {
+		entries = append(entries, readVencordLog(f)...)
+	}
+	if len(entries) == 0 {
+		return 0, 0, nil
+	}
+	path := filepath.Join(home, "storage", sunbirdPlugin+".json")
+	store := map[string]json.RawMessage{}
+	if raw, rerr := os.ReadFile(path); rerr == nil {
+		if err := json.Unmarshal(raw, &store); err != nil {
+			return 0, 0, fmt.Errorf("%s: %w", path, err)
+		}
+	}
+	var log []map[string]any
+	marks := map[string]map[string]any{}
+	if r, ok := store["log"]; ok {
+		json.Unmarshal(r, &log)
+	}
+	if r, ok := store["marks"]; ok {
+		json.Unmarshal(r, &marks)
+	}
+	key := func(k, id string, old, now any) string { return fmt.Sprintf("%s|%s|%v|%v", k, id, old, now) }
+	seen := map[string]bool{}
+	for _, e := range log {
+		seen[key(fmt.Sprint(e["k"]), fmt.Sprint(e["id"]), e["old"], e["now"])] = true
+	}
+	sort.SliceStable(entries, func(i, j int) bool { return entries[i].At < entries[j].At })
+	for _, e := range entries {
+		k := map[string]string{"USUNIĘTO": "d", "EDYTOWANO": "e"}[e.Kind]
+		if k == "" {
+			continue
+		}
+		at, perr := time.Parse(time.RFC3339Nano, e.At)
+		if perr != nil {
+			continue
+		}
+		var old, now any = nil, nil
+		if e.Content != nil {
+			old = *e.Content
+		}
+		if k == "e" {
+			now = str(e.NewContent)
+		}
+		if seen[key(k, e.MessageID, old, now)] {
+			had++
+			continue
+		}
+		seen[key(k, e.MessageID, old, now)] = true
+		files := []string{}
+		for _, a := range e.Attachments {
+			if n := fileName(a); n != "" {
+				files = append(files, n)
+			}
+		}
+		author := str(e.Author)
+		if author == "" {
+			author = "?"
+		}
+		entry := map[string]any{"k": k, "at": at.UnixMilli(), "id": e.MessageID, "ch": e.ChannelID, "g": str(e.GuildID),
+			"a": author, "ai": str(e.AuthorID), "old": old, "f": files, "src": "vencord"}
+		if k == "e" {
+			entry["now"] = now
+			// the line under the message in Phoenix: "was: …" for every older text, oldest first
+			if old != nil {
+				mk := marks[e.MessageID]
+				if mk == nil || mk["e"] == nil {
+					mk = map[string]any{"e": []any{}}
+				}
+				list, _ := mk["e"].([]any)
+				mk["e"] = append(list, old)
+				marks[e.MessageID] = mk
+			}
+		}
+		log = append(log, entry)
+		added++
+	}
+	if added == 0 {
+		return 0, had, nil
+	}
+	// the Phoenix plugin keeps the log newest last, cut to its size
+	sort.SliceStable(log, func(i, j int) bool { return num(log[i]["at"]) < num(log[j]["at"]) })
+	if len(log) > sunbirdLogMax {
+		log = log[len(log)-sunbirdLogMax:]
+	}
+	if len(marks) > sunbirdMarkMax { // the oldest go: the ids of messages are snowflakes, smaller = older
+		ids := make([]string, 0, len(marks))
+		for id := range marks {
+			ids = append(ids, id)
+		}
+		sort.Slice(ids, func(i, j int) bool { return len(ids[i]) < len(ids[j]) || len(ids[i]) == len(ids[j]) && ids[i] < ids[j] })
+		for _, id := range ids[:len(ids)-sunbirdMarkMax] {
+			delete(marks, id)
+		}
+	}
+	lb, _ := json.Marshal(log)
+	mb, _ := json.Marshal(marks)
+	store["log"], store["marks"] = lb, mb
+	out, err := json.Marshal(store)
+	if err != nil {
+		return 0, had, err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return 0, had, err
+	}
+	if err := os.WriteFile(path+".tmp", out, 0o644); err != nil {
+		return 0, had, err
+	}
+	return added, had, os.Rename(path+".tmp", path)
+}
+
+func num(v any) float64 {
+	f, _ := v.(float64)
+	if i, ok := v.(int64); ok {
+		f = float64(i)
+	}
+	return f
 }
 
 // addSunbirdRepo: this project in repos.json, and dmlogger's source in plugin-sources.json.

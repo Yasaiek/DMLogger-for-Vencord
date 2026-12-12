@@ -2,6 +2,10 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.5.1
+
+- Installing for Discord Phoenix now moves your log from the regular Discord over: deleted and edited messages caught there show up in Phoenix's log, and edited messages show their older text in Phoenix too. Running the installer again adds only what's new.
+
 ## 1.5.0
 
 - 🔥 Discord Phoenix: DMLogger works in Discord's new app too, through Sunbird. Deleted messages stay in the chat with a red "deleted" line, edited ones show the older text under them, and the button next to Mute opens the log. DMs and group DMs by default.

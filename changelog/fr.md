@@ -1,5 +1,9 @@
 # DMLogger – fr
 
+## 1.5.1
+
+- L'installation pour Discord Phoenix transfère maintenant ton journal du Discord habituel : les messages supprimés et modifiés capturés là-bas apparaissent dans le journal de Phoenix, et les messages modifiés montrent aussi leur ancien texte dans Phoenix. Relancer l'installateur n'ajoute que les nouveautés.
+
 ## 1.5.0
 
 - 🔥 Discord Phoenix : DMLogger fonctionne aussi dans la nouvelle application de Discord, via Sunbird. Les messages supprimés restent dans le chat avec une ligne rouge « supprimé », les messages modifiés montrent l'ancien texte dessous, et le bouton à côté de Rendre muet ouvre le journal. MP et groupes par défaut.

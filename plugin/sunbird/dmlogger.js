@@ -1,5 +1,5 @@
 // @description DMLogger for Discord Phoenix: keeps deleted and edited messages from your DMs – in the chat and in a log
-// @version 1.5.0
+// @version 1.5.1
 // @author Yasaiek
 // @permissions gateway
 

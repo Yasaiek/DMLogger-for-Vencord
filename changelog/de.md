@@ -1,5 +1,9 @@
 # DMLogger – de
 
+## 1.5.1
+
+- Die Installation für Discord Phoenix übernimmt jetzt dein Log aus dem normalen Discord: dort erfasste gelöschte und bearbeitete Nachrichten erscheinen im Log in Phoenix, und bearbeitete Nachrichten zeigen auch in Phoenix ihren alten Text. Ein erneuter Start des Installers fügt nur Neues hinzu.
+
 ## 1.5.0
 
 - 🔥 Discord Phoenix: DMLogger läuft jetzt auch in Discords neuer App, über Sunbird. Gelöschte Nachrichten bleiben mit einer roten Zeile „gelöscht“ im Chat, unter bearbeiteten steht der alte Text, und der Knopf neben Stummschalten öffnet das Log. Standardmäßig DMs und Gruppen.

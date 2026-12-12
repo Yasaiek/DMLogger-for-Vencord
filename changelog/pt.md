@@ -1,5 +1,9 @@
 # DMLogger – pt
 
+## 1.5.1
+
+- Instalar para o Discord Phoenix agora traz o seu log do Discord normal: mensagens apagadas e editadas registradas lá aparecem no log do Phoenix, e as editadas também mostram o texto anterior no Phoenix. Rodar o instalador de novo só adiciona o que é novo.
+
 ## 1.5.0
 
 - 🔥 Discord Phoenix: o DMLogger também funciona no novo app do Discord, pelo Sunbird. Mensagens apagadas ficam no chat com uma linha vermelha "apagada", as editadas mostram o texto anterior embaixo, e o botão ao lado de Silenciar abre o log. DMs e grupos por padrão.
