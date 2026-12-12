@@ -1,5 +1,9 @@
 # DMLogger – ja
 
+## 1.5.7
+
+- Sunbird 0.8.2 向けの修正：通常の Discord インストールの Phoenix では、プラグインを新しいフォルダー（Discord\phoenix\sunbird）に置き、古いフォルダーはそのまま残します。インストーラーは Sunbird が実際に使うフォルダーを見つけて DMLogger をそこに入れ、Phoenix のログと設定を古いフォルダーから移します。
+
 ## 1.5.6
 
 - 修正：Sunbird が DiscordDevelopment.exe として起動している Discord Phoenix もインストーラーが閉じるようになりました。これで更新が Phoenix に届き、Discord は Sunbird のプラグイン付きで再起動します。

@@ -1,5 +1,9 @@
 # DMLogger – zh
 
+## 1.5.7
+
+- 针对 Sunbird 0.8.2 的修复：对于常规 Discord 安装中的 Phoenix，它把插件放在新文件夹（Discord\phoenix\sunbird）中，并丢下旧文件夹。安装程序现在会找到 Sunbird 实际使用的文件夹，把 DMLogger 装到那里，并把 Phoenix 的日志和设置从旧文件夹搬过去。
+
 ## 1.5.6
 
 - 修复：当 Sunbird 以 DiscordDevelopment.exe 运行 Discord Phoenix 时，安装程序现在也会将其关闭，因此更新能应用到 Phoenix，Discord 也会带着 Sunbird 插件重新启动。

@@ -1,5 +1,9 @@
 # DMLogger – tr
 
+## 1.5.7
+
+- Sunbird 0.8.2 için düzeltme: normal Discord kurulumunun Phoenix'i için eklentilerini yeni bir klasörde (Discord\phoenix\sunbird) tutuyor ve eskisini geride bırakıyor. Yükleyici artık Sunbird'ün gerçekten kullandığı klasörü buluyor, DMLogger'ı oraya kuruyor ve Phoenix günlüğünü ve ayarlarını eski klasörden taşıyor.
+
 ## 1.5.6
 
 - Düzeltme: Kurulum artık Sunbird onu DiscordDevelopment.exe olarak çalıştırdığında Discord Phoenix'i de kapatıyor; böylece güncelleme Phoenix'e ulaşır ve Discord Sunbird eklentileriyle geri gelir.

@@ -1,5 +1,9 @@
 # DMLogger – pt
 
+## 1.5.7
+
+- Correção para o Sunbird 0.8.2: no Phoenix de uma instalação normal do Discord, ele guarda os plugins numa pasta nova (Discord\phoenix\sunbird) e deixa a antiga para trás. O instalador agora encontra a pasta que o Sunbird realmente usa, instala o DMLogger nela e traz o registro e as configurações do Phoenix da pasta antiga.
+
 ## 1.5.6
 
 - Correção: o instalador agora também fecha o Discord Phoenix quando o Sunbird o executa como DiscordDevelopment.exe, assim a atualização chega ao Phoenix e o Discord volta com os plugins do Sunbird.

@@ -83,8 +83,40 @@ func phoenixInstalls() []string {
 	return out
 }
 
-// sunbirdHomes: the Sunbird homes on this computer. With Sunbird installed but never started yet, the one
-// Sunbird 0.8 will make.
+// activeSunbirdHome: the home Sunbird uses for the Discord its launcher starts, which it saves in
+// %LOCALAPPDATA%\Sunbird\discord.txt (a phoenix-<version> build folder, or the install holding them).
+// Since Sunbird 0.8.2 the Phoenix of a regular Discord install (its folder holds Update.exe) keeps the home in
+// that install's Phoenix data folder, <install>\phoenix\sunbird, and Sunbird does not carry the old
+// %LOCALAPPDATA%\DiscordPhoenix\sunbird over; Phoenix from Sunbird's own mirror keeps the old one.
+// "" when Sunbird has not saved a Discord yet.
+func activeSunbirdHome() string {
+	local := os.Getenv("LOCALAPPDATA")
+	if local == "" {
+		return ""
+	}
+	b, err := os.ReadFile(filepath.Join(local, "Sunbird", "discord.txt"))
+	if err != nil {
+		return ""
+	}
+	p := strings.TrimSpace(string(b))
+	if p == "" {
+		return ""
+	}
+	if fi, err := os.Stat(p); err == nil && !fi.IsDir() {
+		p = filepath.Dir(p) // the Discord.exe itself
+	}
+	root := p
+	if strings.HasPrefix(strings.ToLower(filepath.Base(p)), "phoenix-") {
+		root = filepath.Dir(p)
+	}
+	if exists(filepath.Join(root, "Update.exe")) {
+		return filepath.Join(root, "phoenix", "sunbird")
+	}
+	return filepath.Join(local, "DiscordPhoenix", "sunbird")
+}
+
+// sunbirdHomes: the Sunbird homes on this computer, the one Sunbird uses first (even before Sunbird has made
+// it). With Sunbird installed but never started yet, the one Sunbird 0.8 will make.
 func sunbirdHomes() []string {
 	local := os.Getenv("LOCALAPPDATA")
 	if local == "" {
@@ -95,8 +127,12 @@ func sunbirdHomes() []string {
 		cands = append(cands, filepath.Join(local, flavour, "phoenix", "sunbird"))
 	}
 	var out []string
+	active := activeSunbirdHome()
+	if active != "" {
+		out = append(out, active)
+	}
 	for _, c := range cands {
-		if exists(c) {
+		if exists(c) && !strings.EqualFold(c, active) {
 			out = append(out, c)
 		}
 	}
@@ -108,7 +144,11 @@ func sunbirdHomes() []string {
 
 func findSunbird() sunbirdInfo {
 	in := sunbirdInfo{Launcher: exists(sunbirdExe()), Phoenix: len(phoenixInstalls()) > 0, Homes: sunbirdHomes()}
-	for _, h := range in.Homes {
+	check := in.Homes
+	if a := activeSunbirdHome(); a != "" {
+		check = []string{a} // what Sunbird loads; a copy left in an older home does not count
+	}
+	for _, h := range check {
 		if b, err := os.ReadFile(filepath.Join(h, "plugins", sunbirdPlugin+".js")); err == nil {
 			if m := reHeaderVer.FindSubmatch(b); m != nil {
 				in.Installed = string(m[1])
@@ -149,6 +189,11 @@ func (s *setupState) installSunbird() error {
 			return err
 		}
 		s.line("DMLogger %s → %s", pluginVersion(), dst)
+		if from, err := carryOverSunbird(h, in.Homes); err != nil {
+			s.line("log and settings from %s not moved over: %v", from, err)
+		} else if from != "" {
+			s.line("log and settings from the older Sunbird folder %s moved over", from)
+		}
 		if n, err := importVencordLook(h); err != nil {
 			s.line("look from the regular Discord not moved over: %v", err)
 		} else if n > 0 {
@@ -169,6 +214,89 @@ func (s *setupState) installSunbird() error {
 		s.line("Discord Phoenix was not found: DMLogger starts with it once you have it (Discord → Settings → Phoenix)")
 	}
 	return nil
+}
+
+// carryOverSunbird: the Phoenix plugin's log (storage\dmlogger.json) and its settings (plugins.json →
+// settings.dmlogger) from another Sunbird home into home, where home has none yet. Sunbird 0.8.2 moved the home
+// of a regular Discord install's Phoenix and left the old one behind, so without this the log and settings would
+// stay there unseen. It returns the home it took something from ("" when nothing was missing or found).
+func carryOverSunbird(home string, homes []string) (string, error) {
+	logName := filepath.Join("storage", sunbirdPlugin+".json")
+	from := ""
+	for _, o := range homes {
+		if strings.EqualFold(o, home) {
+			continue
+		}
+		if !exists(filepath.Join(home, logName)) && exists(filepath.Join(o, logName)) {
+			raw, err := os.ReadFile(filepath.Join(o, logName))
+			if err != nil {
+				return o, err
+			}
+			dst := filepath.Join(home, logName)
+			if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+				return o, err
+			}
+			if err := os.WriteFile(dst+".tmp", raw, 0o644); err != nil {
+				return o, err
+			}
+			if err := os.Rename(dst+".tmp", dst); err != nil {
+				return o, err
+			}
+			from = o
+		}
+		n, err := carrySettings(o, home)
+		if err != nil {
+			return o, err
+		}
+		if n {
+			from = o
+		}
+	}
+	return from, nil
+}
+
+// carrySettings: settings.dmlogger of src's plugins.json into dst's, when dst has none.
+func carrySettings(src, dst string) (bool, error) {
+	var sdoc struct {
+		Settings map[string]json.RawMessage `json:"settings"`
+	}
+	if readJSON(filepath.Join(src, "plugins.json"), &sdoc) != nil || len(sdoc.Settings[sunbirdPlugin]) == 0 {
+		return false, nil
+	}
+	path := filepath.Join(dst, "plugins.json")
+	doc := map[string]json.RawMessage{}
+	if raw, err := os.ReadFile(path); err == nil {
+		if err := json.Unmarshal(raw, &doc); err != nil {
+			return false, fmt.Errorf("%s: %w", path, err)
+		}
+	}
+	all := map[string]json.RawMessage{}
+	if r, ok := doc["settings"]; ok {
+		json.Unmarshal(r, &all)
+	}
+	if len(all[sunbirdPlugin]) > 0 && string(all[sunbirdPlugin]) != "{}" {
+		return false, nil
+	}
+	all[sunbirdPlugin] = sdoc.Settings[sunbirdPlugin]
+	b, _ := json.Marshal(all)
+	doc["settings"] = b
+	if _, ok := doc["disabled"]; !ok {
+		doc["disabled"] = json.RawMessage("[]")
+	}
+	if _, ok := doc["enabled"]; !ok {
+		doc["enabled"] = json.RawMessage("[]")
+	}
+	out, err := json.Marshal(doc)
+	if err != nil {
+		return false, err
+	}
+	if err := os.MkdirAll(dst, 0o755); err != nil {
+		return false, err
+	}
+	if err := os.WriteFile(path+".tmp", out, 0o644); err != nil {
+		return false, err
+	}
+	return true, os.Rename(path+".tmp", path)
 }
 
 // ---- the regular Discord's log, moved over to Phoenix ----

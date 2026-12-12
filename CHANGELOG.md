@@ -2,6 +2,10 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.5.7
+
+- Fix for Sunbird 0.8.2: it keeps its plugins in a new folder for the Phoenix of a regular Discord install (Discord\phoenix\sunbird) and leaves the old one behind. The installer now finds the folder Sunbird really uses, installs DMLogger there and brings the Phoenix log and settings over from the old folder.
+
 ## 1.5.6
 
 - Fix: the installer now also closes Discord Phoenix when Sunbird runs it as DiscordDevelopment.exe, so an update reaches Phoenix and Discord comes back with Sunbird's plugins.
