@@ -115,5 +115,9 @@
  "site.pvT": "预览",
  "site.pvFast": "⚡ 直接显示结果",
  "site.pvTyping": "💬 播放对话过程",
- "site.pvReplay": "↻ 再来一次"
+ "site.pvReplay": "↻ 再来一次",
+ "site.clientT": "显示于",
+ "site.clientV": "🎮 Discord（Vencord）",
+ "site.clientP": "🔥 Discord Phoenix（Sunbird）",
+ "site.clientPNote": "在 Phoenix 中，Sunbird 只允许插件在消息下方添加彩色文字：没有边框、标签或动画。日志是带按钮的页面。"
 }

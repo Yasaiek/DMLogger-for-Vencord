@@ -115,5 +115,9 @@
  "site.pvT": "Önizleme",
  "site.pvFast": "⚡ Sonucu hemen göster",
  "site.pvTyping": "💬 Sohbeti oynat",
- "site.pvReplay": "↻ Tekrar"
+ "site.pvReplay": "↻ Tekrar",
+ "site.clientT": "Göster",
+ "site.clientV": "🎮 Discord (Vencord)",
+ "site.clientP": "🔥 Discord Phoenix (Sunbird)",
+ "site.clientPNote": "Phoenix'te Sunbird bir eklentinin mesajın altına yalnızca renkli metin eklemesine izin verir: kutu, etiket veya animasyon yok. Günlük düğmeli bir sayfadır."
 }

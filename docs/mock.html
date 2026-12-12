@@ -10,6 +10,8 @@
   ?lang=xx           language
   ?scene=chat|panel  what to show (default: both, animated)
   ?static=1          the finished state, no animation (used for the screenshots in the README)
+  ?client=phoenix    how the Phoenix plugin (plugin/sunbird/dmlogger.js) draws the same: Sunbird lets it add only
+                     colored text under a message (no boxes, badges or animations) and show the log as a page
 -->
 <style>
 :root { --bg: #313338; --bg2: #2b2d31; --bg3: #1e1f22; --input: #383a40; --text: #dbdee1; --head: #f2f3f5; --muted: #949ba4; --link: #00a8fc; --warn: #f0b232; --danger: #f23f43; --pos: #23a55a; }
@@ -68,6 +70,20 @@ body { font: 16px/1.375 "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-seri
 .mc { padding: 0 16px 16px; }
 .dml-wrap { height: 470px !important; }
 .av32 { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+/* ---- Discord Phoenix (Sunbird): what plugin/sunbird/dmlogger.js draws ---- */
+.px-acc { margin-top: 2px; font-size: 15px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+.px-acc b { font-weight: 700; }
+.px-q { border-left: 4px solid #4e5058; border-radius: 2px; padding-left: 10px; margin: 2px 0; }
+.px-page { position: absolute; inset: 0; z-index: 6; background: var(--bg); display: none; flex-direction: column; }
+.px-page.on { display: flex; }
+.px-ph { height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid rgba(0,0,0,.28); color: var(--head); font-weight: 600; }
+.px-ph .bk { font-size: 20px; color: #b5bac1; cursor: pointer; }
+.px-body { flex: 1; overflow: hidden; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+.px-sec h4 { margin: 0 0 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: var(--muted); }
+.px-sec p { margin: 0; white-space: pre-wrap; font-size: 14.5px; color: var(--text); }
+.px-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.px-btns button { font: inherit; font-size: 14px; font-weight: 500; color: #dbdee1; background: #4e5058; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.px-btns button:hover { background: #6d6f78; } .px-btns button.danger { background: #da373c; color: #fff; }
 /* pointer */
 html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
 #ptr { position: absolute; z-index: 9; left: 60%; top: 110%; pointer-events: none; transition: left .7s cubic-bezier(.2,.8,.2,1), top .7s cubic-bezier(.2,.8,.2,1), transform .15s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
@@ -93,6 +109,7 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
     <div class="mh" id="mh"></div>
     <div class="mc"><div class="dml-wrap"><div class="dml-side" id="side"></div><div class="dml-main"><div class="dml-bar" id="tbar"></div><div class="dml-meta" id="count"></div><div class="dml-scroll" id="cards"></div></div></div></div>
   </div></div>
+  <div class="px-page" id="pxpage"><div class="px-ph"><span class="bk" id="pxBack">←</span><span id="pxTitle">DMLogger – log</span></div><div class="px-body" id="pxBody"></div></div>
   <div id="ptr"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
 </div>
 <script>
@@ -143,7 +160,62 @@ async function type(el, text) {
 // how DMLogger draws edits/deletions: the same classes as the plugin (demo/theme.css comes from its THEME_CSS)
 const LOOK = { theme: q.get("theme") || "discord", edit: q.get("edit") || "below", del: q.get("del") || "badge", anim: q.get("anim") || "subtle" };
 const lookCls = () => `dml-t-${LOOK.theme} dml-an-${LOOK.anim}`;
+// Discord Phoenix: the colors dmlogger.js uses for its lines (THEMES there), the same as the Vencord themes
+const PX = q.get("client") === "phoenix";
+const PXC = {
+  discord: { del: "#f23f43", ed: "#f0b232", label: "#949ba4" }, cyber: { del: "#ff2bd6", ed: "#00e5ff", label: "#7df9ff" },
+  anime: { del: "#ff5fa2", ed: "#a78bfa", label: "#f9a8d4" }, terminal: { del: "#ff5555", ed: "#33ff66", label: "#2fbf55" },
+  vapor: { del: "#ff71ce", ed: "#01cdfe", label: "#b967ff" }, minimal: { del: "#949ba4", ed: "#949ba4", label: "#949ba4" },
+};
+const pxc = () => PXC[LOOK.theme] || PXC.discord, FADED = "#6d6f78";
+// the log page's texts: the Phoenix plugin speaks Polish or English there
+const PXT = {
+  pl: { title: "DMLogger – log", sub: "DMLogger — ostatnie zmiany", head: "{n} z {all} wpisów · log na dysku: sunbird\\storage\\dmlogger.json", all: "Wszystko {n}", del: "Usunięte {n}", ed: "Edytowane {n}", chats: "Czaty", allChats: "Wszystkie czaty", tagDel: "USUNIĘTO", tagEd: "EDYTOWANO", before: "PRZED", after: "PO", clear: "Wyczyść log" },
+  en: { title: "DMLogger – log", sub: "DMLogger — recent changes", head: "{n} of {all} entries · log on disk: sunbird\\storage\\dmlogger.json", all: "All {n}", del: "Deleted {n}", ed: "Edited {n}", chats: "Chats", allChats: "All chats", tagDel: "DELETED", tagEd: "EDITED", before: "BEFORE", after: "AFTER", clear: "Clear log" },
+};
+const px = (k, v = {}) => (PXT[lang] || PXT.en)[k].replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
+function pxHist(el, before, after) {
+  const [b1, b2] = mm("m2").split("{t}"), c = pxc(), head = esc(t("ed1"));
+  el.querySelector(".px-acc")?.remove();
+  const w = document.createElement("div"); w.className = "px-acc";
+  if (LOOK.edit === "compact") w.innerHTML = `<span style="color:${c.ed}">${head}</span>`;
+  else if (LOOK.edit === "minimal") w.innerHTML = `<span style="color:${c.label}">${esc(b1 + before + b2)}</span>`;
+  else if (LOOK.edit === "inline") w.innerHTML = `<div style="color:${c.ed}"><b>${head}</b>\n${esc(b1)}<s>${before}</s> <b>${after}</b>${esc(b2)}</div>`;
+  else w.innerHTML = `<div style="color:${c.label}"><b>${head}</b><div class="px-q">${esc(b1 + before + b2)}</div></div>`;
+  el.querySelector(".body").appendChild(w);
+}
+function pxDeleted(el) {
+  const c = pxc(), tx = el.querySelector(".tx"), who = el.querySelector(".hd b");
+  let line = c.del;
+  if (LOOK.del === "tint") { tx.style.color = who.style.color = c.del; }
+  if (LOOK.del === "faded") { tx.style.color = who.style.color = FADED; line = FADED; }
+  if (LOOK.del === "strike") { tx.innerHTML = `<s>${esc(tx.textContent)}</s>`; tx.style.color = who.style.color = FADED; }
+  const w = document.createElement("div"); w.className = "px-acc";
+  w.innerHTML = `<span style="color:${line}">${esc(t("del"))}</span>`;
+  el.querySelector(".body").appendChild(w);
+}
+// the log as dmlogger.js shows it: a Phoenix page of text sections and button rows
+function pxPage(open) {
+  $("#pxpage").classList.toggle("on", open);
+  if (!open) return;
+  const [b1, b2] = mm("m2").split("{t}");
+  $("#pxTitle").textContent = px("title");
+  const sec = (title, text) => `<div class="px-sec">${title ? `<h4>${esc(title)}</h4>` : ""}<p>${esc(text)}</p></div>`;
+  const btns = (title, list) => `<div class="px-sec">${title ? `<h4>${esc(title)}</h4>` : ""}<div class="px-btns">${list.map(([l, cls]) => `<button class="${cls || ""}">${esc(l)}</button>`).join("")}</div></div>`;
+  const dayStr = day(0, 0).toLocaleDateString(dateTag(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("#pxBody").innerHTML = sec(px("sub"), px("head", { n: 4, all: 4 }))
+    + btns("", [["● " + px("all", { n: 4 })], [px("del", { n: 2 })], [px("ed", { n: 2 })]])
+    + btns(px("chats"), [["● " + px("allChats") + "  🗑2 ✏2"], ["sam  🗑1 ✏1"], ["👥 maya  🗑1"], ["🏠 Gaming Hub  ✏1"]])
+    + sec(dayStr[0].toUpperCase() + dayStr.slice(1), [
+      `🗑 sam · ${px("tagDel")} · 21:18\n${mm("m3")}`,
+      `✏ sam · ${px("tagEd")} · 21:16\n${px("before")}: ${b1}8${b2}\n${px("after")}: ${b1}9${b2}`,
+      `🗑 maya · ${px("tagDel")} · 20:41\n😂😂😂`,
+      `✏ maya · ${px("tagEd")} · 19:02\n${px("before")}: gg ez\n${px("after")}: gg wp`,
+    ].join("\n\n"))
+    + btns("", [[px("clear"), "danger"]]);
+}
 function hist(el, before, after, at, full, open) {
+  if (PX) return pxHist(el, before, after);
   const [b1, b2] = mm("m2").split("{t}");
   el.querySelector(".dml-acc.ed")?.remove();
   const w = document.createElement("div"); w.className = "dml-acc ed " + lookCls();
@@ -165,6 +237,7 @@ function hist(el, before, after, at, full, open) {
   el.querySelector(".body").appendChild(w);
 }
 function deleted(el) {
+  if (PX) return pxDeleted(el);
   const w = document.createElement("div"); w.className = "dml-acc " + lookCls();
   w.innerHTML = LOOK.del === "badge" ? `<span class="dml-badge">${esc(t("del"))}</span>` : `<span class="dml-badge sm" title="${esc(t("del"))}">🗑</span>`;
   if (LOOK.del !== "badge") { el.querySelector(".body").classList.add(...lookCls().split(" ")); el.querySelector(".tx").classList.add("dml-c-" + LOOK.del); }
@@ -180,6 +253,7 @@ const IC = {
 };
 let panelFilter = "all";
 function panel(open) {
+  if (PX) return pxPage(open);
   $("#shade").classList.toggle("on", open);
   if (!open) return;
   document.querySelector(".dml-wrap").className = "dml-wrap " + lookCls();
@@ -253,7 +327,7 @@ async function play() {
       deleted(c); $("#cnt").textContent = "2";
       if (still || fast) break;
       await wait(2800);
-      if (!scene) { await point($("#barBtn")); panel(true); await wait(5500); await point(document.getElementById("pClose")); panel(false); await wait(1200); }
+      if (!scene) { await point($("#barBtn")); panel(true); await wait(5500); await point(document.getElementById(PX ? "pxBack" : "pClose")); panel(false); await wait(1200); }
       else await wait(3000);
     } else {
       panel(true); if (still) break; await wait(8000);
@@ -263,6 +337,9 @@ async function play() {
 }
 $("#barBtn").onclick = $("#topBtn").onclick = () => panel(true);
 $("#shade").onclick = e => { if (e.target.id === "shade") panel(false); };
+$("#pxBack").onclick = () => panel(false);
+// Phoenix: the plugin has only its button in the message box (no counter, no button in the header)
+if (PX) { $("#cnt").style.display = "none"; $("#topBtn").style.display = "none"; }
 addEventListener("message", e => { if (e.data && e.data.lang) { lang = e.data.lang; load().then(() => { $("#ph").textContent = mm("ph"); }); } });
 async function load() {
   const all = await fetch("demo/plugin-i18n.json", { cache: "no-cache" }).then(r => r.json());

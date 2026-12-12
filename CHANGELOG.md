@@ -2,6 +2,11 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.5.4
+
+- Discord Phoenix: deleted messages stay in the chat after Discord restarts, like in Vencord – DMLogger puts them back into the history Phoenix loads. Messages deleted while you used the regular Discord come back too.
+- The log looks closer to the Vencord panel: filters with counts, your chats as buttons, entries grouped by day with DELETED / EDITED and BEFORE / AFTER. Run the installer once more (pick Discord Phoenix): this version needs one more Sunbird permission, which an update through Sunbird does not add by itself.
+
 ## 1.5.3
 
 - Discord Phoenix looks like the Vencord plugin: the same 6 themes (as the colors of DMLogger's lines), deleted messages as a colored label, colored text, struck through or faded, edits as a box under the message, changes marked in the text, compact or just the old text, and the labels in 12 languages. The log is a page with filters (all, deleted, edited) and /dmlog <text> searches it. Group DMs and servers follow the same rules as in Vencord. The installer also brings your look settings over from the regular Discord.

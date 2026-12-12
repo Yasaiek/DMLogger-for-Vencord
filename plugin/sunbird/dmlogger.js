@@ -1,7 +1,7 @@
 // @description DMLogger for Discord Phoenix: keeps deleted and edited messages from your DMs – in the chat and in a log
-// @version 1.5.3
+// @version 1.5.4
 // @author Yasaiek
-// @permissions gateway
+// @permissions gateway discord
 
 // DMLogger for Sunbird (Discord Phoenix). The Vencord plugin lives in ../dmLogger; this is its Phoenix version.
 // Phoenix draws its UI natively (no DOM, no CSS), so the Vencord look is rebuilt from what Sunbird lets a plugin draw:
@@ -19,6 +19,10 @@
 //            for a plugin to change, and no animations)
 //   log      every delete and edit, saved by Sunbird to disk (sunbird\storage\dmlogger.json); a button in the
 //            message box (left of the emoji button) and /dmlog [text] open it as a page with filters
+//   ghosts   a deleted message stays after Discord restarts: a copy of it is saved, and when Phoenix loads a
+//            channel's history (GET /channels/<id>/messages) the copies that belong in that page are put back
+//            (needs the "discord" permission). Deletes moved over from the Vencord plugin's log come back too,
+//            built from the log entry (the time comes from the message id).
 //   stats    what the plugin saw since it started, saved beside the log, for troubleshooting
 // The installer moves the Vencord plugin's log and its look settings over (installer/sunbird.go).
 // Phoenix runs plugins in QuickJS: no setTimeout, no DOM, no files – only the phoenix object.
@@ -26,7 +30,8 @@
 (function () {
   "use strict";
 
-  const VERSION = "1.5.3";
+  const VERSION = "1.5.4";
+  const GHOST_MAX = 2000;   // deleted messages kept as full copies, to put back after a restart
   const LOG_MAX = 3000;     // entries kept in the log
   const MARK_MAX = 3000;    // messages remembered as deleted / edited (for the lines under them)
   const CACHE_MAX = 20000;  // message texts kept in memory, to know what a deleted or edited one said
@@ -52,12 +57,15 @@
     toastEdit: "✏ {who} edytował(a): {x}",
     logTitle: "DMLogger – log",
     logEmpty: "Nic jeszcze nie złapane. Usunięte i edytowane wiadomości z DM-ów pojawią się tutaj. Log ze zwykłego Discorda przenosi instalator DMLoggera (wybierz Discord Phoenix).",
-    summary: "{n} wpisów · 🗑 {d} usuniętych · ✏ {e} edycji",
-    showing: "Widać {n} z {all}",
-    search: "Szukasz: „{q}”",
-    all: "Wszystko", onlyDel: "🗑 Usunięte", onlyEd: "✏ Edytowane", more: "Pokaż więcej",
+    sub: "DMLogger — ostatnie zmiany",
+    head: "{n} z {all} wpisów · log na dysku: sunbird\\storage\\dmlogger.json",
+    search: "Szukasz: „{q}” (/dmlog bez tekstu pokazuje wszystko)",
+    all: "Wszystko {n}", onlyDel: "Usunięte {n}", onlyEd: "Edytowane {n}", more: "Pokaż więcej",
+    chats: "Czaty", allChats: "Wszystkie czaty", server: "Serwer",
+    tagDel: "USUNIĘTO", tagEd: "EDYTOWANO", before: "PRZED", after: "PO",
+    days: ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"],
+    months: ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"],
     clear: "Wyczyść log", clearQ: "Wyczyścić cały log? Tego nie da się cofnąć.", cleared: "Log wyczyszczony",
-    was: "było", now: "teraz",
     unknown: "(treść nieznana – wiadomość sprzed włączenia DMLoggera)",
     attach: "[załącznik: {x}]",
   };
@@ -66,12 +74,15 @@
     toastEdit: "✏ {who} edited: {x}",
     logTitle: "DMLogger – log",
     logEmpty: "Nothing caught yet. Deleted and edited messages from your DMs show up here. The DMLogger installer moves the regular Discord's log over (pick Discord Phoenix).",
-    summary: "{n} entries · 🗑 {d} deleted · ✏ {e} edits",
-    showing: "Showing {n} of {all}",
-    search: "Searching: “{q}”",
-    all: "All", onlyDel: "🗑 Deleted", onlyEd: "✏ Edited", more: "Show more",
+    sub: "DMLogger — recent changes",
+    head: "{n} of {all} entries · log on disk: sunbird\\storage\\dmlogger.json",
+    search: "Searching: “{q}” (/dmlog with no text shows everything)",
+    all: "All {n}", onlyDel: "Deleted {n}", onlyEd: "Edited {n}", more: "Show more",
+    chats: "Chats", allChats: "All chats", server: "Server",
+    tagDel: "DELETED", tagEd: "EDITED", before: "BEFORE", after: "AFTER",
+    days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     clear: "Clear log", clearQ: "Clear the whole log? This can't be undone.", cleared: "Log cleared",
-    was: "was", now: "now",
     unknown: "(text unknown – the message is older than DMLogger's start)",
     attach: "[attachment: {x}]",
   };
@@ -136,21 +147,42 @@
   let me = null;
   let log = phoenix.storage.get("log") || [];     // newest last: { k: "d"|"e", at, id, ch, g, a, ai, old, now, f }
   let marks = phoenix.storage.get("marks") || {}; // id → { d: deletedAt } | { e: [older texts] }
-  const stats = { start: Date.now(), version: VERSION, create: 0, update: 0, del: 0, rendered: 0, logged: 0, skipped: 0 };
+  let ghosts = phoenix.storage.get("ghosts") || {}; // id → the deleted message as Discord sends it (trimmed)
+  const stats = { start: Date.now(), version: VERSION, create: 0, update: 0, del: 0, rendered: 0, logged: 0, skipped: 0, restored: 0 };
   const bump = (k) => { stats[k]++; if (stats[k] === 1) phoenix.storage.set("stats", stats); };
   const save = () => {
     if (log.length > LOG_MAX) log = log.slice(-LOG_MAX);
     const ids = Object.keys(marks);
     if (ids.length > MARK_MAX) for (const id of ids.slice(0, ids.length - MARK_MAX)) delete marks[id];
+    const gs = Object.keys(ghosts);
+    if (gs.length > GHOST_MAX) for (const id of gs.slice(0, gs.length - GHOST_MAX)) delete ghosts[id];
     phoenix.storage.set("log", log);
     phoenix.storage.set("marks", marks);
+    phoenix.storage.set("ghosts", ghosts);
     phoenix.storage.set("stats", stats);
   };
+  // every message the log says was deleted, the moved-over Vencord ones included
+  const deleted = new Set(log.filter((e) => e.k === "d").map((e) => e.id));
+  const isDeleted = (id) => deleted.has(id) || !!(marks[id] && marks[id].d);
   phoenix.storage.set("stats", stats);
 
   const nameOf = (u) => (u ? u.global_name || u.username || "?" : "?");
   const short = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
   const files = (m) => (m && m.attachments ? m.attachments.map((x) => x.filename).filter(Boolean) : []);
+
+  // the parts of a message Phoenix needs to draw it again, as Discord's API sends them
+  function snapshot(m, old) {
+    const a = m.author || (old && old.s && old.s.author) || {};
+    return {
+      id: m.id, channel_id: m.channel_id || (old && old.ch) || "", type: m.type || 0,
+      content: m.content != null ? m.content : old ? old.c : "",
+      author: { id: a.id || "", username: a.username || "?", global_name: a.global_name || null, avatar: a.avatar || null, discriminator: a.discriminator || "0" },
+      timestamp: m.timestamp || (old && old.s && old.s.timestamp) || null,
+      edited_timestamp: m.edited_timestamp || null,
+      attachments: (m.attachments || []).map((x) => ({ id: x.id, filename: x.filename, size: x.size || 0, url: x.url, proxy_url: x.proxy_url || x.url, content_type: x.content_type, width: x.width, height: x.height })),
+      embeds: [], mentions: [], mention_roles: [], pinned: false, mention_everyone: false, tts: false, flags: 0, components: [],
+    };
+  }
 
   function remember(m, guild) {
     if (!m || !m.id) return;
@@ -162,6 +194,7 @@
       ch: m.channel_id || (old && old.ch) || "",
       g: guild != null ? guild : old ? old.g : null,
       f: m.attachments ? files(m) : old ? old.f : [],
+      s: snapshot(m, old),
     });
     if (m.channel_type != null && m.channel_id) chType.set(m.channel_id, m.channel_type);
     if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
@@ -222,9 +255,8 @@
         const m = ctx.message;
         bump("rendered");
         if (m) remember(m, null); // every message Phoenix draws: its text is known if it is deleted later
-        const mk = marks[ctx.messageId];
-        if (!mk) return null;
-        if (mk.d) {
+        const mk = marks[ctx.messageId] || {};
+        if (isDeleted(ctx.messageId)) {
           // the log entry made at delete time may lack the text (a message from before the start): fill it in now
           for (let i = log.length - 1; i >= 0 && i >= log.length - 50; i--) {
             const e = log[i];
@@ -274,6 +306,8 @@
     const author = old ? old.ai : "";
     if (!wanted(guild, ch, author)) { stats.skipped++; phoenix.storage.set("stats", stats); return false; }
     marks[id] = { d: Date.now() };
+    deleted.add(id);
+    if (old && old.s) ghosts[id] = Object.assign({}, old.s, { channel_id: ch || old.s.channel_id }, guild ? { guild_id: guild } : {});
     log.push({ k: "d", at: Date.now(), id, ch, g: guild, a: old ? old.a : "?", ai: author, old: old ? old.c : null, f: old ? old.f : [] });
     stats.logged++;
     save();
@@ -312,40 +346,144 @@
     });
   }
 
+  // ---- after a restart: deleted messages put back into the history Phoenix loads ----
+  // snowflakes compare as numbers; as strings they do when the lengths are equal
+  const cmpId = (a, b) => (a.length - b.length) || (a < b ? -1 : a > b ? 1 : 0);
+  function idTime(id) {
+    try { return new Date(Number(BigInt(id) >> 22n) + 1420070400000).toISOString(); } catch (_) { return new Date().toISOString(); }
+  }
+  // a deleted message without a saved copy (one moved over from the Vencord plugin's log): built from its entry
+  function fromEntry(e) {
+    const m = /^(.*) \(@([^)]+)\)$/.exec(e.a || "");
+    return {
+      id: e.id, channel_id: e.ch, type: 0, content: e.old || "",
+      author: { id: e.ai || "0", username: m ? m[2] : e.a || "?", global_name: m ? m[1] : null, avatar: null, discriminator: "0" },
+      timestamp: idTime(e.id), edited_timestamp: null, attachments: [], embeds: [], mentions: [], mention_roles: [],
+      pinned: false, mention_everyone: false, tts: false, flags: 0, components: [],
+      ...(e.g ? { guild_id: e.g } : {}),
+    };
+  }
+  function ghostsIn(ch) {
+    const out = new Map();
+    for (const e of log) if (e.k === "d" && e.ch === ch && e.old != null) out.set(e.id, fromEntry(e));
+    for (const [id, g] of Object.entries(ghosts)) if (g.channel_id === ch) out.set(id, g);
+    return [...out.values()];
+  }
+  const param = (path, k) => { const m = new RegExp("[?&]" + k + "=(\\d+)").exec(path); return m ? m[1] : null; };
+  function restore(res) {
+    const m = /^\/channels\/(\d+)\/messages(?:\?|$)/.exec(res.path || "");
+    if (!m || res.status !== 200 || !set.keep) return undefined;
+    const list = res.json();
+    if (!Array.isArray(list)) return undefined;
+    const have = new Set(list.map((x) => x.id));
+    const ids = list.map((x) => x.id).sort(cmpId);
+    const low = ids[0], high = ids[ids.length - 1];
+    const before = param(res.path, "before"), after = param(res.path, "after"), around = param(res.path, "around");
+    // only the deleted messages that belong in this page of history
+    const fits = (id) => {
+      if (!ids.length) return !before && !after && !around;
+      if (before) return cmpId(id, low) >= 0 && cmpId(id, before) < 0;
+      if (after) return cmpId(id, after) > 0 && cmpId(id, high) <= 0;
+      if (around) return cmpId(id, low) >= 0 && cmpId(id, high) <= 0;
+      return cmpId(id, low) >= 0; // the newest page: anything newer than its oldest message
+    };
+    let n = 0;
+    for (const g of ghostsIn(m[1])) {
+      if (have.has(g.id) || !fits(g.id)) continue;
+      const copy = Object.assign({}, g);
+      if (set.deletedLayout === "strike" && copy.content) copy.content = "~~" + copy.content.replace(/~~/g, "") + "~~";
+      list.push(copy);
+      n++;
+    }
+    if (!n) return undefined;
+    list.sort((a, b) => cmpId(b.id, a.id)); // Discord sends the newest first
+    stats.restored += n;
+    phoenix.storage.set("stats", stats);
+    return { body: list };
+  }
+  try {
+    phoenix.discord.onResponse({ method: "GET", pathPrefix: "/channels/", pathSuffix: "/messages" }, restore);
+  } catch (e) {
+    phoenix.log.warn("history hook:", String(e));
+  }
+
   // ---- the log: a page with filters (or a plain sheet where pages are missing) ----
   const ICON = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM7 12h10v1.6H7V12Zm0 3.5h10v1.6H7v-1.6Zm0 3.5h6v1.6H7V19Z"/></svg>';
   const when = (t) => { const d = new Date(t); const p = (n) => (n < 10 ? "0" : "") + n; return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
   const body = (e) => (e.old == null ? tr("unknown") : e.old || (e.f && e.f.length ? tr("attach", { x: e.f.join(", ") }) : ""));
 
+  // the log as close to the Vencord plugin's panel as a Phoenix page goes: filters with counts, the chats as
+  // buttons (Vencord's list on the left), entries grouped by day with DELETED / EDITED and BEFORE / AFTER
+  const pad = (n) => (n < 10 ? "0" : "") + n;
+  const hhmm = (t) => { const d = new Date(t); return pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+  const dayKey = (t) => { const d = new Date(t); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  const dayName = (t) => { const d = new Date(t); return `${L.days[d.getDay()]}, ${d.getDate()} ${L.months[d.getMonth()]} ${d.getFullYear()}`; };
+  const chatKey = (e) => (e.g ? "g:" + e.g : "c:" + e.ch);
+  const guildNames = {};
+  let guildsAsked = false;
+  function askGuilds() { // the servers' names, once, for their buttons
+    if (guildsAsked) return;
+    guildsAsked = true;
+    try { // without the "discord" permission there is no phoenix.discord: the buttons keep the ids
+      phoenix.discord.get("/users/@me/guilds").then((r) => { if (r.ok) for (const g of r.json() || []) guildNames[g.id] = g.name; }).catch(() => {});
+    } catch (_) {}
+  }
+  function chatName(key, entries) {
+    if (key.startsWith("g:")) { const id = key.slice(2); return "🏠 " + (guildNames[id] || tr("server") + " …" + id.slice(-4)); }
+    const names = [];
+    for (const e of entries) { const n = strip(e.a); if (n && n !== "?" && (!me || e.ai !== me) && !names.includes(n)) names.push(n); }
+    const ch = key.slice(2);
+    if (chType.get(ch) === 3 || names.length > 1) return "👥 " + (names.slice(0, 3).join(", ") || "?");
+    return names[0] || (entries[0] && entries[0].a) || "?";
+  }
+  const strip = (s) => String(s || "").replace(/\s*\(@[^)]*\)$/, ""); // "Name (@user)" from the Vencord log → "Name"
+
   let page = null;
-  function openLog(filter, query, count) {
-    filter = filter || "all"; count = count || PAGE;
-    const q = String(query || "").trim().toLowerCase();
-    const all = log.slice().reverse();
-    const list = all.filter((e) => (filter === "all" || e.k === filter)
+  function openLog(o) {
+    o = Object.assign({ filter: "all", chat: "", query: "", count: PAGE }, o || {});
+    askGuilds();
+    const q = String(o.query || "").trim().toLowerCase();
+    const newest = log.slice().reverse();
+    const inChat = newest.filter((e) => !o.chat || chatKey(e) === o.chat);
+    const list = inChat.filter((e) => (o.filter === "all" || e.k === o.filter)
       && (!q || [e.a, e.old, e.now].some((s) => String(s || "").toLowerCase().includes(q))));
-    const shown = list.slice(0, count);
-    const dels = log.filter((e) => e.k === "d").length;
-    const reopen = (f, c) => () => { try { page && page.close(); } catch (_) {} openLog(f, query, c); };
-    const sections = [
-      { type: "text", text: log.length ? tr("summary", { n: log.length, d: dels, e: log.length - dels }) + (q ? "\n" + tr("search", { q: query }) : "") + "\n" + tr("showing", { n: shown.length, all: list.length }) : tr("logEmpty") },
-      { type: "buttons", buttons: [
-        { label: (filter === "all" ? "● " : "") + tr("all"), onPress: reopen("all", PAGE) },
-        { label: (filter === "d" ? "● " : "") + tr("onlyDel"), onPress: reopen("d", PAGE) },
-        { label: (filter === "e" ? "● " : "") + tr("onlyEd"), onPress: reopen("e", PAGE) },
-      ] },
-    ];
-    for (const e of shown) {
-      sections.push(e.k === "d"
-        ? { type: "text", title: `🗑 ${e.a} · ${when(e.at)}`, text: body(e) }
-        : { type: "text", title: `✏ ${e.a} · ${when(e.at)}`, text: `${tr("was")}: ${body(e)}\n${tr("now")}: ${e.now || ""}` });
+    const shown = list.slice(0, o.count);
+    const nDel = inChat.filter((e) => e.k === "d").length;
+    const go = (p) => () => { try { page && page.close(); } catch (_) {} openLog(Object.assign({}, o, { count: PAGE }, p)); };
+    const dot = (on, s) => (on ? "● " : "") + s;
+
+    const sections = [{ type: "text", title: tr("sub"), text: log.length ? tr("head", { n: shown.length, all: list.length }) + (q ? "\n" + tr("search", { q: o.query }) : "") : tr("logEmpty") }];
+    sections.push({ type: "buttons", buttons: [
+      { label: dot(o.filter === "all", tr("all", { n: inChat.length })), onPress: go({ filter: "all" }) },
+      { label: dot(o.filter === "d", tr("onlyDel", { n: nDel })), onPress: go({ filter: "d" }) },
+      { label: dot(o.filter === "e", tr("onlyEd", { n: inChat.length - nDel })), onPress: go({ filter: "e" }) },
+    ] });
+    // the chats, newest first, each with its deleted / edited counts
+    const chats = new Map();
+    for (const e of newest) { const k = chatKey(e); if (!chats.has(k)) chats.set(k, []); chats.get(k).push(e); }
+    const cb = [{ label: dot(!o.chat, `${tr("allChats")}  🗑${log.filter((e) => e.k === "d").length} ✏${log.filter((e) => e.k === "e").length}`), onPress: go({ chat: "" }) }];
+    for (const [k, es] of [...chats.entries()].slice(0, 15)) {
+      const d = es.filter((e) => e.k === "d").length, ed = es.length - d;
+      cb.push({ label: dot(o.chat === k, `${strip(chatName(k, es))}  ${d ? "🗑" + d : ""}${d && ed ? " " : ""}${ed ? "✏" + ed : ""}`), onPress: go({ chat: k }) });
     }
+    if (log.length) sections.push({ type: "buttons", title: tr("chats"), buttons: cb });
+    // the entries, grouped by day
+    let day = null, buf = [];
+    const flush = () => { if (buf.length) sections.push({ type: "text", title: day, text: buf.join("\n\n") }); buf = []; };
+    for (const e of shown) {
+      const d = dayName(e.at);
+      if (d !== day) { flush(); day = d; }
+      buf.push(e.k === "d"
+        ? `🗑 ${strip(e.a)} · ${tr("tagDel")} · ${hhmm(e.at)}\n${body(e)}`
+        : `✏ ${strip(e.a)} · ${tr("tagEd")} · ${hhmm(e.at)}\n${tr("before")}: ${body(e)}\n${tr("after")}: ${e.now || ""}`);
+    }
+    flush();
     const tail = [];
-    if (list.length > shown.length) tail.push({ label: tr("more"), onPress: reopen(filter, count + PAGE) });
+    if (list.length > shown.length) tail.push({ label: tr("more"), onPress: () => { try { page && page.close(); } catch (_) {} openLog(Object.assign({}, o, { count: o.count + PAGE })); } });
     if (log.length) tail.push({ label: tr("clear"), danger: true, onPress: () => {
-      phoenix.ui.choose({ message: tr("clearQ"), options: [{ label: tr("clear"), danger: true }, "OK ✕"] }).then((i) => {
+      phoenix.ui.choose({ message: tr("clearQ"), options: [{ label: tr("clear"), danger: true }, "✕"] }).then((i) => {
         if (i !== 0) return;
-        log = []; marks = {}; save(); redraw(); phoenix.ui.toast(tr("cleared")); reopen(filter, PAGE)();
+        log = []; marks = {}; ghosts = {}; deleted.clear(); save(); redraw(); phoenix.ui.toast(tr("cleared")); go({ chat: "" })();
       });
     } });
     if (tail.length) sections.push({ type: "buttons", buttons: tail });
@@ -356,7 +494,7 @@
       phoenix.log.warn("log page:", String(err), "– a sheet instead");
       const text = shown.map((e) => e.k === "d" ? `[${when(e.at)}] 🗑 ${e.a}: ${body(e)}` : `[${when(e.at)}] ✏ ${e.a}: ${body(e)}\n        → ${e.now}`).join("\n");
       phoenix.ui.showSheet({ title: tr("logTitle") + ` (${list.length})`, text: text || tr("logEmpty"), monospace: true, options: [{ label: tr("clear"), danger: true }] })
-        .then((i) => { if (i === 0) { log = []; marks = {}; save(); redraw(); phoenix.ui.toast(tr("cleared")); } })
+        .then((i) => { if (i === 0) { log = []; marks = {}; ghosts = {}; deleted.clear(); save(); redraw(); phoenix.ui.toast(tr("cleared")); } })
         .catch((e2) => phoenix.log.warn("log sheet:", String(e2)));
     }
   }
@@ -366,7 +504,7 @@
   try { phoenix.ui.addComposerButton({ icon: ICON, label: "DMLogger", onPress: () => openLog() }); button = true; } catch (e) { phoenix.log.warn("message box button:", String(e)); }
   if (!button) try { phoenix.ui.addAccountButton({ icon: ICON, label: "DMLogger", onPress: () => openLog() }); } catch (e) { phoenix.log.warn("account button:", String(e)); }
   // /dmlog opens the log, /dmlog <text> searches it (shown only to you)
-  try { phoenix.commands.register({ name: "dmlog", description: "DMLogger: the log, or /dmlog <text> to search it", execute: (args) => { openLog("all", args); } }); } catch (_) {}
+  try { phoenix.commands.register({ name: "dmlog", description: "DMLogger: the log, or /dmlog <text> to search it", execute: (args) => { openLog({ query: args }); } }); } catch (_) {}
 
   phoenix.log.info("DMLogger " + VERSION + " on; gateway events:", ["ready", "messageCreate", "messageUpdate", "messageDelete", "messageDeleteBulk"].filter((k) => gw[k]).join(", "));
 })();

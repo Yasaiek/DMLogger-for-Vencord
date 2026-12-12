@@ -115,5 +115,9 @@
  "site.pvT": "プレビュー",
  "site.pvFast": "⚡ 結果をすぐ表示",
  "site.pvTyping": "💬 会話を再生",
- "site.pvReplay": "↻ もう一度"
+ "site.pvReplay": "↻ もう一度",
+ "site.clientT": "表示先",
+ "site.clientV": "🎮 Discord（Vencord）",
+ "site.clientP": "🔥 Discord Phoenix（Sunbird）",
+ "site.clientPNote": "Phoenix では、Sunbird がプラグインに許すのはメッセージ下の色付きテキストだけです（枠・ラベル・アニメーションなし）。ログはボタン付きのページです。"
 }

@@ -17,9 +17,21 @@ DMLogger — плагін для Vencord, що зберігає видалені
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Плагін для Sunbird (.zip)</b></a> · <a href="https://sunbird.tools/">Завантажити Sunbird</a>
 
-<p align="center"><img src="../img/uk/chat.png" width="720" alt="DMLogger in Discord"></p>
+<details open>
+<summary><b>🎮 Discord (Vencord)</b></summary>
 
+<p align="center"><img src="../img/uk/chat.png" width="720" alt="DMLogger in Discord"></p>
 <p align="center"><img src="../img/uk/panel.png" width="720" alt="DMLogger panel"></p>
+</details>
+
+<details>
+<summary><b>🔥 Discord Phoenix (Sunbird)</b></summary>
+
+<p align="center"><img src="../img/uk/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
+<p align="center"><img src="../img/uk/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
+
+У Phoenix Sunbird дозволяє плагіну додавати під повідомленням лише кольоровий текст: без рамок, плашок і анімацій. Лог — сторінка з кнопками.
+</details>
 
 - **Видалене лишається видно** – Червона мітка на видалених повідомленнях, попередній текст під зміненими — навіть після перезапуску.
 - **Панель і пошук** – Кожне видалене й змінене повідомлення: хто, де і коли, з пошуком.

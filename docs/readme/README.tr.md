@@ -17,9 +17,21 @@ DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir V
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird eklentisi (.zip)</b></a> · <a href="https://sunbird.tools/">Sunbird'ü indir</a>
 
-<p align="center"><img src="../img/tr/chat.png" width="720" alt="DMLogger in Discord"></p>
+<details open>
+<summary><b>🎮 Discord (Vencord)</b></summary>
 
+<p align="center"><img src="../img/tr/chat.png" width="720" alt="DMLogger in Discord"></p>
 <p align="center"><img src="../img/tr/panel.png" width="720" alt="DMLogger panel"></p>
+</details>
+
+<details>
+<summary><b>🔥 Discord Phoenix (Sunbird)</b></summary>
+
+<p align="center"><img src="../img/tr/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
+<p align="center"><img src="../img/tr/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
+
+Phoenix'te Sunbird bir eklentinin mesajın altına yalnızca renkli metin eklemesine izin verir: kutu, etiket veya animasyon yok. Günlük düğmeli bir sayfadır.
+</details>
 
 - **Silinen görünür kalır** – Silinen mesajlarda kırmızı etiket, düzenlenenlerin altında eski metin – yeniden başlatmadan sonra bile.
 - **Panel ve arama** – Silinen ve düzenlenen her mesaj: kim, nerede, ne zaman, aranabilir.

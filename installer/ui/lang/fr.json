@@ -115,5 +115,9 @@
  "site.pvT": "Aperçu",
  "site.pvFast": "⚡ Montrer le résultat tout de suite",
  "site.pvTyping": "💬 Jouer la conversation",
- "site.pvReplay": "↻ Rejouer"
+ "site.pvReplay": "↻ Rejouer",
+ "site.clientT": "Afficher dans",
+ "site.clientV": "🎮 Discord (Vencord)",
+ "site.clientP": "🔥 Discord Phoenix (Sunbird)",
+ "site.clientPNote": "Dans Phoenix, Sunbird ne permet à un plugin que du texte coloré sous un message : pas d'encadrés, d'étiquettes ni d'animations. Le journal est une page avec des boutons."
 }

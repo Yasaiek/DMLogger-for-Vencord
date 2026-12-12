@@ -115,5 +115,9 @@
  "site.pvT": "Podgląd",
  "site.pvFast": "⚡ Od razu pokaż loggera",
  "site.pvTyping": "💬 Pokaż, jak piszą",
- "site.pvReplay": "↻ Jeszcze raz"
+ "site.pvReplay": "↻ Jeszcze raz",
+ "site.clientT": "Pokaż w",
+ "site.clientV": "🎮 Discord (Vencord)",
+ "site.clientP": "🔥 Discord Phoenix (Sunbird)",
+ "site.clientPNote": "W Phoenixie Sunbird pozwala wtyczce dodać tylko kolorowy tekst pod wiadomością: bez ramek, plakietek i animacji. Log to strona z przyciskami."
 }

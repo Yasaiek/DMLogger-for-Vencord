@@ -115,5 +115,9 @@
  "site.pvT": "Vista previa",
  "site.pvFast": "⚡ Mostrar el resultado ya",
  "site.pvTyping": "💬 Reproducir la conversación",
- "site.pvReplay": "↻ Otra vez"
+ "site.pvReplay": "↻ Otra vez",
+ "site.clientT": "Mostrar en",
+ "site.clientV": "🎮 Discord (Vencord)",
+ "site.clientP": "🔥 Discord Phoenix (Sunbird)",
+ "site.clientPNote": "En Phoenix, Sunbird solo deja a un plugin añadir texto de color bajo un mensaje: sin recuadros, etiquetas ni animaciones. El registro es una página con botones."
 }

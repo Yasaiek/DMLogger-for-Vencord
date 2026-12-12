@@ -12,6 +12,20 @@ BASE = "http://127.0.0.1:47811/mock.html"
 CANDS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
          r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
 browser = next((c for c in CANDS if os.path.exists(c)), None) or sys.exit("no Edge/Chrome found")
+
+# the Phoenix (Sunbird) look: docs/img/<lang>/phoenix-chat.png and phoenix-panel.png (python tools/shots.py phoenix
+# takes only these)
+for lang in LANGS:
+    os.makedirs("docs/img/" + lang, exist_ok=True)
+    for scene, w, h in (("chat", 760, 520), ("panel", 760, 640)):
+        out = os.path.abspath("docs/img/%s/phoenix-%s.png" % (lang, scene))
+        subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+                        "--window-size=%d,%d" % (w, h), "--virtual-time-budget=4000", "--screenshot=" + out,
+                        "%s?lang=%s&scene=%s&static=1&client=phoenix" % (BASE, lang, scene)], check=True, capture_output=True, timeout=60)
+        print(out)
+if sys.argv[1:] == ["phoenix"]:
+    sys.exit(0)
+
 for lang in LANGS:
     os.makedirs("docs/img/" + lang, exist_ok=True)
     for scene, w, h in (("chat", 760, 520), ("panel", 980, 640)):

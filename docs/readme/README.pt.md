@@ -17,9 +17,21 @@ O DMLogger é um plugin para Vencord que guarda mensagens apagadas e editadas da
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Plugin para o Sunbird (.zip)</b></a> · <a href="https://sunbird.tools/">Baixar o Sunbird</a>
 
-<p align="center"><img src="../img/pt/chat.png" width="720" alt="DMLogger in Discord"></p>
+<details open>
+<summary><b>🎮 Discord (Vencord)</b></summary>
 
+<p align="center"><img src="../img/pt/chat.png" width="720" alt="DMLogger in Discord"></p>
 <p align="center"><img src="../img/pt/panel.png" width="720" alt="DMLogger panel"></p>
+</details>
+
+<details>
+<summary><b>🔥 Discord Phoenix (Sunbird)</b></summary>
+
+<p align="center"><img src="../img/pt/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
+<p align="center"><img src="../img/pt/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
+
+No Phoenix, o Sunbird só deixa um plugin adicionar texto colorido sob uma mensagem: sem caixas, etiquetas ou animações. O log é uma página com botões.
+</details>
 
 - **O apagado continua visível** – Uma etiqueta vermelha nas mensagens apagadas e o texto anterior sob as editadas, mesmo depois de reiniciar.
 - **Painel e busca** – Cada mensagem apagada e editada com quem, onde e quando, com busca.

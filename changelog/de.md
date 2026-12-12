@@ -1,5 +1,10 @@
 # DMLogger – de
 
+## 1.5.4
+
+- Discord Phoenix: Gelöschte Nachrichten bleiben auch nach einem Neustart von Discord im Chat, wie in Vencord – DMLogger setzt sie in den Verlauf ein, den Phoenix lädt. Auch im normalen Discord gelöschte Nachrichten kommen zurück.
+- Das Log ähnelt mehr dem Vencord-Panel: Filter mit Zählern, deine Chats als Knöpfe, Einträge nach Tagen gruppiert mit GELÖSCHT / BEARBEITET und VORHER / NACHHER. Starte den Installer noch einmal (Discord Phoenix wählen): Diese Version braucht eine Sunbird-Berechtigung mehr, die ein Update über Sunbird nicht selbst hinzufügt.
+
 ## 1.5.3
 
 - Discord Phoenix sieht aus wie das Vencord-Plugin: dieselben 6 Themes (als Farben der DMLogger-Zeilen), gelöschte Nachrichten als farbiges Label, farbiger Text, durchgestrichen oder verblasst, Bearbeitungen als Kasten unter der Nachricht, Änderungen im Text markiert, kompakt oder nur der alte Text, und die Beschriftungen in 12 Sprachen. Das Log ist eine Seite mit Filtern (alles, gelöscht, bearbeitet), /dmlog <Text> durchsucht es. Gruppen und Server folgen denselben Regeln wie in Vencord. Der Installer übernimmt auch deine Aussehen-Einstellungen aus dem normalen Discord.

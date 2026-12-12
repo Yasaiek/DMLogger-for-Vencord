@@ -1,5 +1,10 @@
 # DMLogger – tr
 
+## 1.5.4
+
+- Discord Phoenix: silinen mesajlar Discord yeniden başlatıldıktan sonra da sohbette kalır, Vencord'daki gibi – DMLogger onları Phoenix'in yüklediği geçmişe geri ekler. Normal Discord'u kullanırken silinen mesajlar da geri gelir.
+- Günlük Vencord panelinine daha çok benziyor: sayaçlı filtreler, sohbetlerin düğme olarak, SİLİNDİ / DÜZENLENDİ ve ÖNCE / SONRA ile güne göre gruplanmış kayıtlar. Kurulumu bir kez daha çalıştır (Discord Phoenix'i seç): bu sürüm bir Sunbird izni daha istiyor ve Sunbird üzerinden güncelleme bunu kendisi eklemiyor.
+
 ## 1.5.3
 
 - Discord Phoenix artık Vencord eklentisi gibi görünüyor: aynı 6 tema (DMLogger satırlarının renkleri olarak), silinen mesajlar renkli etiket, renkli metin, üstü çizili veya soluk, düzenlemeler mesajın altında kutu, metinde işaretli değişiklikler, kompakt ya da sadece eski metin, ve etiketler 12 dilde. Günlük filtreli bir sayfa (tümü, silinen, düzenlenen), /dmlog <metin> içinde arar. Gruplar ve sunucular Vencord'daki kurallara uyar. Kurulum normal Discord'daki görünüm ayarlarını da taşır.

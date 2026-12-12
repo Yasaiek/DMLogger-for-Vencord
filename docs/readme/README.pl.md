@@ -17,9 +17,21 @@ DMLogger to plugin do Vencorda, który zatrzymuje usunięte i edytowane wiadomo�
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Wtyczka do Sunbirda (.zip)</b></a> · <a href="https://sunbird.tools/">Pobierz Sunbirda</a>
 
-<p align="center"><img src="../img/pl/chat.png" width="720" alt="DMLogger in Discord"></p>
+<details open>
+<summary><b>🎮 Discord (Vencord)</b></summary>
 
+<p align="center"><img src="../img/pl/chat.png" width="720" alt="DMLogger in Discord"></p>
 <p align="center"><img src="../img/pl/panel.png" width="720" alt="DMLogger panel"></p>
+</details>
+
+<details>
+<summary><b>🔥 Discord Phoenix (Sunbird)</b></summary>
+
+<p align="center"><img src="../img/pl/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
+<p align="center"><img src="../img/pl/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
+
+W Phoenixie Sunbird pozwala wtyczce dodać tylko kolorowy tekst pod wiadomością: bez ramek, plakietek i animacji. Log to strona z przyciskami.
+</details>
 
 - **Usunięte zostają widoczne** – Czerwona plakietka przy usuniętych, starsza treść pod edytowanymi, nawet po restarcie Discorda.
 - **Panel i wyszukiwanie** – Każda usunięta i edytowana wiadomość: kto, gdzie i kiedy, z wyszukiwarką.

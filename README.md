@@ -17,9 +17,21 @@ DMLogger is a Vencord plugin that keeps deleted and edited messages from your DM
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird plugin (.zip)</b></a> · <a href="https://sunbird.tools/">Get Sunbird</a>
 
-<p align="center"><img src="docs/img/en/chat.png" width="720" alt="DMLogger in Discord"></p>
+<details open>
+<summary><b>🎮 Discord (Vencord)</b></summary>
 
+<p align="center"><img src="docs/img/en/chat.png" width="720" alt="DMLogger in Discord"></p>
 <p align="center"><img src="docs/img/en/panel.png" width="720" alt="DMLogger panel"></p>
+</details>
+
+<details>
+<summary><b>🔥 Discord Phoenix (Sunbird)</b></summary>
+
+<p align="center"><img src="docs/img/en/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
+<p align="center"><img src="docs/img/en/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
+
+In Phoenix, Sunbird lets a plugin add only colored text under a message: no boxes, badges or animations. The log is a page with buttons.
+</details>
 
 - **Deleted stays visible** – A red label on deleted messages, the older text under edited ones – even after a Discord restart.
 - **Panel and search** – Every deleted and edited message with who, where and when, searchable.

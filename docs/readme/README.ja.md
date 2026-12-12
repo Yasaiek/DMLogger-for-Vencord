@@ -17,9 +17,21 @@ DMLogger は DM の削除・編集されたメッセージを残す Vencord プ�
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird 用プラグイン（.zip）</b></a> · <a href="https://sunbird.tools/">Sunbird を入手</a>
 
-<p align="center"><img src="../img/ja/chat.png" width="720" alt="DMLogger in Discord"></p>
+<details open>
+<summary><b>🎮 Discord（Vencord）</b></summary>
 
+<p align="center"><img src="../img/ja/chat.png" width="720" alt="DMLogger in Discord"></p>
 <p align="center"><img src="../img/ja/panel.png" width="720" alt="DMLogger panel"></p>
+</details>
+
+<details>
+<summary><b>🔥 Discord Phoenix（Sunbird）</b></summary>
+
+<p align="center"><img src="../img/ja/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
+<p align="center"><img src="../img/ja/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
+
+Phoenix では、Sunbird がプラグインに許すのはメッセージ下の色付きテキストだけです（枠・ラベル・アニメーションなし）。ログはボタン付きのページです。
+</details>
 
 - **削除されても見える** – 削除メッセージに赤いラベル、編集メッセージの下に前の文章。再起動後も残ります。
 - **パネルと検索** – 削除・編集されたすべてのメッセージを、誰が・どこで・いつと一緒に検索できます。

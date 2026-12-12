@@ -115,5 +115,9 @@
  "site.pvT": "Preview",
  "site.pvFast": "⚡ Show the result at once",
  "site.pvTyping": "💬 Play the conversation",
- "site.pvReplay": "↻ Again"
+ "site.pvReplay": "↻ Again",
+ "site.clientT": "Show in",
+ "site.clientV": "🎮 Discord (Vencord)",
+ "site.clientP": "🔥 Discord Phoenix (Sunbird)",
+ "site.clientPNote": "In Phoenix, Sunbird lets a plugin add only colored text under a message: no boxes, badges or animations. The log is a page with buttons."
 }

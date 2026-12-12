@@ -1,5 +1,10 @@
 # DMLogger – zh
 
+## 1.5.4
+
+- Discord Phoenix：与 Vencord 一样，重启 Discord 后已删除的消息仍会留在聊天中——DMLogger 会把它们放回 Phoenix 加载的历史记录。使用普通 Discord 时被删除的消息也会回来。
+- 日志更接近 Vencord 面板：带计数的筛选、按聊天分的按钮、按日期分组并显示已删除 / 已编辑和编辑前 / 编辑后。请再运行一次安装程序（选择 Discord Phoenix）：此版本需要多一项 Sunbird 权限，通过 Sunbird 更新不会自动添加。
+
 ## 1.5.3
 
 - Discord Phoenix 现在看起来与 Vencord 插件一致：同样的 6 个主题（作为 DMLogger 提示行的颜色），已删除消息可显示为彩色标签、彩色文字、删除线或淡化，编辑可显示为消息下方的框、文中标记的改动、紧凑模式或仅旧内容，提示文字支持 12 种语言。日志是带筛选（全部、已删除、已编辑）的页面，/dmlog <文字> 可搜索。群组和服务器规则与 Vencord 相同。安装程序还会迁移普通 Discord 中的外观设置。

@@ -1,5 +1,10 @@
 # DMLogger – fr
 
+## 1.5.4
+
+- Discord Phoenix : les messages supprimés restent dans le chat même après un redémarrage de Discord, comme dans Vencord – DMLogger les remet dans l'historique que charge Phoenix. Les messages supprimés quand tu utilisais le Discord habituel reviennent aussi.
+- Le journal ressemble davantage au panneau Vencord : filtres avec compteurs, tes discussions en boutons, entrées groupées par jour avec SUPPRIMÉ / MODIFIÉ et AVANT / APRÈS. Relance l'installateur (choisis Discord Phoenix) : cette version demande une autorisation Sunbird de plus, qu'une mise à jour via Sunbird n'ajoute pas toute seule.
+
 ## 1.5.3
 
 - Discord Phoenix ressemble au plugin Vencord : les mêmes 6 thèmes (comme couleurs des lignes de DMLogger), messages supprimés en étiquette colorée, texte coloré, barrés ou estompés, modifications en encadré sous le message, changements marqués dans le texte, compact ou seulement l'ancien texte, et les libellés en 12 langues. Le journal est une page avec filtres (tout, supprimés, modifiés) et /dmlog <texte> y cherche. Groupes et serveurs suivent les mêmes règles que dans Vencord. L'installateur reprend aussi tes réglages d'apparence du Discord habituel.

@@ -17,9 +17,21 @@ DMLogger 是一个 Vencord 插件，会保留私信中被删除和编辑的消�
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird 插件（.zip）</b></a> · <a href="https://sunbird.tools/">获取 Sunbird</a>
 
-<p align="center"><img src="../img/zh/chat.png" width="720" alt="DMLogger in Discord"></p>
+<details open>
+<summary><b>🎮 Discord（Vencord）</b></summary>
 
+<p align="center"><img src="../img/zh/chat.png" width="720" alt="DMLogger in Discord"></p>
 <p align="center"><img src="../img/zh/panel.png" width="720" alt="DMLogger panel"></p>
+</details>
+
+<details>
+<summary><b>🔥 Discord Phoenix（Sunbird）</b></summary>
+
+<p align="center"><img src="../img/zh/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
+<p align="center"><img src="../img/zh/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
+
+在 Phoenix 中，Sunbird 只允许插件在消息下方添加彩色文字：没有边框、标签或动画。日志是带按钮的页面。
+</details>
 
 - **删除的仍然可见** – 已删除消息带红色标签，已编辑消息下方显示旧文字——重启后依然保留。
 - **面板与搜索** – 每条被删除和编辑的消息：谁、在哪、何时，可搜索。

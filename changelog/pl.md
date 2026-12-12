@@ -1,5 +1,10 @@
 # DMLogger – pl
 
+## 1.5.4
+
+- Discord Phoenix: usunięte wiadomości zostają na czacie także po ponownym uruchomieniu Discorda, jak w Vencordzie – DMLogger wstawia je z powrotem do historii, którą pobiera Phoenix. Wracają też wiadomości usunięte, gdy używałeś zwykłego Discorda.
+- Log wygląda bliżej panelu z Vencorda: filtry z licznikami, Twoje czaty jako przyciski, wpisy pogrupowane po dniach z USUNIĘTO / EDYTOWANO i PRZED / PO. Uruchom instalator jeszcze raz (wybierz Discord Phoenix): ta wersja potrzebuje jednego uprawnienia Sunbirda więcej, którego aktualizacja przez Sunbirda sama nie doda.
+
 ## 1.5.3
 
 - Discord Phoenix wygląda jak wtyczka do Vencorda: te same 6 motywów (jako kolory linijek DMLoggera), usunięte jako kolorowa plakietka, kolorowy tekst, przekreślone albo przygaszone, edycje jako ramka pod wiadomością, zmiany zaznaczone w tekście, kompaktowo albo sama stara treść, a napisy w 12 językach. Log to strona z filtrami (wszystko, usunięte, edytowane), a /dmlog <tekst> go przeszukuje. Grupy i serwery działają jak w Vencordzie. Instalator przenosi też Twoje ustawienia wyglądu ze zwykłego Discorda.

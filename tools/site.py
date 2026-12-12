@@ -93,8 +93,11 @@ for code, name in LANGS:
     md.append("> **🔥 %s** – %s\n>\n> <a href=\"%sdmlogger-sunbird.zip\"><b>⬇ %s</b></a> · <a href=\"https://sunbird.tools/\">%s</a>\n"
               % (d["site.phxT"], d["site.phx"], rel, d["site.sbZip"], d["site.sbGet"]))
     img = "docs/img/%s/" % code if code == "en" else "../img/%s/" % code
-    md.append('<p align="center"><img src="%schat.png" width="720" alt="DMLogger in Discord"></p>\n' % img)
-    md.append('<p align="center"><img src="%spanel.png" width="720" alt="DMLogger panel"></p>\n' % img)
+    # the same preview for both DMLoggers: GitHub has no scripts, so two collapsible sections stand in for the switch
+    md.append('<details open>\n<summary><b>%s</b></summary>\n\n<p align="center"><img src="%schat.png" width="720" alt="DMLogger in Discord"></p>\n<p align="center"><img src="%spanel.png" width="720" alt="DMLogger panel"></p>\n</details>\n'
+              % (d["site.clientV"], img, img))
+    md.append('<details>\n<summary><b>%s</b></summary>\n\n<p align="center"><img src="%sphoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>\n<p align="center"><img src="%sphoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>\n\n%s\n</details>\n'
+              % (d["site.clientP"], img, img, d["site.clientPNote"]))
     for i in range(1, 7):
         md.append("- **%s** – %s" % (d["site.f%dt" % i], d["site.f%d" % i]))
     P = pi[code]

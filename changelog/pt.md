@@ -1,5 +1,10 @@
 # DMLogger – pt
 
+## 1.5.4
+
+- Discord Phoenix: mensagens apagadas continuam no chat mesmo depois de reiniciar o Discord, como no Vencord – o DMLogger as coloca de volta no histórico que o Phoenix carrega. Mensagens apagadas enquanto você usava o Discord normal também voltam.
+- O log ficou mais parecido com o painel do Vencord: filtros com contadores, seus chats como botões e entradas agrupadas por dia com APAGADA / EDITADA e ANTES / DEPOIS. Rode o instalador de novo (escolha Discord Phoenix): esta versão precisa de mais uma permissão do Sunbird, que uma atualização pelo Sunbird não adiciona sozinha.
+
 ## 1.5.3
 
 - O Discord Phoenix fica como o plugin do Vencord: os mesmos 6 temas (como cores das linhas do DMLogger), mensagens apagadas como etiqueta colorida, texto colorido, riscadas ou esmaecidas, edições como caixa sob a mensagem, mudanças marcadas no texto, compacto ou só o texto anterior, e os rótulos em 12 idiomas. O log é uma página com filtros (tudo, apagadas, editadas) e /dmlog <texto> pesquisa nele. Grupos e servidores seguem as mesmas regras do Vencord. O instalador também traz suas configurações de aparência do Discord normal.

@@ -40,7 +40,7 @@ type ModalProps = { transitionState: any; onClose: () => void; };
 const Native = VencordNative.pluginHelpers.DMLogger as PluginNative<typeof import("./native")>;
 
 /** Wersja pluginu — wydanie na GitHubie powstaje, gdy ta liczba wzrośnie. */
-export const PLUGIN_VERSION = "1.5.3";
+export const PLUGIN_VERSION = "1.5.4";
 const REPO_URL = "https://github.com/Yasaiek/DMLogger-for-Vencord";
 
 // ---------- języki (12, jak instalator) ----------

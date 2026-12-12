@@ -115,5 +115,9 @@
  "site.pvT": "Попередній перегляд",
  "site.pvFast": "⚡ Одразу показати результат",
  "site.pvTyping": "💬 Показати листування",
- "site.pvReplay": "↻ Ще раз"
+ "site.pvReplay": "↻ Ще раз",
+ "site.clientT": "Показати в",
+ "site.clientV": "🎮 Discord (Vencord)",
+ "site.clientP": "🔥 Discord Phoenix (Sunbird)",
+ "site.clientPNote": "У Phoenix Sunbird дозволяє плагіну додавати під повідомленням лише кольоровий текст: без рамок, плашок і анімацій. Лог — сторінка з кнопками."
 }
