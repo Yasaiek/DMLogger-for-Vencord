@@ -149,6 +149,11 @@ func (s *setupState) installSunbird() error {
 			return err
 		}
 		s.line("DMLogger %s → %s", pluginVersion(), dst)
+		if n, err := importVencordLook(h); err != nil {
+			s.line("look from the regular Discord not moved over: %v", err)
+		} else if n > 0 {
+			s.line("look from the regular Discord: %d settings moved over to Phoenix (theme, edit and delete styles…)", n)
+		}
 		if added, had, err := importVencordLog(h); err != nil {
 			s.line("log from the regular Discord not moved over: %v", err)
 		} else if added+had > 0 {
@@ -367,6 +372,82 @@ func importVencordLog(home string) (added, had int, err error) {
 		return 0, had, err
 	}
 	return added, had, os.Rename(path+".tmp", path)
+}
+
+// importVencordLook copies the Vencord plugin's look and filter settings into Sunbird's plugins.json
+// ({"settings": {"dmlogger": {...}}}), where the Phoenix plugin's settings live. Only settings not set in Phoenix
+// yet are written, so a choice made there stays. It returns how many it wrote.
+func importVencordLook(home string) (int, error) {
+	var vs struct {
+		Plugins map[string]map[string]any `json:"plugins"`
+	}
+	if readJSON(filepath.Join(vencordData(), "settings", "settings.json"), &vs) != nil {
+		return 0, nil
+	}
+	v := vs.Plugins["DMLogger"]
+	if v == nil {
+		return 0, nil
+	}
+	want := map[string]any{}
+	for _, k := range []string{"theme", "editLayout", "deletedLayout", "guildIds"} {
+		if s, ok := v[k].(string); ok {
+			want[k] = s
+		}
+	}
+	if b, ok := v["keepInChat"].(bool); ok {
+		want["keep"] = b
+	}
+	if b, ok := v["ignoreSelf"].(bool); ok {
+		want["self"] = !b
+	}
+	if b, ok := v["logGroupDMs"].(bool); ok {
+		want["groups"] = b
+	}
+	if len(want) == 0 {
+		return 0, nil
+	}
+	path := filepath.Join(home, "plugins.json")
+	doc := map[string]json.RawMessage{}
+	if raw, err := os.ReadFile(path); err == nil {
+		if err := json.Unmarshal(raw, &doc); err != nil {
+			return 0, fmt.Errorf("%s: %w", path, err)
+		}
+	}
+	all := map[string]map[string]any{}
+	if r, ok := doc["settings"]; ok {
+		json.Unmarshal(r, &all)
+	}
+	mine := all[sunbirdPlugin]
+	if mine == nil {
+		mine = map[string]any{}
+	}
+	n := 0
+	for k, val := range want {
+		if _, set := mine[k]; !set {
+			mine[k] = val
+			n++
+		}
+	}
+	if n == 0 {
+		return 0, nil
+	}
+	all[sunbirdPlugin] = mine
+	b, _ := json.Marshal(all)
+	doc["settings"] = b
+	if _, ok := doc["disabled"]; !ok {
+		doc["disabled"] = json.RawMessage("[]")
+	}
+	if _, ok := doc["enabled"]; !ok {
+		doc["enabled"] = json.RawMessage("[]")
+	}
+	out, err := json.Marshal(doc)
+	if err != nil {
+		return 0, err
+	}
+	if err := os.WriteFile(path+".tmp", out, 0o644); err != nil {
+		return 0, err
+	}
+	return n, os.Rename(path+".tmp", path)
 }
 
 func num(v any) float64 {

@@ -1,5 +1,9 @@
 # DMLogger – tr
 
+## 1.5.3
+
+- Discord Phoenix artık Vencord eklentisi gibi görünüyor: aynı 6 tema (DMLogger satırlarının renkleri olarak), silinen mesajlar renkli etiket, renkli metin, üstü çizili veya soluk, düzenlemeler mesajın altında kutu, metinde işaretli değişiklikler, kompakt ya da sadece eski metin, ve etiketler 12 dilde. Günlük filtreli bir sayfa (tümü, silinen, düzenlenen), /dmlog <metin> içinde arar. Gruplar ve sunucular Vencord'daki kurallara uyar. Kurulum normal Discord'daki görünüm ayarlarını da taşır.
+
 ## 1.5.2
 
 - Discord Phoenix: artık varsayılan olarak kendi mesajların da günlüğe kaydediliyor, normal Discord'daki gibi. Günlük düğmesi Sustur'un yanı yerine mesaj kutusunda, emoji düğmesinin solunda. Boş günlük, normal Discord'daki günlüğün nasıl taşınacağını söyler.

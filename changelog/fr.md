@@ -1,5 +1,9 @@
 # DMLogger – fr
 
+## 1.5.3
+
+- Discord Phoenix ressemble au plugin Vencord : les mêmes 6 thèmes (comme couleurs des lignes de DMLogger), messages supprimés en étiquette colorée, texte coloré, barrés ou estompés, modifications en encadré sous le message, changements marqués dans le texte, compact ou seulement l'ancien texte, et les libellés en 12 langues. Le journal est une page avec filtres (tout, supprimés, modifiés) et /dmlog <texte> y cherche. Groupes et serveurs suivent les mêmes règles que dans Vencord. L'installateur reprend aussi tes réglages d'apparence du Discord habituel.
+
 ## 1.5.2
 
 - Discord Phoenix : tes propres messages sont maintenant enregistrés par défaut, comme dans le Discord habituel. Le bouton du journal est dans la zone de saisie, à gauche du bouton emoji, au lieu d'à côté de Rendre muet. Un journal vide explique comment récupérer celui du Discord habituel.

@@ -1,5 +1,9 @@
 # DMLogger – de
 
+## 1.5.3
+
+- Discord Phoenix sieht aus wie das Vencord-Plugin: dieselben 6 Themes (als Farben der DMLogger-Zeilen), gelöschte Nachrichten als farbiges Label, farbiger Text, durchgestrichen oder verblasst, Bearbeitungen als Kasten unter der Nachricht, Änderungen im Text markiert, kompakt oder nur der alte Text, und die Beschriftungen in 12 Sprachen. Das Log ist eine Seite mit Filtern (alles, gelöscht, bearbeitet), /dmlog <Text> durchsucht es. Gruppen und Server folgen denselben Regeln wie in Vencord. Der Installer übernimmt auch deine Aussehen-Einstellungen aus dem normalen Discord.
+
 ## 1.5.2
 
 - Discord Phoenix: Deine eigenen Nachrichten werden jetzt standardmäßig mitgeloggt, wie im normalen Discord. Der Log-Knopf sitzt im Nachrichtenfeld links vom Emoji-Knopf statt neben Stummschalten. Ein leeres Log sagt, wie du das Log aus dem normalen Discord übernimmst.
