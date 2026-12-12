@@ -48,7 +48,7 @@
  "doneT": "完了！",
  "doneD": "Discord を再起動しています。DMLogger は 設定 → Vencord → プラグイン にあります。新しいバージョンは Discord の中に表示されるので、更新にこのインストーラーは不要です。",
  "doneU": "DMLogger を削除しました。保存したログは {p} に残っています。",
- "doneSb": "Discord Phoenix が Sunbird 経由で起動しています。DMLogger は 設定 → Sunbird → Plugins にあり、ログはミュートの隣のボタンで開きます。新しいバージョンは Sunbird が自動で取得します。",
+ "doneSb": "Discord Phoenix が Sunbird 経由で起動しています。DMLogger は 設定 → Sunbird → Plugins にあり、ログはメッセージ入力欄の絵文字ボタンの左にあるボタンで開きます。新しいバージョンは Sunbird が自動で取得します。",
  "failT": "問題が起きました",
  "failD": "何も失われていません。古いファイルはバックアップ済みです。下の詳細を確認して、修復を試してください。",
  "back": "戻る",

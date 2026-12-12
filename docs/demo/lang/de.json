@@ -48,7 +48,7 @@
  "doneT": "Fertig!",
  "doneD": "Discord startet neu. DMLogger findest du unter Einstellungen → Vencord → Plugins. Neue Versionen erscheinen direkt in Discord, für Updates brauchst du diesen Installer nicht.",
  "doneU": "DMLogger ist entfernt. Dein gespeichertes Log liegt weiter in {p}.",
- "doneSb": "Discord Phoenix startet über Sunbird. DMLogger ist unter Einstellungen → Sunbird → Plugins, das Log öffnet der Knopf neben Stummschalten. Neue Versionen holt Sunbird selbst.",
+ "doneSb": "Discord Phoenix startet über Sunbird. DMLogger ist unter Einstellungen → Sunbird → Plugins, das Log öffnet der Knopf im Nachrichtenfeld links vom Emoji-Knopf. Neue Versionen holt Sunbird selbst.",
  "failT": "Etwas ist schiefgelaufen",
  "failD": "Nichts ist verloren: Die alten Dateien sind gesichert. Sieh dir die Details an und versuche Reparieren.",
  "back": "Zurück",

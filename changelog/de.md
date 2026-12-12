@@ -1,5 +1,9 @@
 # DMLogger – de
 
+## 1.5.2
+
+- Discord Phoenix: Deine eigenen Nachrichten werden jetzt standardmäßig mitgeloggt, wie im normalen Discord. Der Log-Knopf sitzt im Nachrichtenfeld links vom Emoji-Knopf statt neben Stummschalten. Ein leeres Log sagt, wie du das Log aus dem normalen Discord übernimmst.
+
 ## 1.5.1
 
 - Die Installation für Discord Phoenix übernimmt jetzt dein Log aus dem normalen Discord: dort erfasste gelöschte und bearbeitete Nachrichten erscheinen im Log in Phoenix, und bearbeitete Nachrichten zeigen auch in Phoenix ihren alten Text. Ein erneuter Start des Installers fügt nur Neues hinzu.

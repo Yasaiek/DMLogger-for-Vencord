@@ -1,5 +1,5 @@
 // @description DMLogger for Discord Phoenix: keeps deleted and edited messages from your DMs – in the chat and in a log
-// @version 1.5.1
+// @version 1.5.2
 // @author Yasaiek
 // @permissions gateway
 
@@ -7,8 +7,10 @@
 // Phoenix draws its UI natively (no DOM, no CSS), so:
 //   deleted  the delete is kept from reaching Phoenix, so the message stays, with a red "deleted" line under it
 //   edited   the older text is shown under the message, grey
-//   log      every delete and edit, saved by Sunbird to disk (sunbird\storage\dmlogger.json); the button
-//            next to Mute in the account row opens it
+//   log      every delete and edit, saved by Sunbird to disk (sunbird\storage\dmlogger.json); a button in the
+//            message box (left of the emoji button) and /dmlog open it
+//   stats    what the plugin saw since it started, saved beside the log, so a "nothing shows up" can be told
+//            apart from "nothing was deleted" without Sunbird's console
 // Phoenix runs plugins in QuickJS: no setTimeout, no DOM, no files – only the phoenix object.
 
 (function () {
@@ -26,7 +28,7 @@
     toastDel: "🗑 {who} usunął(-ęła): {x}",
     toastEdit: "✏ {who} edytował(a): {x}",
     logTitle: "DMLogger – log",
-    logEmpty: "Nic jeszcze nie złapane. Usunięte i edytowane wiadomości z DM-ów pojawią się tutaj.",
+    logEmpty: "Nic jeszcze nie złapane. Usunięte i edytowane wiadomości z DM-ów pojawią się tutaj. Log ze zwykłego Discorda przenosi instalator DMLoggera (wybierz Discord Phoenix).",
     clear: "Wyczyść log",
     cleared: "Log wyczyszczony",
     unknown: "(treść nieznana – wiadomość sprzed włączenia DMLoggera)",
@@ -47,7 +49,7 @@
     toastDel: "🗑 {who} deleted: {x}",
     toastEdit: "✏ {who} edited: {x}",
     logTitle: "DMLogger – log",
-    logEmpty: "Nothing caught yet. Deleted and edited messages from your DMs show up here.",
+    logEmpty: "Nothing caught yet. Deleted and edited messages from your DMs show up here. The DMLogger installer moves the regular Discord's log over (pick Discord Phoenix).",
     clear: "Clear log",
     cleared: "Log cleared",
     unknown: "(text unknown – the message is older than DMLogger's start)",
@@ -69,7 +71,8 @@
     edits: { type: "switch", title: "Show older text of edits / Pokazuj poprzednią treść", default: true },
     toast: { type: "switch", title: "Pop-up on delete and edit / Dymek przy usunięciu i edycji", default: true },
     servers: { type: "switch", title: "Log servers too / Loguj też serwery", description: EN.sServersD + " / " + PL.sServersD, default: false },
-    self: { type: "switch", title: "Log my own messages too / Loguj też moje wiadomości", default: false },
+    // on, like the Vencord plugin (its ignoreSelf is off by default)
+    self: { type: "switch", title: "Log my own messages too / Loguj też moje wiadomości", default: true },
   });
 
   // ---- state ----
@@ -77,13 +80,18 @@
   let me = null;           // the signed-in user's id
   let log = phoenix.storage.get("log") || [];     // newest last: { k: "d"|"e", at, id, ch, g, a, ai, old, now, f }
   let marks = phoenix.storage.get("marks") || {}; // id → { d: deletedAt } | { e: [older texts] }
+  // what the plugin saw since it started: written on the first event of each kind and with every log entry
+  const stats = { start: Date.now(), version: "1.5.2", create: 0, update: 0, del: 0, rendered: 0, logged: 0, skipped: 0 };
+  const bump = (k) => { stats[k]++; if (stats[k] === 1) phoenix.storage.set("stats", stats); };
   const save = () => {
     if (log.length > LOG_MAX) log = log.slice(-LOG_MAX);
     const ids = Object.keys(marks);
     if (ids.length > MARK_MAX) for (const id of ids.slice(0, ids.length - MARK_MAX)) delete marks[id];
     phoenix.storage.set("log", log);
     phoenix.storage.set("marks", marks);
+    phoenix.storage.set("stats", stats);
   };
+  phoenix.storage.set("stats", stats);
 
   const nameOf = (u) => (u ? u.global_name || u.username || "?" : "?");
   const short = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
@@ -115,6 +123,7 @@
       placement: "content",
       render(ctx) {
         const m = ctx.message;
+        bump("rendered");
         if (m) remember(m, null); // every message Phoenix draws: its text is known if it is deleted later
         const mk = marks[ctx.messageId];
         if (!mk) return null;
@@ -140,18 +149,21 @@
   const gw = phoenix.gateway || {};
 
   if (gw.ready) phoenix.on(gw.ready, (r) => { if (r && r.user) { me = r.user.id; L = /^pl/i.test(r.user.locale || "") ? PL : EN; } });
-  if (gw.messageCreate) phoenix.on(gw.messageCreate, (m) => remember(m, m.guild_id || ""));
+  if (gw.messageCreate) phoenix.on(gw.messageCreate, (m) => { bump("create"); remember(m, m.guild_id || ""); });
 
   if (gw.messageUpdate) {
     phoenix.hook(gw.messageUpdate, {
       before(m) {
+        bump("update");
         const old = cache.get(m.id);
         const guild = m.guild_id || "";
         // an embed arriving for a link also comes as an update, without new text: not an edit
+        if (old && m.content != null && old.c !== m.content && !wanted(guild, (m.author && m.author.id) || old.ai)) stats.skipped++;
         if (old && m.content != null && old.c !== m.content && wanted(guild, (m.author && m.author.id) || old.ai)) {
           const mk = marks[m.id] && marks[m.id].e ? marks[m.id] : (marks[m.id] = { e: [] });
           mk.e.push(old.c);
           log.push({ k: "e", at: Date.now(), id: m.id, ch: m.channel_id, g: guild, a: m.author ? nameOf(m.author) : old.a, ai: (m.author && m.author.id) || old.ai, old: old.c, now: m.content });
+          stats.logged++;
           save();
           if (set.toast) phoenix.ui.toast(tr("toastEdit", { who: old.a, x: short(old.c, 60) + " → " + short(m.content, 60) }));
         }
@@ -162,11 +174,13 @@
   }
 
   function onDeleted(id, ch, guild) {
+    bump("del");
     const old = cache.get(id);
     const author = old ? old.ai : "";
-    if (!wanted(guild, author)) return false;
+    if (!wanted(guild, author)) { stats.skipped++; phoenix.storage.set("stats", stats); return false; }
     marks[id] = { d: Date.now() };
     log.push({ k: "d", at: Date.now(), id, ch, g: guild, a: old ? old.a : "?", ai: author, old: old ? old.c : null, f: old ? old.f : [] });
+    stats.logged++;
     save();
     if (set.toast) {
       const what = old ? (old.c ? short(old.c, 80) : old.f && old.f.length ? tr("attach", { x: old.f.join(", ") }) : "") : tr("unknown");
@@ -212,7 +226,11 @@
       .then((i) => { if (i === 0) { log = []; marks = {}; save(); phoenix.ui.toast(tr("cleared")); } })
       .catch((e) => phoenix.log.warn("log sheet:", String(e)));
   }
-  try { phoenix.ui.addAccountButton({ icon: ICON, label: "DMLogger", onPress: openLog }); } catch (e) { phoenix.log.warn("account button:", String(e)); }
+  // in the message box, left of the emoji button (an SVG icon draws there on Desktop Phoenix too)
+  let button = false;
+  try { phoenix.ui.addComposerButton({ icon: ICON, label: "DMLogger", onPress: openLog }); button = true; } catch (e) { phoenix.log.warn("message box button:", String(e)); }
+  // only where the message box button could not be added: the account row, so the log stays reachable
+  if (!button) try { phoenix.ui.addAccountButton({ icon: ICON, label: "DMLogger", onPress: openLog }); } catch (e) { phoenix.log.warn("account button:", String(e)); }
   try { phoenix.commands.register && phoenix.commands.register({ name: "dmlog", description: "DMLogger log", execute: () => { openLog(); } }); } catch (_) {}
 
   phoenix.log.info("DMLogger on; gateway events:", ["ready", "messageCreate", "messageUpdate", "messageDelete", "messageDeleteBulk"].filter((k) => gw[k]).join(", "));

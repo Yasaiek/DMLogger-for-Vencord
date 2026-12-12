@@ -2,6 +2,10 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.5.2
+
+- Discord Phoenix: your own messages are logged too by default, like in the regular Discord. The log button is in the message box, left of the emoji button, instead of next to Mute. An empty log says how to bring the regular Discord's log over.
+
 ## 1.5.1
 
 - Installing for Discord Phoenix now moves your log from the regular Discord over: deleted and edited messages caught there show up in Phoenix's log, and edited messages show their older text in Phoenix too. Running the installer again adds only what's new.

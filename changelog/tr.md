@@ -1,5 +1,9 @@
 # DMLogger – tr
 
+## 1.5.2
+
+- Discord Phoenix: artık varsayılan olarak kendi mesajların da günlüğe kaydediliyor, normal Discord'daki gibi. Günlük düğmesi Sustur'un yanı yerine mesaj kutusunda, emoji düğmesinin solunda. Boş günlük, normal Discord'daki günlüğün nasıl taşınacağını söyler.
+
 ## 1.5.1
 
 - Discord Phoenix için kurulum artık normal Discord'daki günlüğünü taşıyor: orada yakalanan silinmiş ve düzenlenmiş mesajlar Phoenix'teki günlükte görünür, düzenlenen mesajlar Phoenix'te de eski metnini gösterir. Kurulumu yeniden çalıştırmak yalnızca yenileri ekler.

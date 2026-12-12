@@ -48,7 +48,7 @@
  "doneT": "Done!",
  "doneD": "Discord is starting again. DMLogger is in Settings → Vencord → Plugins. New versions show up right inside Discord, so you do not need this installer for updates.",
  "doneU": "DMLogger is removed. Your saved log is still in {p}.",
- "doneSb": "Discord Phoenix is starting through Sunbird. DMLogger is in Settings → Sunbird → Plugins, and its log opens with the button next to Mute. Sunbird gets new versions by itself.",
+ "doneSb": "Discord Phoenix is starting through Sunbird. DMLogger is in Settings → Sunbird → Plugins, and its log opens with the button in the message box, left of the emoji button. Sunbird gets new versions by itself.",
  "failT": "Something went wrong",
  "failD": "Nothing is lost: the old files were backed up. Check the details below, then try Repair.",
  "back": "Back",

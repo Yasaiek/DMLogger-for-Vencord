@@ -48,7 +48,7 @@
  "doneT": "完成！",
  "doneD": "Discord 正在重启。DMLogger 位于 设置 → Vencord → 插件。新版本会直接在 Discord 里提示，更新不需要这个安装器。",
  "doneU": "DMLogger 已移除。已保存的日志仍在 {p}。",
- "doneSb": "Discord Phoenix 正通过 Sunbird 启动。DMLogger 在 设置 → Sunbird → Plugins 中，日志可通过静音旁边的按钮打开。新版本由 Sunbird 自动获取。",
+ "doneSb": "Discord Phoenix 正通过 Sunbird 启动。DMLogger 在 设置 → Sunbird → Plugins 中，日志可通过消息输入框中表情按钮左侧的按钮打开。新版本由 Sunbird 自动获取。",
  "failT": "出了点问题",
  "failD": "没有丢失任何东西：旧文件已备份。查看下面的详情，然后试试修复。",
  "back": "返回",

@@ -48,7 +48,7 @@
  "doneT": "Tamam!",
  "doneD": "Discord yeniden başlıyor. DMLogger, Ayarlar → Vencord → Eklentiler'de. Yeni sürümler doğrudan Discord'da görünür; güncellemek için bu yükleyiciye gerek yok.",
  "doneU": "DMLogger kaldırıldı. Kayıtlı günlüğün hâlâ {p} içinde.",
- "doneSb": "Discord Phoenix Sunbird ile açılıyor. DMLogger Ayarlar → Sunbird → Plugins içinde, günlüğü Sustur'un yanındaki düğme açar. Yeni sürümleri Sunbird kendisi indirir.",
+ "doneSb": "Discord Phoenix Sunbird ile açılıyor. DMLogger Ayarlar → Sunbird → Plugins içinde, günlüğü mesaj kutusunda emoji düğmesinin solundaki düğme açar. Yeni sürümleri Sunbird kendisi indirir.",
  "failT": "Bir şeyler ters gitti",
  "failD": "Hiçbir şey kaybolmadı: eski dosyalar yedekte. Aşağıdaki ayrıntılara bak ve Onar'ı dene.",
  "back": "Geri",

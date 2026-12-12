@@ -1,5 +1,9 @@
 # DMLogger – it
 
+## 1.5.2
+
+- Discord Phoenix: ora vengono registrati per impostazione predefinita anche i tuoi messaggi, come nel Discord normale. Il pulsante del log è nella casella dei messaggi, a sinistra del pulsante emoji, invece che accanto a Silenzia. Un log vuoto spiega come portare quello del Discord normale.
+
 ## 1.5.1
 
 - L'installazione per Discord Phoenix ora trasferisce il log del Discord normale: i messaggi eliminati e modificati registrati lì compaiono nel log di Phoenix, e quelli modificati mostrano anche in Phoenix il testo precedente. Rieseguire l'installer aggiunge solo le novità.

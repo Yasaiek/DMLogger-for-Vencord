@@ -1,5 +1,9 @@
 # DMLogger – fr
 
+## 1.5.2
+
+- Discord Phoenix : tes propres messages sont maintenant enregistrés par défaut, comme dans le Discord habituel. Le bouton du journal est dans la zone de saisie, à gauche du bouton emoji, au lieu d'à côté de Rendre muet. Un journal vide explique comment récupérer celui du Discord habituel.
+
 ## 1.5.1
 
 - L'installation pour Discord Phoenix transfère maintenant ton journal du Discord habituel : les messages supprimés et modifiés capturés là-bas apparaissent dans le journal de Phoenix, et les messages modifiés montrent aussi leur ancien texte dans Phoenix. Relancer l'installateur n'ajoute que les nouveautés.

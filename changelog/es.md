@@ -1,5 +1,9 @@
 # DMLogger – es
 
+## 1.5.2
+
+- Discord Phoenix: ahora también se registran por defecto tus propios mensajes, como en el Discord normal. El botón del registro está en el cuadro de mensaje, a la izquierda del botón de emoji, en vez de junto a Silenciar. Un registro vacío explica cómo traer el del Discord normal.
+
 ## 1.5.1
 
 - Instalar para Discord Phoenix ahora pasa tu registro del Discord normal: los mensajes borrados y editados capturados allí aparecen en el registro de Phoenix, y los editados también muestran su texto anterior en Phoenix. Volver a ejecutar el instalador solo añade lo nuevo.

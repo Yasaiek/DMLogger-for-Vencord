@@ -48,7 +48,7 @@
  "doneT": "Gotowe!",
  "doneD": "Discord uruchamia się ponownie. DMLogger jest w Ustawienia → Vencord → Pluginy. Nowe wersje pokażą się od razu w Discordzie, więc do aktualizacji nie potrzebujesz tego instalatora.",
  "doneU": "DMLogger usunięty. Zapisany log nadal jest w {p}.",
- "doneSb": "Discord Phoenix uruchamia się przez Sunbirda. DMLogger jest w Ustawienia → Sunbird → Plugins, a log otwiera przycisk obok Wycisz. Nowe wersje Sunbird pobiera sam.",
+ "doneSb": "Discord Phoenix uruchamia się przez Sunbirda. DMLogger jest w Ustawienia → Sunbird → Plugins, a log otwiera przycisk w polu pisania wiadomości, obok emoji. Nowe wersje Sunbird pobiera sam.",
  "failT": "Coś poszło nie tak",
  "failD": "Nic nie przepadło: stare pliki są w kopii zapasowej. Zajrzyj w szczegóły niżej i spróbuj Napraw.",
  "back": "Wstecz",

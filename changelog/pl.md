@@ -1,5 +1,9 @@
 # DMLogger – pl
 
+## 1.5.2
+
+- Discord Phoenix: domyślnie logowane są też Twoje własne wiadomości, tak jak w zwykłym Discordzie. Przycisk logu jest w polu pisania wiadomości, obok emoji, zamiast obok Wycisz. Pusty log podpowiada, jak przenieść log ze zwykłego Discorda.
+
 ## 1.5.1
 
 - Instalacja do Discord Phoenix przenosi teraz log ze zwykłego Discorda: usunięte i edytowane wiadomości złapane tam pojawią się w logu w Phoenixie, a pod edytowanymi wiadomościami Phoenix też pokaże poprzednią treść. Ponowne uruchomienie instalatora dopisuje tylko nowe wpisy.

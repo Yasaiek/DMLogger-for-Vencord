@@ -48,7 +48,7 @@
  "doneT": "Pronto!",
  "doneD": "O Discord está reiniciando. O DMLogger está em Configurações → Vencord → Plugins. Novas versões aparecem dentro do Discord, você não precisa deste instalador para atualizar.",
  "doneU": "O DMLogger foi removido. Seu log salvo continua em {p}.",
- "doneSb": "O Discord Phoenix está abrindo pelo Sunbird. O DMLogger está em Configurações → Sunbird → Plugins, e o log abre pelo botão ao lado de Silenciar. O Sunbird baixa as novas versões sozinho.",
+ "doneSb": "O Discord Phoenix está abrindo pelo Sunbird. O DMLogger está em Configurações → Sunbird → Plugins, e o log abre pelo botão na caixa de mensagem, à esquerda do botão de emoji. O Sunbird baixa as novas versões sozinho.",
  "failT": "Algo deu errado",
  "failD": "Nada se perdeu: os arquivos antigos estão no backup. Veja os detalhes abaixo e tente Reparar.",
  "back": "Voltar",
