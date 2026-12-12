@@ -2,6 +2,10 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.5.5
+
+- The installer has "Update everything": it shows where DMLogger is installed (Discord with Vencord, Discord Phoenix with Sunbird) and in which version, and updates it in every place at once. When the installer itself is older, it updates itself first and the new one goes on by itself.
+
 ## 1.5.4
 
 - Discord Phoenix: deleted messages stay in the chat after Discord restarts, like in Vencord – DMLogger puts them back into the history Phoenix loads. Messages deleted while you used the regular Discord come back too.

@@ -1,5 +1,9 @@
 # DMLogger – zh
 
+## 1.5.5
+
+- 安装程序新增“全部更新”：显示 DMLogger 安装在哪里（带 Vencord 的 Discord、带 Sunbird 的 Discord Phoenix）以及版本，并一次性更新所有位置。如果安装程序本身较旧，会先自我更新，新的安装程序会自动继续。
+
 ## 1.5.4
 
 - Discord Phoenix：与 Vencord 一样，重启 Discord 后已删除的消息仍会留在聊天中——DMLogger 会把它们放回 Phoenix 加载的历史记录。使用普通 Discord 时被删除的消息也会回来。

@@ -1,5 +1,9 @@
 # DMLogger – pl
 
+## 1.5.5
+
+- Instalator ma przycisk „Aktualizuj wszystko”: pokazuje, gdzie DMLogger jest zainstalowany (Discord z Vencordem, Discord Phoenix z Sunbirdem) i w jakiej wersji, i aktualizuje go od razu we wszystkich miejscach. Gdy sam instalator jest starszy, najpierw się aktualizuje, a nowy dalej robi wszystko sam.
+
 ## 1.5.4
 
 - Discord Phoenix: usunięte wiadomości zostają na czacie także po ponownym uruchomieniu Discorda, jak w Vencordzie – DMLogger wstawia je z powrotem do historii, którą pobiera Phoenix. Wracają też wiadomości usunięte, gdy używałeś zwykłego Discorda.

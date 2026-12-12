@@ -36,9 +36,10 @@ const appName = "DMLogger for Vencord"
 var uiFS embed.FS
 
 type server struct {
-	key      string
-	lastPing atomic.Int64
-	setup    *setupState
+	key        string
+	lastPing   atomic.Int64
+	setup      *setupState
+	autoUpdate atomic.Bool // started by "Update everything" after the installer updated itself: the window runs it at once
 }
 
 func randHex(n int) string {
@@ -61,6 +62,7 @@ func main() {
 	}
 	s := &server{key: randHex(32), setup: &setupState{}}
 	s.lastPing.Store(time.Now().Unix())
+	s.autoUpdate.Store(contains(os.Args[1:], updateAllArg))
 	url := fmt.Sprintf("http://127.0.0.1:%d/?k=%s", ln.Addr().(*net.TCPAddr).Port, s.key)
 	go http.Serve(ln, s.routes())
 
@@ -124,6 +126,7 @@ func (s *server) routes() http.Handler {
 			"version": version, "plugin": pluginVersion(), "lang": matchLang(systemLocale()),
 			"os": runtime.GOOS, "folders": findVencords(), "logDir": defaultLogDir(),
 			"sunbird": findSunbird(), "sunbirdLogDir": sunbirdLogDir(),
+			"autoUpdate": s.autoUpdate.Swap(false), // once: a later refresh of the window does not run it again
 		}, nil
 	})
 	api("/api/ping", func(r *http.Request) (any, error) { return true, nil })
@@ -138,12 +141,19 @@ func (s *server) routes() http.Handler {
 	})
 	api("/api/run", func(r *http.Request) (any, error) {
 		var req struct {
-			Action string `json:"action"` // install | repair | uninstall
+			Action string `json:"action"` // install | repair | uninstall | update (everywhere DMLogger already is)
 			Dir    string  `json:"dir"`    // "" = download a fresh Vencord
 			To     targets `json:"to"`     // Vencord, Sunbird or both (none = Vencord, as before)
 		}
 		if err := body(r, &req); err != nil {
 			return nil, err
+		}
+		if req.Action == "update" {
+			dir, to, err := updatePlaces()
+			if err != nil {
+				return nil, err
+			}
+			req.Action, req.Dir, req.To = "install", dir, to
 		}
 		if !s.setup.start(req.Action, req.Dir, req.To) {
 			return nil, fmt.Errorf("busy")
@@ -155,6 +165,13 @@ func (s *server) routes() http.Handler {
 	api("/api/selfupdate", func(r *http.Request) (any, error) {
 		if s.setup.busy() {
 			return nil, fmt.Errorf("busy")
+		}
+		var req struct {
+			Then string `json:"then"` // "update": the new installer updates DMLogger everywhere as soon as it opens
+		}
+		body(r, &req)
+		if req.Then == "update" {
+			return true, applySelfUpdate(updateAllArg)
 		}
 		return true, applySelfUpdate()
 	})

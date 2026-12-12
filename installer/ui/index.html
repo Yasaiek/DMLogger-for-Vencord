@@ -80,6 +80,9 @@ pre.log { margin: 6px 0 0; background: #0a0b0f; border: 1px solid var(--line); b
 .qa.open .a > div { padding-bottom: 11px; }
 code { background: rgba(255,255,255,.07); padding: 0 4px; border-radius: 4px; font-size: 12px; word-break: break-all; }
 .upd { display: none; margin: 8px 16px 0; padding: 8px 10px; border-radius: 9px; background: rgba(88,101,242,.14); border: 1px solid rgba(88,101,242,.35); font-size: 12.5px; align-items: center; gap: 8px; }
+.ua { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(60,207,145,.08); border: 1px solid rgba(60,207,145,.3); align-items: center; gap: 10px; }
+.ua.on { display: flex; } .ua-t { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; } .ua-t span { color: var(--sub); } .ua .btn { flex: 0 0 auto; }
+.ua-ok { color: var(--ok); font-weight: 600; font-size: 12.5px; }
 .upd.on { display: flex; } .upd span { flex: 1; } .upd .btn { flex: 0 0 auto; padding: 5px 10px; font-size: 12.5px; }
 footer { position: relative; display: flex; gap: 14px; justify-content: center; padding: 8px 16px 10px; border-top: 1px solid var(--line); font-size: 12px; }
 footer button { background: none; border: 0; color: var(--sub); padding: 0; } footer button:hover { color: var(--text); }
@@ -96,6 +99,7 @@ footer button { background: none; border: 0; color: var(--sub); padding: 0; } fo
 <main>
   <section class="view on" id="v-inst">
     <div id="pick">
+      <div class="ua" id="updAll"><div class="ua-t"><b data-t="updAllT"></b><span id="uaHave"></span><span id="uaSelf"></span></div><button class="btn" id="uaBtn"></button><span class="ua-ok" id="uaOk"></span></div>
       <h2 data-t="target"></h2>
       <div id="targets"></div>
       <div class="note w" id="sbWarn"></div>
@@ -130,6 +134,7 @@ const api = DEMO ? (p, b) => window.demoApi(p, b) : (p, body) => fetch("/api/" +
   .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j; });
 let L = {}, EN = {}, info = { folders: [] }, sel = null, lang = "en", last = null, poll = null;
 let to = null, ranTo = null; // where DMLogger goes: "vencord" (the regular Discord), "sunbird" (Discord Phoenix) or "both"
+let upd = null; // what GitHub has: { latest, available } (available = the installer itself is older)
 const t = (k, v = {}) => (L[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -141,9 +146,43 @@ async function loadLang(c) {
   document.documentElement.lang = lang;
   $("#langFlag").src = "flags/" + lang + ".svg"; $("#langName").textContent = lang.toUpperCase();
   $$("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
-  renderTargets(); renderFolders(); renderFaq(); if (last) renderProg(last);
+  renderTargets(); renderFolders(); renderUpdAll(); renderFaq(); if (last) renderProg(last);
 }
 window.setLang = loadLang;
+
+// ---- "Update everything": DMLogger where it is installed (Vencord and/or Sunbird) to the newest version ----
+function places() {
+  const fs = info.folders || [];
+  const v = fs.find(f => f.installed && f.loaded) || fs.find(f => f.installed);
+  const s = SB().installed;
+  return { v: v ? v.installed : "", s: s || "" };
+}
+function latestVer() { return upd && upd.latest && newer(upd.latest, info.plugin || "0") ? upd.latest : (info.plugin || ""); }
+function renderUpdAll() {
+  const p = places(), box = $("#updAll");
+  box.classList.toggle("on", !!(p.v || p.s));
+  if (!p.v && !p.s) return;
+  const lv = latestVer(), list = [];
+  if (p.v) list.push(t("toVencord") + " " + (p.v === "?" ? "?" : p.v));
+  if (p.s) list.push(t("toSunbird") + " " + (p.s === "?" ? "?" : p.s));
+  $("#uaHave").textContent = t("updHave", { list: list.join(" · ") });
+  const old = [p.v, p.s].filter(Boolean).some(x => x === "?" || newer(lv, x));
+  const self = !!(upd && upd.available);
+  $("#uaSelf").textContent = old && self ? t("updAllSelf") : "";
+  $("#uaBtn").style.display = old ? "" : "none";
+  $("#uaBtn").textContent = t("updAllBtn", { v: lv });
+  $("#uaOk").textContent = old ? "" : t("updAllOk");
+}
+async function updateAll() {
+  const p = places();
+  if (upd && upd.available) { // the installer first: the new one opens and goes on by itself
+    $("#uaBtn").disabled = true;
+    try { await api("selfupdate", { then: "update" }); } catch (e) { alert(e.message); $("#uaBtn").disabled = false; }
+    return;
+  }
+  run("update", "", p.v && p.s ? "both" : p.s ? "sunbird" : "vencord");
+}
+$("#uaBtn").onclick = updateAll;
 
 // ---- where to: Vencord (regular Discord), Sunbird (Discord Phoenix) or both ----
 const SB = () => info.sunbird || { launcher: false, phoenix: false, homes: [], installed: "" };
@@ -225,8 +264,8 @@ $("#un").onclick = () => {
   if (DEMO || confirm(t(wantV() ? "unConfirm" : "unConfirmSb"))) run("uninstall", wantV() ? sel.path : "");
 };
 
-async function run(action, dir) {
-  ranTo = to;
+async function run(action, dir, where) {
+  ranTo = where || to;
   try { await api("run", { action, dir, to: { vencord: wantV(), sunbird: wantS() } }); } catch (e) { alert(e.message); return; }
   $("#pick").style.display = "none"; $("#prog").style.display = ""; $("#result").innerHTML = ""; $("#det").open = false;
   clearInterval(poll);
@@ -262,15 +301,18 @@ function renderFaq() {
 async function refresh() {
   info = await api("info").catch(() => info);
   $("#ver").textContent = info.version ? "· v" + info.version : "";
-  sel = null; renderTargets(); renderFolders();
+  sel = null; renderTargets(); renderFolders(); renderUpdAll();
 }
 (async () => {
   info = await api("info").catch(() => info);
   $("#ver").textContent = info.version ? "· v" + info.version : "";
   let saved = ""; try { saved = localStorage.lang; } catch {}
   await loadLang(new URLSearchParams(location.search).get("lang") || saved || info.lang || "en");
+  const auto = !!info.autoUpdate; // opened by "Update everything" after the installer updated itself
+  if (auto) { run("update", "", (() => { const p = places(); return p.v && p.s ? "both" : p.s ? "sunbird" : "vencord"; })()); }
   const u = await api("update").catch(() => null);
-  if (u && u.available) {
+  upd = u; renderUpdAll();
+  if (u && u.available && !auto) {
     $("#updText").textContent = t("updT", { v: u.latest }); $("#upd").classList.add("on");
     $("#updBtn").onclick = async () => { $("#updBtn").disabled = true; try { await api("selfupdate", {}); } catch (e) { alert(e.message); $("#updBtn").disabled = false; } };
   }

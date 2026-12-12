@@ -1,5 +1,9 @@
 # DMLogger – pt
 
+## 1.5.5
+
+- O instalador tem "Atualizar tudo": mostra onde o DMLogger está instalado (Discord com Vencord, Discord Phoenix com Sunbird) e em que versão, e o atualiza em todos os lugares de uma vez. Se o próprio instalador for mais antigo, ele se atualiza primeiro e o novo continua sozinho.
+
 ## 1.5.4
 
 - Discord Phoenix: mensagens apagadas continuam no chat mesmo depois de reiniciar o Discord, como no Vencord – o DMLogger as coloca de volta no histórico que o Phoenix carrega. Mensagens apagadas enquanto você usava o Discord normal também voltam.

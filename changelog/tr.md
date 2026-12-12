@@ -1,5 +1,9 @@
 # DMLogger – tr
 
+## 1.5.5
+
+- Kurulumda "Her şeyi güncelle" var: DMLogger'ın nerede (Vencord'lu Discord, Sunbird'lü Discord Phoenix) ve hangi sürümde kurulu olduğunu gösterir ve hepsini tek seferde günceller. Kurulumun kendisi eskiyse önce kendini günceller, yenisi gerisini kendi yapar.
+
 ## 1.5.4
 
 - Discord Phoenix: silinen mesajlar Discord yeniden başlatıldıktan sonra da sohbette kalır, Vencord'daki gibi – DMLogger onları Phoenix'in yüklediği geçmişe geri ekler. Normal Discord'u kullanırken silinen mesajlar da geri gelir.

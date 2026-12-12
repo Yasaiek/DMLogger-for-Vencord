@@ -1,5 +1,9 @@
 # DMLogger – ja
 
+## 1.5.5
+
+- インストーラーに「すべて更新」を追加しました。DMLogger がどこに（Vencord 入りの Discord、Sunbird 入りの Discord Phoenix）どのバージョンで入っているかを表示し、すべての場所をまとめて更新します。インストーラー自体が古い場合は先に自分を更新し、新しいインストーラーが続きを自動で行います。
+
 ## 1.5.4
 
 - Discord Phoenix：Vencord と同じく、Discord を再起動しても削除されたメッセージがチャットに残るようになりました。DMLogger が Phoenix の読み込む履歴に戻します。通常の Discord を使っていたときに削除されたメッセージも戻ります。

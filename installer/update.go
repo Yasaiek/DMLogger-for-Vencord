@@ -97,9 +97,30 @@ func checkSelfUpdate() map[string]any {
 	return out
 }
 
+// updateAllArg: the new installer, started by "Update everything" after updating itself, runs that at once.
+const updateAllArg = "--update-all"
+
+// updatePlaces: where DMLogger is installed now – the Vencord folder that has it (the one Discord loads first)
+// and Sunbird – for "Update everything".
+func updatePlaces() (string, targets, error) {
+	var t targets
+	dir := ""
+	for _, f := range findVencords() {
+		if f.Installed != "" && (dir == "" || f.Loaded) {
+			dir = f.Path
+		}
+	}
+	t.Vencord = dir != ""
+	t.Sunbird = findSunbird().Installed != ""
+	if !t.Vencord && !t.Sunbird {
+		return "", t, errors.New("DMLogger is not installed anywhere yet: install it first")
+	}
+	return dir, t, nil
+}
+
 // applySelfUpdate downloads the new installer next to this one, checks its SHA-256, swaps the files
-// and starts the new copy (which opens its own window); this copy quits.
-func applySelfUpdate() error {
+// and starts the new copy (which opens its own window, with args); this copy quits.
+func applySelfUpdate(args ...string) error {
 	r := latestRel
 	if r == nil || len(r.Installer.SHA256) != 64 {
 		return errors.New("no update")
@@ -143,7 +164,7 @@ func applySelfUpdate() error {
 		os.Rename(old, exe)
 		return err
 	}
-	if err := exec.Command(exe).Start(); err != nil {
+	if err := exec.Command(exe, args...).Start(); err != nil {
 		os.Remove(exe)
 		os.Rename(old, exe)
 		return err
