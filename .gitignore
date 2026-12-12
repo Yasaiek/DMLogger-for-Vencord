@@ -2,6 +2,7 @@
 *.exe
 *.bin
 installer/plugin/
+installer/sunbird/
 _backup/
 # never commit a log of messages
 dm-log.*

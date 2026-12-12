@@ -1,5 +1,11 @@
 # DMLogger – fr
 
+## 1.5.0
+
+- 🔥 Discord Phoenix : DMLogger fonctionne aussi dans la nouvelle application de Discord, via Sunbird. Les messages supprimés restent dans le chat avec une ligne rouge « supprimé », les messages modifiés montrent l'ancien texte dessous, et le bouton à côté de Rendre muet ouvre le journal. MP et groupes par défaut.
+- L'installateur demande quel Discord : l'habituel (Vencord), Discord Phoenix (Sunbird) ou les deux. Sunbird récupère les nouvelles versions tout seul.
+- Nouveau téléchargement : dmlogger-sunbird.zip – le plugin Phoenix seul, à ajouter à la main dans Sunbird (Paramètres → Sunbird → Plugins → + File).
+
 ## 1.4.0
 
 - 🎨 6 thèmes : Discord, Cyber (néon, glitch), Anime UwU (pastel, paillettes), Terminal, Vaporwave et Minimal – le panneau suit aussi le thème.

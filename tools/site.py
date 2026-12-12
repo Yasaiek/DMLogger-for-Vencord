@@ -90,7 +90,8 @@ for code, name in LANGS:
     gif = "docs/img/shh.gif" if code == "en" else "../img/shh.gif"
     h1 = d["site.h1"].replace("🤫", '<img src="%s" height="40" alt="🤫">' % gif)
     md.append("## %s\n\n%s\n" % (h1, d["site.lead"]))
-    md.append("> **🔥 %s** – %s\n" % (d["site.phxT"], d["site.phx"]))
+    md.append("> **🔥 %s** – %s\n>\n> <a href=\"%sdmlogger-sunbird.zip\"><b>⬇ %s</b></a> · <a href=\"https://sunbird.tools/\">%s</a>\n"
+              % (d["site.phxT"], d["site.phx"], rel, d["site.sbZip"], d["site.sbGet"]))
     img = "docs/img/%s/" % code if code == "en" else "../img/%s/" % code
     md.append('<p align="center"><img src="%schat.png" width="720" alt="DMLogger in Discord"></p>\n' % img)
     md.append('<p align="center"><img src="%spanel.png" width="720" alt="DMLogger panel"></p>\n' % img)

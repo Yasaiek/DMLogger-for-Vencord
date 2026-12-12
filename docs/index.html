@@ -14,6 +14,7 @@
 :root { --bg: #08090d; --panel: #12141c; --panel2: #191c27; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.15); --text: #f1f3f8; --sub: #a3a9b8; --dim: #6f7586; --a: #5865f2; --a2: #8b95ff; --pink: #c58bff; --red: #f2555a; --ok: #3ccf91; --ease: cubic-bezier(.2,.8,.2,1); }
 .phx { display: flex; gap: 16px; align-items: flex-start; max-width: 920px; margin: 0 auto; padding: 20px 24px; border-radius: 16px; background: linear-gradient(135deg, rgba(255,120,60,.12), rgba(255,60,120,.06)); border: 1px solid rgba(255,120,60,.4); }
 .phx .phxic { font-size: 30px; line-height: 1; } .phx h3 { margin: 0 0 6px; font-size: 18px; } .phx p { margin: 0; color: var(--sub); font-size: 15px; }
+.phx .phxacts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .btn.phxbtn { color: #fff; border: 0; background: linear-gradient(135deg, #ff4d3d, #e0115f); box-shadow: 0 10px 30px -10px rgba(255,60,60,.75); }
 .btn.phxbtn:hover { background: linear-gradient(135deg, #ff6a4d, #f0206f); }
 .phx.pulse { animation: phxPulse 1.9s ease; }
@@ -150,7 +151,11 @@ footer { padding: 70px 0 40px; text-align: center; color: var(--dim); font-size:
     </div>
   </div>
 
-  <section id="phoenix"><div class="phx"><span class="phxic">🔥</span><div><h3 data-t="site.phxT"></h3><p data-t="site.phx"></p></div></div></section>
+  <section id="phoenix"><div class="phx"><span class="phxic">🔥</span><div><h3 data-t="site.phxT"></h3><p data-t="site.phx"></p>
+    <div class="phxacts">
+      <a class="btn phxbtn" href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip" data-t="site.sbZip"></a>
+      <a class="btn" href="https://sunbird.tools/" target="_blank" rel="noopener" data-t="site.sbGet"></a>
+    </div></div></div></section>
 
   <section>
     <h2 data-t="site.looksT"></h2>

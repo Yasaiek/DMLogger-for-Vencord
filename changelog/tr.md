@@ -1,5 +1,11 @@
 # DMLogger – tr
 
+## 1.5.0
+
+- 🔥 Discord Phoenix: DMLogger artık Discord'un yeni uygulamasında da Sunbird ile çalışıyor. Silinen mesajlar kırmızı "silindi" satırıyla sohbette kalır, düzenlenenlerin altında eski metin görünür ve Sustur'un yanındaki düğme günlüğü açar. Varsayılan olarak DM'ler ve gruplar.
+- Kurulum hangi Discord olduğunu sorar: normal olan (Vencord), Discord Phoenix (Sunbird) ya da ikisi. Yeni sürümleri Sunbird kendisi indirir.
+- Yeni indirme: dmlogger-sunbird.zip – yalnızca Phoenix eklentisi, Sunbird'e elle eklemek için (Ayarlar → Sunbird → Plugins → + File).
+
 ## 1.4.0
 
 - 🎨 6 tema: Discord, Siber (neon, glitch), Anime UwU (pastel, ışıltı), Terminal, Vaporwave ve Minimal – panel de temaya uyar.

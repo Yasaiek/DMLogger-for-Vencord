@@ -119,7 +119,16 @@ func (s *setupState) mark(key, state string) {
 	s.mu.Unlock()
 }
 
-func (s *setupState) start(action, dir string) bool {
+// targets: where DMLogger goes – the regular Discord through Vencord, Discord Phoenix through Sunbird, or both.
+type targets struct {
+	Vencord bool `json:"vencord"`
+	Sunbird bool `json:"sunbird"`
+}
+
+func (s *setupState) start(action, dir string, t targets) bool {
+	if !t.Vencord && !t.Sunbird {
+		t.Vencord = true // what the installer did before it knew Sunbird
+	}
 	s.mu.Lock()
 	if s.Running {
 		s.mu.Unlock()
@@ -128,13 +137,24 @@ func (s *setupState) start(action, dir string) bool {
 	var keys []string
 	switch action {
 	case "install", "repair":
-		keys = []string{"node", "vencord", "backup", "plugin", "build", "inject", "enable", "restart"}
+		if t.Vencord {
+			keys = append(keys, "node", "vencord", "backup", "plugin", "build", "inject", "enable")
+		}
+		if t.Sunbird {
+			keys = append(keys, "sunbird")
+		}
 	case "uninstall":
-		keys = []string{"node", "backup", "remove", "build", "disable", "restart"}
+		if t.Vencord {
+			keys = append(keys, "node", "backup", "remove", "build", "disable")
+		}
+		if t.Sunbird {
+			keys = append(keys, "sunbirdRemove")
+		}
 	default:
 		s.mu.Unlock()
 		return false
 	}
+	keys = append(keys, "restart")
 	s.Running, s.Done, s.Err, s.Lines, s.Action, s.Dir = true, false, "", nil, action, dir
 	s.Steps = nil
 	for _, k := range keys {
@@ -144,9 +164,9 @@ func (s *setupState) start(action, dir string) bool {
 	go func() {
 		var err error
 		if action == "uninstall" {
-			err = s.runUninstall(dir)
+			err = s.runUninstall(dir, t)
 		} else {
-			err = s.runInstall(action, dir)
+			err = s.runInstall(action, dir, t)
 		}
 		s.mu.Lock()
 		s.Running, s.Done = false, err == nil
@@ -177,10 +197,35 @@ func (s *setupState) step(key string, fn func() error) error {
 	return nil
 }
 
-func (s *setupState) runInstall(action, dir string) error {
+func (s *setupState) runInstall(action, dir string, t targets) error {
 	if runtime.GOOS != "windows" && os.Getenv("DMLOGGER_TEST") == "" {
 		return errors.New("Windows only")
 	}
+	if t.Vencord {
+		if err := s.installVencord(action, dir); err != nil {
+			return err
+		}
+	} else {
+		s.line("Discord: closing…")
+		killDiscord()
+	}
+	if t.Sunbird {
+		if err := s.step("sunbird", s.installSunbird); err != nil {
+			return err
+		}
+	}
+	return s.step("restart", func() error { return restartDiscord(t) })
+}
+
+// restartDiscord: through Sunbird when DMLogger went there (a plain start would leave Sunbird's plugins out).
+func restartDiscord(t targets) error {
+	if t.Sunbird {
+		return startSunbird()
+	}
+	return startDiscord()
+}
+
+func (s *setupState) installVencord(action, dir string) error {
 	var node, pnpm string
 	if err := s.step("node", func() (err error) {
 		if node, err = s.ensureNode(); err != nil {
@@ -224,13 +269,27 @@ func (s *setupState) runInstall(action, dir string) error {
 	} else if err := s.step("inject", func() error { return s.injectVencord(dir) }); err != nil {
 		return err
 	}
-	if err := s.step("enable", func() error { return setPluginEnabled(true) }); err != nil {
-		return err
-	}
-	return s.step("restart", func() error { return startDiscord() })
+	return s.step("enable", func() error { return setPluginEnabled(true) })
 }
 
-func (s *setupState) runUninstall(dir string) error {
+func (s *setupState) runUninstall(dir string, t targets) error {
+	if t.Vencord {
+		if err := s.uninstallVencord(dir); err != nil {
+			return err
+		}
+	} else {
+		s.line("Discord: closing…")
+		killDiscord()
+	}
+	if t.Sunbird {
+		if err := s.step("sunbirdRemove", s.uninstallSunbird); err != nil {
+			return err
+		}
+	}
+	return s.step("restart", func() error { return restartDiscord(t) })
+}
+
+func (s *setupState) uninstallVencord(dir string) error {
 	if dir == "" || !isVencordSource(dir) {
 		return errors.New("no Vencord source folder")
 	}
@@ -258,7 +317,7 @@ func (s *setupState) runUninstall(dir string) error {
 		return err
 	}
 	s.line("the log stays in %s (delete it yourself if you want)", defaultLogDir())
-	return s.step("restart", func() error { return startDiscord() })
+	return nil
 }
 
 // ---- node ----

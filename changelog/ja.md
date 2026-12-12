@@ -1,5 +1,11 @@
 # DMLogger – ja
 
+## 1.5.0
+
+- 🔥 Discord Phoenix：Sunbird 経由で、Discord の新アプリでも DMLogger が動くようになりました。削除されたメッセージは赤い「削除済み」の行と一緒にチャットに残り、編集されたメッセージの下には前の内容が表示されます。ログはミュートの隣のボタンで開けます。既定では DM とグループ DM のみ。
+- インストーラーでどの Discord に入れるか選べます：通常版（Vencord）、Discord Phoenix（Sunbird）、または両方。新しいバージョンは Sunbird が自動で取得します。
+- 新しいダウンロード：dmlogger-sunbird.zip – Phoenix 用プラグインのみ。Sunbird に手動で追加できます（設定 → Sunbird → Plugins → + File）。
+
 ## 1.4.0
 
 - 🎨 6 つのテーマ：Discord、サイバー（ネオン・グリッチ）、アニメ UwU（パステル・キラキラ）、ターミナル、ヴェイパーウェイヴ、ミニマル。パネルもテーマに合わせて変わります。

@@ -1,5 +1,11 @@
 # DMLogger – zh
 
+## 1.5.0
+
+- 🔥 Discord Phoenix：通过 Sunbird，DMLogger 现在也能在 Discord 新应用中使用。被删除的消息会带着红色“已删除”提示留在聊天中，被编辑的消息下方显示旧内容，静音旁边的按钮可打开日志。默认仅记录私信和群组私信。
+- 安装程序会询问安装到哪个 Discord：普通版（Vencord）、Discord Phoenix（Sunbird）或两者。新版本由 Sunbird 自动获取。
+- 新下载：dmlogger-sunbird.zip – 仅 Phoenix 插件，可手动添加到 Sunbird（设置 → Sunbird → Plugins → + File）。
+
 ## 1.4.0
 
 - 🎨 6 个主题：Discord、赛博（霓虹、故障风）、动漫 UwU（粉彩、闪闪）、终端、蒸汽波和极简——面板也跟着主题变化。

@@ -13,7 +13,9 @@
 
 DMLogger 是一个 Vencord 插件，会保留私信中被删除和编辑的消息：在聊天里、在面板中，以及你电脑上的文件里。一个小安装器搞定一切，更新直接在 Discord 内完成。
 
-> **🔥 Discord Phoenix** – Discord 正在推出 Phoenix——用 Rust 重写的新应用，目前为 Nitro 抢先体验。它没有 Vencord，所以 DMLogger 暂时无法在其中使用。请暂时使用普通 Discord：设置 → Phoenix 并切换回去。适用于 Phoenix 的 DMLogger 版本正在准备中——如果 Vencord 支持 Phoenix 就通过 Vencord，否则作为不依赖 Vencord 的独立插件。
+> **🔥 Discord Phoenix** – DMLogger 现在可以通过 Sunbird（Phoenix 的插件加载器）在 Phoenix——用 Rust 重写的 Discord 新应用——中使用。安装 Sunbird 并通过它启动一次 Discord，然后运行安装程序并选择 Discord Phoenix（Sunbird）。也可以下载 Sunbird 插件（.zip），在 设置 → Sunbird → Plugins → + File 中添加 dmlogger.js。被删除的消息会以红色留在聊天中，被编辑的消息会显示旧内容，Sunbird 会自动更新 DMLogger。
+>
+> <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird 插件（.zip）</b></a> · <a href="https://sunbird.tools/">获取 Sunbird</a>
 
 <p align="center"><img src="../img/zh/chat.png" width="720" alt="DMLogger in Discord"></p>
 

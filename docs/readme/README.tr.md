@@ -13,7 +13,9 @@
 
 DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir Vencord eklentisidir: sohbette, bir panelde ve bilgisayarındaki bir dosyada. Küçük bir yükleyici her şeyi kurar, güncellemeler de doğrudan Discord'da gelir.
 
-> **🔥 Discord Phoenix** – Discord, Rust ile yeniden yazılmış yeni uygulaması Phoenix'i şimdilik Nitro erken erişimiyle sunuyor. İçinde Vencord yok, bu yüzden DMLogger onda henüz çalışmıyor. Şimdilik normal Discord'u kullan: Ayarlar → Phoenix ve geri geç. Phoenix için bir DMLogger sürümü yolda – Vencord Phoenix'e gelirse onun üzerinden, gelmezse Vencord olmadan bağımsız bir eklenti olarak.
+> **🔥 Discord Phoenix** – DMLogger artık Phoenix'te – Discord'un Rust ile yeniden yazılan yeni uygulamasında – onun için bir eklenti yükleyicisi olan Sunbird ile çalışıyor. Sunbird'ü kur ve Discord'u bir kez onunla aç, sonra kurulumu çalıştırıp Discord Phoenix (Sunbird) seç. Ya da Sunbird eklentisini (.zip) indir ve dmlogger.js'i Ayarlar → Sunbird → Plugins → + File ile ekle. Silinen mesajlar sohbette kırmızı kalır, düzenlenenlerde eski metin görünür ve Sunbird DMLogger'ı kendisi günceller.
+>
+> <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird eklentisi (.zip)</b></a> · <a href="https://sunbird.tools/">Sunbird'ü indir</a>
 
 <p align="center"><img src="../img/tr/chat.png" width="720" alt="DMLogger in Discord"></p>
 

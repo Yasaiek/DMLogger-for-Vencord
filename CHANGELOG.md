@@ -2,6 +2,12 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.5.0
+
+- 🔥 Discord Phoenix: DMLogger works in Discord's new app too, through Sunbird. Deleted messages stay in the chat with a red "deleted" line, edited ones show the older text under them, and the button next to Mute opens the log. DMs and group DMs by default.
+- The installer asks which Discord: the regular one (Vencord), Discord Phoenix (Sunbird) or both. Sunbird updates DMLogger by itself from new releases.
+- New download: dmlogger-sunbird.zip – the Phoenix plugin alone, to add it in Sunbird by hand (Settings → Sunbird → Plugins → + File).
+
 ## 1.4.0
 
 - 🎨 6 themes: Discord, Cyber (neon, glitch), Anime UwU (pastel, sparkles), Terminal, Vaporwave and Minimal – the panel follows the theme too.

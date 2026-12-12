@@ -49,6 +49,7 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: v
 .link { background: none; border: 0; color: var(--acc2); padding: 4px 0; font-size: 13px; }
 .link:hover { text-decoration: underline; }
 .note { font-size: 12.5px; border-radius: 9px; padding: 8px 10px; margin: 8px 0 0; display: none; }
+#targets .opt.off { opacity: .55; } #targets { margin-bottom: 12px; } #sbWarn { margin: -4px 0 12px; } #sbWarn a { color: inherit; cursor: pointer; text-decoration: underline; }
 .note.on { display: block; } .note.w { background: rgba(240,178,50,.1); color: #f6cf7a; border: 1px solid rgba(240,178,50,.25); } .note.i { background: rgba(255,255,255,.04); color: var(--sub); border: 1px solid var(--line); }
 .acts { display: flex; gap: 8px; margin-top: 12px; }
 .btn { flex: 1; border: 0; border-radius: 9px; padding: 10px; font-weight: 600; background: var(--acc); transition: transform .12s, filter .2s; }
@@ -96,6 +97,10 @@ footer button { background: none; border: 0; color: var(--sub); padding: 0; } fo
 <main>
   <section class="view on" id="v-inst">
     <div id="pick">
+      <h2 data-t="target"></h2>
+      <div id="targets"></div>
+      <div class="note w" id="sbWarn"></div>
+      <div id="vsec">
       <h2 data-t="where"></h2>
       <p class="hint" data-t="whereHint"></p>
       <div id="folders"></div>
@@ -103,6 +108,7 @@ footer button { background: none; border: 0; color: var(--sub); padding: 0; } fo
       <button class="link" id="browse" data-t="browse"></button>
       <div class="note w" id="warn"></div>
       <div class="note i on" data-t="safeNote"></div>
+      </div>
       <div class="acts"><button class="btn" id="go"></button><button class="btn d" id="un" data-t="btnUninstall"></button></div>
     </div>
     <div id="prog" style="display:none">
@@ -116,7 +122,7 @@ footer button { background: none; border: 0; color: var(--sub); padding: 0; } fo
   <section class="view" id="v-how"><div id="faq"></div></section>
 </main>
 <footer><button data-open="repo">GitHub</button><button data-open="site" data-t="site"></button><button data-open="logs" data-t="openLogs"></button></footer>
-<script>window.DMLOGGER_VERSION = "1.4.0";</script>
+<script>window.DMLOGGER_VERSION = "1.5.0";</script>
 <script src="demo.js"></script>
 <script>
 const KEY = new URLSearchParams(location.search).get("k") || "";
@@ -126,6 +132,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const api = DEMO ? (p, b) => window.demoApi(p, b) : (p, body) => fetch("/api/" + p, { method: body ? "POST" : "GET", headers: { "X-Key": KEY, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined })
   .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j; });
 let L = {}, EN = {}, info = { folders: [] }, sel = null, lang = "en", last = null, poll = null;
+let to = null, ranTo = null; // where DMLogger goes: "vencord" (the regular Discord), "sunbird" (Discord Phoenix) or "both"
 const t = (k, v = {}) => (L[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -137,9 +144,35 @@ async function loadLang(c) {
   document.documentElement.lang = lang;
   $("#langFlag").src = "flags/" + lang + ".svg"; $("#langName").textContent = lang.toUpperCase();
   $$("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
-  renderFolders(); renderFaq(); if (last) renderProg(last);
+  renderTargets(); renderFolders(); renderFaq(); if (last) renderProg(last);
 }
 window.setLang = loadLang;
+
+// ---- where to: Vencord (regular Discord), Sunbird (Discord Phoenix) or both ----
+const SB = () => info.sunbird || { launcher: false, phoenix: false, homes: [], installed: "" };
+const sbFound = () => SB().launcher || (SB().homes || []).length > 0;
+const wantV = () => to !== "sunbird", wantS = () => to !== "vencord";
+function renderTargets() {
+  const s = SB(), found = sbFound();
+  if (to === null) to = found ? ((info.folders || []).some(f => f.loaded || f.installed) ? "both" : "sunbird") : "vencord";
+  const sbTags = [];
+  if (s.installed) sbTags.push(`<span class="tag b">${esc(s.installed === "?" ? t("tagOld") : t("tagInstalled", { v: s.installed }))}</span>`);
+  if (!found) sbTags.push(`<span class="tag o">${esc(t("tagNotFound"))}</span>`);
+  else if (!s.phoenix) sbTags.push(`<span class="tag o">${esc(t("tagNoPhoenix"))}</span>`);
+  const opt = (k, title, hint, tags, off) => `<button class="opt${off ? " off" : ""}" data-to="${k}"><span class="r"></span><span class="p"><span class="path">${esc(title)}</span><span class="d">${esc(hint)}</span>${tags.length ? `<span class="tags">${tags.join("")}</span>` : ""}</span></button>`;
+  $("#targets").innerHTML = opt("vencord", t("toVencord"), t("toVencordHint"), [], false)
+    + opt("sunbird", t("toSunbird"), t("toSunbirdHint"), sbTags, !found)
+    + opt("both", t("toBoth"), t("toBothHint"), [], !found);
+  $$("#targets .opt").forEach(b => {
+    b.classList.toggle("on", b.dataset.to === to);
+    b.onclick = () => { to = b.dataset.to; renderTargets(); choose(sel); };
+  });
+  $("#vsec").style.display = wantV() ? "" : "none";
+  const miss = wantS() && !found;
+  $("#sbWarn").innerHTML = miss ? esc(t("sbMissing")) + ' <a id="sbLink">sunbird.tools</a>' : "";
+  $("#sbWarn").classList.toggle("on", miss);
+  if (miss) $("#sbLink").onclick = () => api("open", { what: "sunbird" });
+}
 $("#langMenu").innerHTML = Object.entries(LANGS).map(([c, n]) => `<button data-l="${c}"><img class="flag" src="flags/${c}.svg" alt="">${n}</button>`).join("");
 $("#langBtn").onclick = e => { e.stopPropagation(); $("#lang").classList.toggle("open"); };
 $("#langMenu").onclick = e => { const b = e.target.closest("[data-l]"); if (b) { loadLang(b.dataset.l); $("#lang").classList.remove("open"); } };
@@ -177,18 +210,27 @@ function choose(f) {
   $$("#folders .opt").forEach(b => b.classList.toggle("on", info.folders[+b.dataset.i] === f));
   $("#freshOpt").classList.toggle("on", f === "");
   const loaded = (info.folders || []).find(x => x.loaded);
-  showWarn(loaded && f !== loaded ? t("switchWarn", { p: "<code>" + esc(loaded.path) + "</code>" }) : "");
-  const inst = f && f.installed, go = $("#go");
-  if (!inst) { go.textContent = t("btnInstall"); go.dataset.action = "install"; }
-  else if (inst === "?" || newer(info.plugin || "0", inst)) { go.textContent = t("btnUpdate", { v: info.plugin }); go.dataset.action = "install"; }
+  showWarn(wantV() && loaded && f !== loaded ? t("switchWarn", { p: "<code>" + esc(loaded.path) + "</code>" }) : "");
+  // what is there now in each place DMLogger goes ("" = not there yet); a place not picked is left out
+  const got = [];
+  if (wantV()) got.push((f && f.installed) || "");
+  if (wantS()) got.push(SB().installed || "");
+  const go = $("#go");
+  if (got.some(x => !x)) { go.textContent = t("btnInstall"); go.dataset.action = "install"; }
+  else if (got.some(x => x === "?" || newer(info.plugin || "0", x))) { go.textContent = t("btnUpdate", { v: info.plugin }); go.dataset.action = "install"; }
   else { go.textContent = t("btnRepair"); go.dataset.action = "repair"; }
-  $("#un").style.display = inst ? "" : "none";
+  go.disabled = wantS() && !sbFound();
+  $("#un").style.display = got.some(x => x) ? "" : "none";
 }
-$("#go").onclick = () => run($("#go").dataset.action, sel ? sel.path : "");
-$("#un").onclick = () => { if (sel && (DEMO || confirm(t("unConfirm")))) run("uninstall", sel.path); };
+$("#go").onclick = () => run($("#go").dataset.action, wantV() && sel ? sel.path : "");
+$("#un").onclick = () => {
+  if (wantV() && !sel) return;
+  if (DEMO || confirm(t(wantV() ? "unConfirm" : "unConfirmSb"))) run("uninstall", wantV() ? sel.path : "");
+};
 
 async function run(action, dir) {
-  try { await api("run", { action, dir }); } catch (e) { alert(e.message); return; }
+  ranTo = to;
+  try { await api("run", { action, dir, to: { vencord: wantV(), sunbird: wantS() } }); } catch (e) { alert(e.message); return; }
   $("#pick").style.display = "none"; $("#prog").style.display = ""; $("#result").innerHTML = ""; $("#det").open = false;
   clearInterval(poll);
   poll = setInterval(async () => { const s = await api("state").catch(() => null); if (s) renderProg(s); }, 400);
@@ -207,7 +249,7 @@ function renderProg(s) {
   if (s.err) $("#det").open = true;
   const msg = s.err ? `<div class="big">⚠️</div><b>${esc(t("failT"))}</b><p>${esc(t("failD"))}</p><p><code>${esc(s.err)}</code></p>`
     : s.action === "uninstall" ? `<div class="big">🗑️</div><b>${esc(t("doneT"))}</b><p>${t("doneU", { p: "<code>" + esc(info.logDir || "") + "</code>" })}</p>`
-    : `<div class="big">🎉</div><b>${esc(t("doneT"))}</b><p>${esc(t("doneD"))}</p>`;
+    : `<div class="big">🎉</div><b>${esc(t("doneT"))}</b>${ranTo !== "sunbird" ? `<p>${esc(t("doneD"))}</p>` : ""}${ranTo && ranTo !== "vencord" ? `<p>${esc(t("doneSb"))}</p>` : ""}`;
   $("#result").innerHTML = `<div class="res">${msg}</div><div class="acts"><button class="btn s" id="backB">${esc(t("back"))}</button><button class="btn" id="closeB">${esc(t("close"))}</button></div>`;
   $("#backB").onclick = async () => { $("#prog").style.display = "none"; $("#pick").style.display = ""; last = null; await refresh(); };
   $("#closeB").onclick = () => DEMO ? $("#backB").click() : window.close();
@@ -223,7 +265,7 @@ function renderFaq() {
 async function refresh() {
   info = await api("info").catch(() => info);
   $("#ver").textContent = info.version ? "· v" + info.version : "";
-  sel = null; renderFolders();
+  sel = null; renderTargets(); renderFolders();
 }
 (async () => {
   info = await api("info").catch(() => info);

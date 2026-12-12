@@ -1,5 +1,11 @@
 # DMLogger – pl
 
+## 1.5.0
+
+- 🔥 Discord Phoenix: DMLogger działa też w nowej aplikacji Discorda, przez Sunbirda. Usunięte wiadomości zostają na czacie z czerwonym podpisem „usunięta”, pod edytowanymi widać poprzednią treść, a przycisk obok Wycisz otwiera log. Domyślnie DM-y i grupy.
+- Instalator pyta, który Discord: zwykły (Vencord), Discord Phoenix (Sunbird) czy oba. Nowe wersje Sunbird pobiera sam.
+- Nowy plik do pobrania: dmlogger-sunbird.zip – sama wtyczka do Phoenixa, do ręcznego dodania w Sunbirdzie (Ustawienia → Sunbird → Plugins → + File).
+
 ## 1.4.0
 
 - 🎨 6 motywów: Discord, Cyber (neon, glitch), Anime UwU (pastele, iskierki), Terminal, Vaporwave i Minimalny – panel też zmienia wygląd.

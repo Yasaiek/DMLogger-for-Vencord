@@ -123,6 +123,7 @@ func (s *server) routes() http.Handler {
 		return map[string]any{
 			"version": version, "plugin": pluginVersion(), "lang": matchLang(systemLocale()),
 			"os": runtime.GOOS, "folders": findVencords(), "logDir": defaultLogDir(),
+			"sunbird": findSunbird(), "sunbirdLogDir": sunbirdLogDir(),
 		}, nil
 	})
 	api("/api/ping", func(r *http.Request) (any, error) { return true, nil })
@@ -138,12 +139,13 @@ func (s *server) routes() http.Handler {
 	api("/api/run", func(r *http.Request) (any, error) {
 		var req struct {
 			Action string `json:"action"` // install | repair | uninstall
-			Dir    string `json:"dir"`    // "" = download a fresh Vencord
+			Dir    string  `json:"dir"`    // "" = download a fresh Vencord
+			To     targets `json:"to"`     // Vencord, Sunbird or both (none = Vencord, as before)
 		}
 		if err := body(r, &req); err != nil {
 			return nil, err
 		}
-		if !s.setup.start(req.Action, req.Dir) {
+		if !s.setup.start(req.Action, req.Dir, req.To) {
 			return nil, fmt.Errorf("busy")
 		}
 		return true, nil
@@ -165,6 +167,12 @@ func (s *server) routes() http.Handler {
 		case "logs":
 			os.MkdirAll(defaultLogDir(), 0o755)
 			openPath(defaultLogDir())
+		case "sunbirdLogs":
+			if d := sunbirdLogDir(); d != "" {
+				openPath(d)
+			}
+		case "sunbird":
+			openPath("https://sunbird.tools/")
 		case "repo":
 			openPath("https://github.com/" + repo)
 		case "site":

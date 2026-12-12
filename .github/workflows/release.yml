@@ -6,6 +6,9 @@ name: Release
 #   DMLogger-Setup-update.bin   the same file for the installer's own updater
 #   dmLogger.zip                the plugin folder, for a manual install
 #   index.tsx, native.ts        the plugin files, for the updater inside Discord
+#   dmlogger-sunbird.zip        the plugin for Discord Phoenix (Sunbird), for a manual install
+#   dmlogger.js, external.json  the same plugin and its index: Sunbird updates DMLogger from these
+#                               (the installer adds this repo's latest release as a Sunbird repository)
 #   version.json                version, notes and the SHA-256 of all of the above
 on:
   push:
@@ -43,6 +46,11 @@ jobs:
           V="${{ steps.v.outputs.v }}"
           rm -rf installer/plugin && mkdir -p installer/plugin
           cp plugin/dmLogger/index.tsx plugin/dmLogger/native.ts installer/plugin/
+          # the Phoenix plugin, with this release's version in its header
+          sed -E "s#^// @version[ \t]+[0-9.]+#// @version $V#" plugin/sunbird/dmlogger.js > dmlogger.js
+          grep -q "^// @version $V\$" dmlogger.js
+          rm -rf installer/sunbird && mkdir -p installer/sunbird && cp dmlogger.js installer/sunbird/
+          zip -j dmlogger-sunbird.zip dmlogger.js
           (cd installer && go vet ./... && go build -trimpath -ldflags "-H=windowsgui -s -w -X main.version=$V" -o ../DMLogger-Setup.exe .)
           cp DMLogger-Setup.exe DMLogger-Setup-update.bin
           (cd plugin && zip -r ../dmLogger.zip dmLogger)
@@ -73,13 +81,24 @@ jobs:
               "files": {f: sha(f) for f in ("index.tsx", "native.ts")},
               "zip": sha("dmLogger.zip"),
               "installer": {"sha256": sha("DMLogger-Setup.exe"), "size": os.path.getsize("DMLogger-Setup.exe")},
+              "sunbird": {"dmlogger.js": sha("dmlogger.js"), "zip": sha("dmlogger-sunbird.zip")},
           }
           json.dump(info, open("version.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           print(json.dumps(info, ensure_ascii=False, indent=1))
+          # Sunbird's plugin index for this repo (repos.rs in Sunbird): "url" is relative to this file
+          index = [{
+              "name": "dmlogger",
+              "description": "Keeps deleted and edited messages from your DMs – in the chat and in a log",
+              "url": "dmlogger.js",
+              "sha256": sha("dmlogger.js"),
+          }]
+          json.dump(index, open("external.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(index, ensure_ascii=False, indent=1))
           EOF
       - name: Publish release
         if: steps.v.outputs.exists != '1'
         run: |
           V="${{ steps.v.outputs.v }}"
           gh release create "v$V" DMLogger-Setup.exe DMLogger-Setup-update.bin dmLogger.zip index.tsx native.ts version.json \
+            dmlogger-sunbird.zip dmlogger.js external.json \
             --title "DMLogger $V" --notes-file notes.md

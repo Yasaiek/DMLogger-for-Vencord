@@ -13,7 +13,9 @@
 
 DMLogger to plugin do Vencorda, który zatrzymuje usunięte i edytowane wiadomości z Twoich DM-ów: na czacie, w panelu i w pliku na Twoim komputerze. Wszystko ustawia jeden mały instalator, a aktualizuje się sam w Discordzie.
 
-> **🔥 Discord Feniks (Phoenix)** – Discord udostępnia Feniksa – nową aplikację przepisaną w Rust, na razie we wczesnym dostępie dla Nitro. Nie ma w niej Vencorda, więc DMLogger jeszcze w niej nie działa. Na razie korzystaj ze zwykłego Discorda: Ustawienia → Feniks i przełącz z powrotem. Wersja DMLoggera dla Feniksa jest w drodze – przez Vencorda, jeśli pojawi się w Feniksie, albo jako samodzielny plugin bez Vencorda.
+> **🔥 Discord Feniks (Phoenix)** – DMLogger działa już w Feniksie (Phoenix) – nowej aplikacji Discorda przepisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda i raz uruchom przez niego Discorda, potem odpal instalator i wybierz Discord Phoenix (Sunbird). Albo pobierz wtyczkę do Sunbirda (.zip) i dodaj dmlogger.js w Ustawienia → Sunbird → Plugins → + File. Usunięte wiadomości zostają na czacie na czerwono, przy edytowanych widać poprzednią treść, a Sunbird sam aktualizuje DMLoggera.
+>
+> <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Wtyczka do Sunbirda (.zip)</b></a> · <a href="https://sunbird.tools/">Pobierz Sunbirda</a>
 
 <p align="center"><img src="../img/pl/chat.png" width="720" alt="DMLogger in Discord"></p>
 

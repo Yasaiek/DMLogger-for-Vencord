@@ -13,7 +13,9 @@
 
 DMLogger is a Vencord plugin that keeps deleted and edited messages from your DMs – in the chat, in a panel and in a file on your computer. One small installer sets it all up, and it updates itself right inside Discord.
 
-> **🔥 Discord Phoenix** – Discord is rolling out Phoenix – its new app rebuilt in Rust, for now in early access for Nitro. It has no Vencord, so DMLogger doesn't work in it yet. For now, use the regular Discord: Settings → Phoenix and switch back. A version of DMLogger for Phoenix is on the way – through Vencord if it comes to Phoenix, or as a standalone plugin without Vencord.
+> **🔥 Discord Phoenix** – DMLogger now works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird and start Discord through it once, then run the installer and pick Discord Phoenix (Sunbird). Or download the Sunbird plugin (.zip) and add dmlogger.js in Settings → Sunbird → Plugins → + File. Deleted messages stay in the chat in red, edits show the older text, and Sunbird updates DMLogger by itself.
+>
+> <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird plugin (.zip)</b></a> · <a href="https://sunbird.tools/">Get Sunbird</a>
 
 <p align="center"><img src="docs/img/en/chat.png" width="720" alt="DMLogger in Discord"></p>
 
