@@ -1,5 +1,9 @@
 # DMLogger – zh
 
+## 1.5.6
+
+- 修复：当 Sunbird 以 DiscordDevelopment.exe 运行 Discord Phoenix 时，安装程序现在也会将其关闭，因此更新能应用到 Phoenix，Discord 也会带着 Sunbird 插件重新启动。
+
 ## 1.5.5
 
 - 安装程序新增“全部更新”：显示 DMLogger 安装在哪里（带 Vencord 的 Discord、带 Sunbird 的 Discord Phoenix）以及版本，并一次性更新所有位置。如果安装程序本身较旧，会先自我更新，新的安装程序会自动继续。

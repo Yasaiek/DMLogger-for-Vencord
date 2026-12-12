@@ -701,7 +701,8 @@ func killDiscord() {
 	if runtime.GOOS != "windows" {
 		return
 	}
-	for _, n := range []string{"Discord.exe", "DiscordPTB.exe", "DiscordCanary.exe"} {
+	// DiscordDevelopment.exe: Discord Phoenix after Sunbird installs the build it supports (it renames the exe)
+	for _, n := range []string{"Discord.exe", "DiscordPTB.exe", "DiscordCanary.exe", "DiscordDevelopment.exe"} {
 		cmd := exec.Command("taskkill", "/F", "/IM", n)
 		hideWindow(cmd)
 		cmd.Run()

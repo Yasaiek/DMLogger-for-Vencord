@@ -1,5 +1,9 @@
 # DMLogger – ja
 
+## 1.5.6
+
+- 修正：Sunbird が DiscordDevelopment.exe として起動している Discord Phoenix もインストーラーが閉じるようになりました。これで更新が Phoenix に届き、Discord は Sunbird のプラグイン付きで再起動します。
+
 ## 1.5.5
 
 - インストーラーに「すべて更新」を追加しました。DMLogger がどこに（Vencord 入りの Discord、Sunbird 入りの Discord Phoenix）どのバージョンで入っているかを表示し、すべての場所をまとめて更新します。インストーラー自体が古い場合は先に自分を更新し、新しいインストーラーが続きを自動で行います。

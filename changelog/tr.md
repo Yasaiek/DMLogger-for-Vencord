@@ -1,5 +1,9 @@
 # DMLogger – tr
 
+## 1.5.6
+
+- Düzeltme: Kurulum artık Sunbird onu DiscordDevelopment.exe olarak çalıştırdığında Discord Phoenix'i de kapatıyor; böylece güncelleme Phoenix'e ulaşır ve Discord Sunbird eklentileriyle geri gelir.
+
 ## 1.5.5
 
 - Kurulumda "Her şeyi güncelle" var: DMLogger'ın nerede (Vencord'lu Discord, Sunbird'lü Discord Phoenix) ve hangi sürümde kurulu olduğunu gösterir ve hepsini tek seferde günceller. Kurulumun kendisi eskiyse önce kendini günceller, yenisi gerisini kendi yapar.

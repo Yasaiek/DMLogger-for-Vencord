@@ -2,6 +2,10 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.5.6
+
+- Fix: the installer now also closes Discord Phoenix when Sunbird runs it as DiscordDevelopment.exe, so an update reaches Phoenix and Discord comes back with Sunbird's plugins.
+
 ## 1.5.5
 
 - The installer has "Update everything": it shows where DMLogger is installed (Discord with Vencord, Discord Phoenix with Sunbird) and in which version, and updates it in every place at once. When the installer itself is older, it updates itself first and the new one goes on by itself.
