@@ -217,16 +217,18 @@ function renderLooks(c) {
   $$("#looks button[data-f]").forEach(b => b.onclick = () => { if (b.dataset.f !== "r") FAST = b.dataset.f; renderLooks(c); });
   loadMock(c);
 }
-// the preview frame loads once per language; a new look goes to it as a message and is drawn at once
-let mockLang = "";
+// the preview frame loads once per language; a new look goes to it as a message and is drawn at once. A frame that
+// has not said it takes messages (still loading, or an older copy from the browser's cache) is loaded anew instead.
+const MOCK_V = "3";
+let mockLang = "", mockLive = false;
+addEventListener("message", e => { if (e.data && e.data.mockReady >= 2) mockLive = true; });
 function loadMock(c) {
   const mk = $("#mock");
-  if (mockLang !== c) {
-    mockLang = c;
-    mk.src = `mock.html?lang=${c}&theme=${LOOK.theme}&edit=${LOOK.edit}&del=${LOOK.del}&anim=${LOOK.anim}&fast=${FAST}&client=${CLIENT}`;
-    return;
+  if (mockLang === c && mockLive) {
+    try { mk.contentWindow.postMessage({ look: { ...LOOK }, client: CLIENT, fast: FAST }, "*"); return; } catch {}
   }
-  try { mk.contentWindow.postMessage({ look: { ...LOOK }, client: CLIENT, fast: FAST }, "*"); } catch {}
+  mockLang = c; mockLive = false;
+  mk.src = `mock.html?v=${MOCK_V}&lang=${c}&theme=${LOOK.theme}&edit=${LOOK.edit}&del=${LOOK.del}&anim=${LOOK.anim}&fast=${FAST}&client=${CLIENT}`;
 }
 const ICONS = ["👁️", "🔎", "📁", "🔄", "🧩", "🌍"];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

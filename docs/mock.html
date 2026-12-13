@@ -16,7 +16,7 @@
 <style>
 :root { --bg: #313338; --bg2: #2b2d31; --bg3: #1e1f22; --input: #383a40; --text: #dbdee1; --head: #f2f3f5; --muted: #949ba4; --link: #00a8fc; --warn: #f0b232; --danger: #f23f43; --pos: #23a55a; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: transparent; }
+html, body { margin: 0; background: transparent; overflow: hidden; }
 body { font: 16px/1.375 "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; user-select: none; }
 .app { position: relative; width: 100%; height: 100vh; min-height: 460px; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; border-radius: 0; }
 .top { height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid rgba(0,0,0,.28); box-shadow: 0 1px 0 rgba(4,4,5,.1); }
@@ -54,7 +54,15 @@ body { font: 16px/1.375 "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-seri
 /* message bar */
 .bar { margin: 0 16px 20px; height: 44px; flex-shrink: 0; border-radius: 8px; background: var(--input); display: flex; align-items: center; gap: 14px; padding: 0 14px; color: #6d6f78; font-size: 15px; }
 .bar .plus { width: 24px; height: 24px; border-radius: 50%; background: #b5bac1; color: var(--input); display: grid; place-items: center; font-weight: 800; }
-.bar #ph { flex: 1; }
+.bar #say { flex: 1; min-width: 0; background: none; border: 0; outline: 0; font: inherit; color: var(--text); }
+.bar #say::placeholder { color: #6d6f78; }
+.m .acts { position: absolute; right: 16px; top: -14px; display: none; gap: 2px; padding: 2px; background: var(--bg); border: 1px solid rgba(0,0,0,.3); border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.m:hover .acts { display: flex; }
+.m .acts button { font-size: 15px; background: none; border: 0; border-radius: 4px; padding: 3px 6px; cursor: pointer; }
+.m .acts button:hover { background: rgba(78,80,88,.5); }
+.tx input.edit { width: 100%; font: inherit; color: var(--text); background: var(--input); border: 0; border-radius: 6px; padding: 6px 10px; outline: 0; }
+.msgs { overflow-y: auto !important; justify-content: flex-start !important; scrollbar-width: thin; }
+.msgs > .m:first-child { margin-top: auto; }
 .bar .dl { color: #b5bac1; cursor: pointer; display: grid; transition: color .15s; } .bar .dl:hover, .bar .dl.hot { color: var(--head); }
 .bar svg { width: 22px; height: 22px; }
 .cnt { position: absolute; right: -7px; top: -6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; box-shadow: 0 0 0 3px var(--input); animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
@@ -124,7 +132,7 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
     </div>
   </div>
   <div class="msgs" id="msgs"></div>
-  <div class="bar"><div class="plus">+</div><span id="ph"></span>
+  <div class="bar"><div class="plus">+</div><input id="say" autocomplete="off">
     <span class="dl" id="barBtn" style="position:relative"><span class="cnt" id="cnt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1v3.5L10.5 17H12"/><line x1="7" y1="8.5" x2="15" y2="8.5"/><line x1="7" y1="12.5" x2="11" y2="12.5"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.3v2.4l1.6 1"/></svg></span>
     <svg viewBox="0 0 24 24" fill="#b5bac1"><circle cx="12" cy="12" r="10" fill="none" stroke="#b5bac1" stroke-width="2"/><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/><path d="M8 14.5c1 1.4 2.4 2 4 2s3-.6 4-2" fill="none" stroke="#b5bac1" stroke-width="2" stroke-linecap="round"/></svg>
   </div>
@@ -138,18 +146,18 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
 <script>
 // texts of the made-up conversation; the plugin's own labels come from plugin-i18n.json
 const M = {
-  en: { m1: "are you coming tonight? 🎉", m2: "yeah, at {t} at the station 🚉", m3: "don't tell anyone about the surprise 🤫", ed: "(edited)", ph: "Message @sam" },
-  pl: { m1: "idziesz dziś wieczorem? 🎉", m2: "jasne, o {t} na dworcu 🚉", m3: "tylko nikomu nie mów o niespodziance 🤫", ed: "(edytowano)", ph: "Napisz do @sam" },
-  de: { m1: "kommst du heute Abend? 🎉", m2: "ja, um {t} am Bahnhof 🚉", m3: "sag niemandem was von der Überraschung 🤫", ed: "(bearbeitet)", ph: "Nachricht an @sam" },
-  fr: { m1: "tu viens ce soir ? 🎉", m2: "oui, à {t}h à la gare 🚉", m3: "ne dis à personne pour la surprise 🤫", ed: "(modifié)", ph: "Envoyer un message à @sam" },
-  es: { m1: "¿vienes esta noche? 🎉", m2: "sí, a las {t} en la estación 🚉", m3: "no le cuentes a nadie lo de la sorpresa 🤫", ed: "(editado)", ph: "Enviar mensaje a @sam" },
-  it: { m1: "vieni stasera? 🎉", m2: "sì, alle {t} in stazione 🚉", m3: "non dire a nessuno della sorpresa 🤫", ed: "(modificato)", ph: "Invia un messaggio a @sam" },
-  pt: { m1: "você vem hoje à noite? 🎉", m2: "sim, às {t} na estação 🚉", m3: "não conta pra ninguém da surpresa 🤫", ed: "(editado)", ph: "Conversar com @sam" },
-  ru: { m1: "придёшь сегодня вечером? 🎉", m2: "да, в {t} на вокзале 🚉", m3: "никому не говори про сюрприз 🤫", ed: "(изменено)", ph: "Написать @sam" },
-  uk: { m1: "прийдеш сьогодні ввечері? 🎉", m2: "так, о {t} на вокзалі 🚉", m3: "нікому не кажи про сюрприз 🤫", ed: "(змінено)", ph: "Написати @sam" },
-  tr: { m1: "bu akşam geliyor musun? 🎉", m2: "evet, saat {t}'da istasyonda 🚉", m3: "sürprizi kimseye söyleme 🤫", ed: "(düzenlendi)", ph: "@sam kişisine mesaj gönder" },
-  ja: { m1: "今夜来る？ 🎉", m2: "うん、{t}時に駅で 🚉", m3: "サプライズのことは誰にも言わないで 🤫", ed: "(編集済み)", ph: "@sam へメッセージを送信" },
-  zh: { m1: "今晚来吗？🎉", m2: "来，{t}点在车站 🚉", m3: "惊喜的事别告诉任何人 🤫", ed: "(已编辑)", ph: "给 @sam 发消息" }
+  en: { m1: "are you coming tonight? 🎉", m2: "yeah, at {t} at the station 🚉", m3: "don't tell anyone about the surprise 🤫", ed: "(edited)", try: "Type a message to test it – then edit or delete it", ph: "Message @sam" },
+  pl: { m1: "idziesz dziś wieczorem? 🎉", m2: "jasne, o {t} na dworcu 🚉", m3: "tylko nikomu nie mów o niespodziance 🤫", ed: "(edytowano)", try: "Napisz coś, żeby przetestować – potem edytuj albo usuń", ph: "Napisz do @sam" },
+  de: { m1: "kommst du heute Abend? 🎉", m2: "ja, um {t} am Bahnhof 🚉", m3: "sag niemandem was von der Überraschung 🤫", ed: "(bearbeitet)", try: "Schreib was zum Testen – dann bearbeite oder lösche es", ph: "Nachricht an @sam" },
+  fr: { m1: "tu viens ce soir ? 🎉", m2: "oui, à {t}h à la gare 🚉", m3: "ne dis à personne pour la surprise 🤫", ed: "(modifié)", try: "Écris un message pour tester – puis modifie-le ou supprime-le", ph: "Envoyer un message à @sam" },
+  es: { m1: "¿vienes esta noche? 🎉", m2: "sí, a las {t} en la estación 🚉", m3: "no le cuentes a nadie lo de la sorpresa 🤫", ed: "(editado)", try: "Escribe algo para probar y luego edítalo o bórralo", ph: "Enviar mensaje a @sam" },
+  it: { m1: "vieni stasera? 🎉", m2: "sì, alle {t} in stazione 🚉", m3: "non dire a nessuno della sorpresa 🤫", ed: "(modificato)", try: "Scrivi qualcosa per provare, poi modificalo o eliminalo", ph: "Invia un messaggio a @sam" },
+  pt: { m1: "você vem hoje à noite? 🎉", m2: "sim, às {t} na estação 🚉", m3: "não conta pra ninguém da surpresa 🤫", ed: "(editado)", try: "Escreva algo para testar – depois edite ou apague", ph: "Conversar com @sam" },
+  ru: { m1: "придёшь сегодня вечером? 🎉", m2: "да, в {t} на вокзале 🚉", m3: "никому не говори про сюрприз 🤫", ed: "(изменено)", try: "Напишите что-нибудь для проверки – потом измените или удалите", ph: "Написать @sam" },
+  uk: { m1: "прийдеш сьогодні ввечері? 🎉", m2: "так, о {t} на вокзалі 🚉", m3: "нікому не кажи про сюрприз 🤫", ed: "(змінено)", try: "Напишіть щось для перевірки – потім змініть або видаліть", ph: "Написати @sam" },
+  tr: { m1: "bu akşam geliyor musun? 🎉", m2: "evet, saat {t}'da istasyonda 🚉", m3: "sürprizi kimseye söyleme 🤫", ed: "(düzenlendi)", try: "Denemek için bir şey yaz – sonra düzenle ya da sil", ph: "@sam kişisine mesaj gönder" },
+  ja: { m1: "今夜来る？ 🎉", m2: "うん、{t}時に駅で 🚉", m3: "サプライズのことは誰にも言わないで 🤫", ed: "(編集済み)", try: "試しに何か書いて、編集や削除をしてみよう", ph: "@sam へメッセージを送信" },
+  zh: { m1: "今晚来吗？🎉", m2: "来，{t}点在车站 🚉", m3: "惊喜的事别告诉任何人 🤫", ed: "(已编辑)", try: "写点什么试试，然后编辑或删除它", ph: "给 @sam 发消息" }
 };
 const q = new URLSearchParams(location.search);
 let lang = q.get("lang") || "en", P = {}, PEN = {};
@@ -204,25 +212,25 @@ const PXT = {
 const px = (k, v = {}) => (PXT[lang] || PXT.en)[k].replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
 // an edit as the plugin draws it under the message (lines() in lib.rs): one line per decorator, each in one
 // theme color: the header, "EDIT 1 · date", BEFORE with the removed words boxed, AFTER with the added ones boxed
-function pxHist(el, before, after) {
-  const [b1, b2] = mm("m2").split("{t}"), c = pxc(), head = esc(t("ed1"));
+function pxHist(el, older, now, at, n) {
+  const c = pxc(), head = esc(n > 1 ? t("edN", { n }) : t("ed1")), parts = diffWords(older, now);
   el.querySelectorAll(".px-acc").forEach(x => x.remove());
   const w = document.createElement("div"); w.className = "px-acc";
   const tx = el.querySelector(".tx");
   const ln = (color, html) => `<div style="color:${color}">${html}</div>`;
   if (LOOK.edit === "compact") w.innerHTML = ln(c.ed, `<b>${head}</b>`);
-  else if (LOOK.edit === "minimal") w.innerHTML = ln(c.ed, `<b>${head}</b>`) + ln(c.label, esc(b1 + before + b2));
+  else if (LOOK.edit === "minimal") w.innerHTML = ln(c.ed, `<b>${head}</b>`) + ln(c.label, esc(older));
   else if (LOOK.edit === "inline") {
     // the message itself shows the change: the old words struck through, the new ones bold
-    tx.innerHTML = `${esc(b1)}<s>${before}</s> <b>${after}</b>${esc(b2)}<span class="edl">${esc(mm("ed"))}</span>`;
+    tx.innerHTML = side(parts, null, x => `<s>${x}</s>`, x => `<b>${x}</b>`) + `<span class="edl">${esc(mm("ed"))}</span>`;
     w.innerHTML = ln(c.ed, `<b>${head}</b>`);
   } else {
     // each line behind a quote bar (the box's edge); Phoenix draws a line in one color, so the change gets a box
     const bw = t("before").toUpperCase(), aw = t("after").toUpperCase(), wd = Math.max(bw.length, aw.length);
     const lab = x => `<b style="display:inline-block;min-width:${wd}ch">${esc(x)}</b>`;
-    w.innerHTML = `<div class="px-q">` + ln(c.ed, `<b>${head}</b>`) + ln(c.label, `${esc(t("editN", { n: 1 }).toUpperCase())} · ${esc(short(day(21, 16)))}`)
-      + ln("#dbdee1", `${lab(bw)} ${esc(b1)}<code><b>${before}</b></code>${esc(b2)}`)
-      + ln("#dbdee1", `${lab(aw)} ${esc(b1)}<code><b>${after}</b></code>${esc(b2)}`) + `</div>`;
+    const box = x => `<code><b>${x}</b></code>`;
+    w.innerHTML = `<div class="px-q">` + ln(c.ed, `<b>${head}</b>`) + ln(c.label, `${esc(t("editN", { n }).toUpperCase())} · ${esc(short(at))}`)
+      + ln("#dbdee1", `${lab(bw)} ${side(parts, "del", box)}`) + ln("#dbdee1", `${lab(aw)} ${side(parts, "ins", null, box)}`) + `</div>`;
   }
   el.querySelector(".body").appendChild(w);
 }
@@ -258,7 +266,15 @@ function pxPage(open) {
   }
   const entry = (l, color, who, del, time, where, body) => `<div class="px-e">${av(l, color)}<div><div class="px-eh"><b>${esc(who)}</b><span class="px-badge" style="background:${del ? c.del : c.ed}">${esc(del ? px("tagDel") : px("tagEd"))}</span><span class="px-mut">${time}</span>${pxChat === "*" ? `<span class="px-mut">${esc(px("inChat", { x: where }))}</span>` : ""}</div>${body}</div></div>`;
   const ln = (sign, color, parts) => `<div class="px-ln"><span style="color:${color}">${sign}</span>${parts.map(([x, on]) => `<span style="color:${on ? color : "inherit"}">${esc(x)}</span>`).join("")}</div>`;
-  const E = [
+  const mine = [];
+  for (const m of [...MINE].reverse()) {
+    if (m.deleted) mine.push(["sam", entry("S", "#e67e22", "sam", true, hm(new Date()), "sam", `<div>${esc(m.text)}</div>`), true]);
+    for (const e of [...m.edits].reverse()) {
+      const p = diffWords(e.old, e.now), sd = (keep, color) => `<div class="px-ln"><span style="color:${color}">${keep === "del" ? "−" : "+"}</span>${side(p, keep, keep === "del" ? x => `<span style="color:${color}">${x}</span>` : null, keep === "ins" ? x => `<span style="color:${color}">${x}</span>` : null)}</div>`;
+      mine.push(["sam", entry("S", "#e67e22", "sam", false, hm(e.at), "sam", sd("del", c.del) + sd("ins", c.ins)), false]);
+    }
+  }
+  const E = [...mine,
     ["sam", entry("S", "#e67e22", "sam", true, "21:18", "sam", `<div>${esc(mm("m3"))}</div>`), true],
     ["sam", entry("S", "#e67e22", "sam", false, "21:16", "sam", ln("−", c.del, [[b1], ["8", 1], [b2]]) + ln("+", c.ins, [[b1], ["9", 1], [b2]])), false],
     ["grp", entry("M", "#eb459e", "maya", true, "20:41", px("group") + ": maya", "<div>😂😂😂</div>"), true],
@@ -272,27 +288,51 @@ function pxPage(open) {
     + `<div class="px-day">${esc(dayStr)}</div>` + E.map(x => x[1]).join("");
   $("#pxAll").onclick = () => { pxChat = ""; pxPage(true); };
 }
-function hist(el, before, after, at, full, open) {
-  if (PX) return pxHist(el, before, after);
-  const [b1, b2] = mm("m2").split("{t}");
+// edits of any text: the last edit's BEFORE / AFTER, its words marked as the plugin marks them (diffWords)
+function hist(el, older, now, at, full, open, n = 1, first = older) {
+  if (PX) return pxHist(el, older, now, at, n);
+  const parts = diffWords(older, now);
   el.querySelector(".dml-acc.ed")?.remove();
   const w = document.createElement("div"); w.className = "dml-acc ed " + lookCls();
   const tx = el.querySelector(".tx");
   tx.style.display = LOOK.edit === "inline" ? "none" : "";
-  const box = () => `<div class="dml-ebox"><div class="dml-h">${esc(t("ed1"))}<span class="dml-tg" data-a="full">${esc(full ? t("showDiff") : t("showFull"))}</span>${LOOK.edit !== "below" ? '<span class="dml-tg" data-a="close">✕</span>' : ""}</div>` + (full
-    ? `<div class="dml-vl">${esc(t("verN", { n: 1 }))}${esc(t("orig"))} · ${esc(t("changed", { d: short(at) }))}</div><div class="dml-vt">${esc(b1 + before + b2)}</div><div class="dml-now">${esc(t("verNow", { n: 2 }))}</div>`
-    : `<div class="dml-vl">${esc(t("editN", { n: 1 }))} · ${esc(short(at))}</div>`
-      + `<div class="dml-vt" style="opacity:1"><div class="dml-ln"><span class="dml-sl">${esc(t("before"))}</span>${esc(b1)}<span class="dml-d">${before}</span>${esc(b2)}</div>`
-      + `<div class="dml-ln"><span class="dml-sl">${esc(t("after"))}</span>${esc(b1)}<span class="dml-i">${after}</span>${esc(b2)}</div></div>`) + "</div>";
+  const D = x => `<span class="dml-d">${x}</span>`, I = x => `<span class="dml-i">${x}</span>`;
+  const head = n > 1 ? t("edN", { n }) : t("ed1");
+  const box = () => `<div class="dml-ebox"><div class="dml-h">${esc(head)}<span class="dml-tg" data-a="full">${esc(full ? t("showDiff") : t("showFull"))}</span>${LOOK.edit !== "below" ? '<span class="dml-tg" data-a="close">✕</span>' : ""}</div>` + (full
+    ? `<div class="dml-vl">${esc(t("verN", { n: 1 }))}${esc(t("orig"))} · ${esc(t("changed", { d: short(at) }))}</div><div class="dml-vt">${esc(first)}</div><div class="dml-now">${esc(t("verNow", { n: n + 1 }))}</div>`
+    : `<div class="dml-vl">${esc(t("editN", { n }))}${n > 1 ? esc(t("lastE")) : ""} · ${esc(short(at))}</div>`
+      + `<div class="dml-vt" style="opacity:1"><div class="dml-ln"><span class="dml-sl">${esc(t("before"))}</span>${side(parts, "del", D)}</div>`
+      + `<div class="dml-ln"><span class="dml-sl">${esc(t("after"))}</span>${side(parts, "ins", null, I)}</div></div>`) + "</div>";
   if (open || LOOK.edit === "below") w.innerHTML = box();
-  else if (LOOK.edit === "inline") w.innerHTML = `<div class="dml-inl">${esc(b1)}<span class="dml-d">${before}</span><span class="dml-i">${after}</span>${esc(b2)}<span class="dml-mark" data-a="open">✏</span></div>`;
-  else if (LOOK.edit === "compact") w.innerHTML = `<span class="dml-chip" data-a="open">✏ ${esc(t("chip", { n: 1 }))}</span>`;
-  else w.innerHTML = `<div class="dml-min" data-a="open" style="cursor:pointer">↳ ${esc(t("was"))} <s>${esc(b1 + before + b2)}</s></div>`;
+  else if (LOOK.edit === "inline") w.innerHTML = `<div class="dml-inl">${side(parts, null, D, I)}<span class="dml-mark" data-a="open">✏</span></div>`;
+  else if (LOOK.edit === "compact") w.innerHTML = `<span class="dml-chip" data-a="open">✏ ${esc(t("chip", { n }))}</span>`;
+  else w.innerHTML = `<div class="dml-min" data-a="open" style="cursor:pointer">↳ ${esc(t("was"))} <s>${esc(older)}</s></div>`;
   w.querySelectorAll("[data-a]").forEach(x => x.onclick = () => {
     const a = x.dataset.a;
-    hist(el, before, after, at, a === "full" ? !full : full, a === "close" ? false : a === "open" ? true : open);
+    hist(el, older, now, at, a === "full" ? !full : full, a === "close" ? false : a === "open" ? true : open, n, first);
   });
   el.querySelector(".body").appendChild(w);
+}
+// words and the spaces between them, compared like the plugin's diffWords: [{t: "same"|"del"|"ins", x}]
+function diffWords(a, b) {
+  const x = a.split(/(\s+)/).filter(Boolean), y = b.split(/(\s+)/).filter(Boolean);
+  if (x.length * y.length > 60000) return [{ t: "del", x: a }, { t: "ins", x: b }];
+  const dp = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0));
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) dp[i][j] = x[i] === y[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const out = [], push = (t, w) => { if (!w.trim()) t = "same"; const l = out[out.length - 1]; if (l && l.t === t) l.x += w; else out.push({ t, x: w }); };
+  let i = 0, j = 0;
+  while (i < x.length && j < y.length) { if (x[i] === y[j]) { push("same", x[i]); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) push("del", x[i++]); else push("ins", y[j++]); }
+  while (i < x.length) push("del", x[i++]);
+  while (j < y.length) push("ins", y[j++]);
+  return out;
+}
+// one side of a diff as HTML: "del" the text before, "ins" the text after, null both; marks wrap the changed words
+function side(parts, keep, del, ins) {
+  return parts.filter(p => p.t === "same" || keep === null || p.t === keep).map(p => {
+    if (p.t === "same") return esc(p.x);
+    const f = p.t === "del" ? del : ins, lead = p.x.match(/^\s*/)[0], trail = p.x.match(/\s*$/)[0];
+    return f ? lead + f(esc(p.x.trim())) + trail : esc(p.x);
+  }).join("");
 }
 function deleted(el) {
   if (PX) return pxDeleted(el);
@@ -349,7 +389,15 @@ function panel(open) {
 function ENTRIES() {
   const [b1, b2] = mm("m2").split("{t}");
   const D = '<span class="d">', I = '<span class="i">', E = "</span>";
-  return [
+  const mine = [];
+  for (const m of [...MINE].reverse()) {
+    if (m.deleted) mine.push({ src: "sam", who: "sam", del: true, text: m.text, time: hm(new Date()), where: t("wDm", { n: "sam" }) });
+    for (const e of [...m.edits].reverse()) {
+      const p = diffWords(e.old, e.now);
+      mine.push({ src: "sam", who: "sam", del: false, before: side(p, "del", x => D + x + E), after: side(p, "ins", null, x => I + x + E), time: hm(e.at), where: t("wDm", { n: "sam" }) });
+    }
+  }
+  return [...mine,
     { src: "sam", who: "sam", del: true, text: mm("m3"), time: "21:18", where: t("wDm", { n: "sam" }) },
     { src: "sam", who: "sam", del: false, before: esc(b1) + D + "8" + E + esc(b2), after: esc(b1) + I + "9" + E + esc(b2), time: "21:16", where: t("wDm", { n: "sam" }) },
     { src: "grp", who: "maya", del: true, text: "😂😂😂", time: "20:41", where: t("wGroup", { n: "ekipa 🎮" }), att: "IMG_2041.jpg" },
@@ -370,6 +418,58 @@ async function point(el) {
   await wait(850); ptr.style.transform = "scale(.8)"; await wait(140); ptr.style.transform = "";
 }
 
+// what you type in the preview: your messages, edited and deleted as you like, DMLogger showing it as it would
+const MINE = [];
+function drawMine(fresh) {
+  document.querySelectorAll("#msgs .m.mine").forEach(x => x.remove());
+  for (const m of MINE) {
+    const el = msg(m.who, m.color, m.at);
+    el.classList.add("mine");
+    // only a message just sent slides in; redrawn ones stay put
+    if (m !== fresh) el.style.animation = "none";
+    const tx = el.querySelector(".tx");
+    tx.textContent = m.text;
+    if (m.edits.length) {
+      tx.innerHTML = esc(m.text) + `<span class="edl">${esc(mm("ed"))}</span>`;
+      const last = m.edits[m.edits.length - 1];
+      hist(el, last.old, last.now, last.at, false, false, m.edits.length, m.edits[0].old);
+    }
+    if (m.deleted) { deleted(el); continue; }
+    const acts = document.createElement("div"); acts.className = "acts";
+    acts.innerHTML = `<button title="Edit">✏️</button><button title="Delete">🗑</button>`;
+    const [eb, db] = acts.querySelectorAll("button");
+    eb.onclick = () => editMine(m, el);
+    db.onclick = () => { m.deleted = true; drawMine(); bump(); };
+    el.appendChild(acts);
+  }
+  $("#msgs").scrollTop = $("#msgs").scrollHeight;
+}
+function editMine(m, el) {
+  const tx = el.querySelector(".tx"); tx.style.display = "";
+  el.querySelector(".dml-acc.ed, .px-acc")?.remove();
+  tx.innerHTML = ""; const box = document.createElement("input"); box.className = "edit"; box.value = m.text; tx.appendChild(box);
+  box.focus(); box.select();
+  box.onkeydown = e => {
+    if (e.key === "Escape") { drawMine(); return; }
+    if (e.key !== "Enter") return;
+    const now = box.value.trim();
+    if (now && now !== m.text) { m.edits.push({ old: m.text, now, at: new Date() }); m.text = now; bump(); }
+    drawMine();
+  };
+}
+// the counter on DMLogger's button: one more change
+function bump() { const n = +($("#cnt").textContent || 0) + 1; $("#cnt").textContent = String(n); }
+$("#say").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const text = e.target.value.trim();
+  if (!text) return;
+  MINE.push({ who: "sam", color: "#e67e22", at: new Date(), text, edits: [], deleted: false });
+  e.target.value = "";
+  // typing stops the demo where it is: your messages are the test
+  GEN++;
+  drawMine(MINE[MINE.length - 1]);
+});
+
 async function play() {
   GEN++;
   try { await run(); } catch (e) { if (e !== STOP) throw e; }
@@ -377,16 +477,17 @@ async function play() {
 async function run() {
   for (;;) {
     $("#msgs").innerHTML = ""; panel(false); ptr.style.top = "110%"; $("#cnt").textContent = ""; panelSel = "sam";
-    $("#ph").textContent = mm("ph"); $("#barBtn").title = t("tip");
+    $("#say").placeholder = mm("try"); $("#barBtn").title = t("tip");
     if (scene !== "panel") {
       const a = msg("alex", "#5865f2", day(21, 14)); await type(a, mm("m1")); await wait(700);
       const b = msg("sam", "#e67e22", day(21, 15)); await type(b, mm("m2").replace("{t}", "8")); await wait(1500);
       // sam edits the message: Discord shows the new text, DMLogger shows what it was
       b.querySelector(".tx").innerHTML = esc(mm("m2").replace("{t}", "9")) + `<span class="edl">${esc(mm("ed"))}</span>`;
-      hist(b, "8", "9", day(21, 16), false); $("#cnt").textContent = "1"; await wait(2600);
+      hist(b, mm("m2").replace("{t}", "8"), mm("m2").replace("{t}", "9"), day(21, 16), false); $("#cnt").textContent = "1"; await wait(2600);
       const c = msg("sam", "#e67e22", day(21, 17)); await type(c, mm("m3")); await wait(1500);
       // sam deletes it: the message stays, with the red label
       deleted(c); $("#cnt").textContent = "2";
+      drawMine();
       if (still || fast) break;
       await wait(2800);
       if (!scene) { await point($("#barBtn")); panel(true); await wait(5500); await point(document.getElementById(PX ? "pxBack" : "pClose")); panel(false); await wait(1200); }
@@ -412,12 +513,13 @@ addEventListener("message", e => {
   document.documentElement.classList.toggle("instant", fast);
   pxBits(); play();
 });
-addEventListener("message", e => { if (e.data && e.data.lang) { lang = e.data.lang; load().then(() => { $("#ph").textContent = mm("ph"); }); } });
+addEventListener("message", e => { if (e.data && e.data.lang) { lang = e.data.lang; load().then(() => { $("#say").placeholder = mm("try"); }); } });
 async function load() {
   const all = await fetch("demo/plugin-i18n.json", { cache: "no-cache" }).then(r => r.json());
   PEN = all.en; P = all[lang] || all.en; document.documentElement.lang = lang;
 }
-load().then(play);
+// tells the site this preview takes new looks as messages (an older, cached copy says nothing and gets reloaded)
+load().then(() => { try { parent.postMessage({ mockReady: 2 }, "*"); } catch {} play(); });
 </script>
 </body>
 </html>
