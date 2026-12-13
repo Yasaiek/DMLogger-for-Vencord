@@ -1,5 +1,10 @@
 # DMLogger – tr
 
+## 1.6.2
+
+- Discord Phoenix: düzenleme kutusu Vencord'a daha yakın – solda bir çubuk, metin normal renginde, sadece değişen kelimeler öne çıkar: arka planlı bir kutuda kalın. (Phoenix bir satırın tamamını tek renge boyar, tek kelimeye ayrı renk verilemez.)
+- Site: stil önizlemesi seçeneklerin yanında ve kaydırırken görünür kalır; tıklayınca hemen değişir.
+
 ## 1.6.1
 
 - Discord Phoenix: Phoenix renkli kod blokları çizemediği için mesajın altındaki düzenleme kutusu artık temanın renklerinde satırlar (ÖNCE silinen rengiyle, SONRA eklenen rengiyle, değişen kelimeler kutu içinde). Kayıt avatarlı sohbet listesiyle açılır; bir sohbet, Tümü / Silinen / Düzenlenen filtresiyle mesajlarını gösterir. Sunucuya sağ tık → DMLogger → Bu sunucuyu kaydet, Vencord'daki gibi. Kayıt, ayarlar ve önizleme 12 dilde. ID yerine sunucu adları.

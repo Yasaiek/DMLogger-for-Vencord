@@ -1,5 +1,10 @@
 # DMLogger – pt
 
+## 1.6.2
+
+- Discord Phoenix: a caixa de edição ficou mais parecida com a do Vencord – uma barra à esquerda, o texto na cor normal e só as palavras alteradas se destacam, em negrito numa caixa com fundo. (O Phoenix pinta a linha inteira de uma cor, então uma palavra sozinha não ganha cor própria.)
+- Site: a prévia do estilo fica ao lado das opções e continua visível ao rolar; um clique muda na hora.
+
 ## 1.6.1
 
 - Discord Phoenix: o Phoenix não desenha blocos de código coloridos, então a caixa de edição agora são linhas nas cores do seu tema (ANTES na cor do removido, DEPOIS na do adicionado, palavras alteradas em caixa). O registro abre na lista dos seus chats com avatares; um chat mostra suas mensagens apagadas e editadas com o filtro Tudo / Apagadas / Editadas. Clique direito num servidor → DMLogger → Registrar este servidor, como no Vencord. Registro, opções e prévia em 12 idiomas. Nomes dos servidores em vez de IDs.

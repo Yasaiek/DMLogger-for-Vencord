@@ -1,5 +1,10 @@
 # DMLogger – it
 
+## 1.6.2
+
+- Discord Phoenix: il riquadro delle modifiche è più vicino a Vencord – una barra a sinistra, il testo nel colore normale e risaltano solo le parole cambiate, in grassetto in un riquadro con sfondo. (Phoenix colora un'intera riga di un solo colore, una parola non può averne uno suo.)
+- Sito: l'anteprima dello stile è accanto alle opzioni e resta visibile scorrendo; un clic la cambia subito.
+
 ## 1.6.1
 
 - Discord Phoenix: Phoenix non disegna blocchi di codice colorati, quindi il riquadro delle modifiche ora è fatto di righe nei colori del tuo tema (PRIMA nel colore delle parole tolte, DOPO in quello delle aggiunte, parole cambiate nel riquadro). Il registro si apre sull'elenco delle chat con avatar; una chat mostra i messaggi eliminati e modificati con il filtro Tutto / Eliminati / Modificati. Clic destro su un server → DMLogger → Registra questo server, come in Vencord. Registro, impostazioni e anteprima in 12 lingue. Nomi dei server al posto degli ID.

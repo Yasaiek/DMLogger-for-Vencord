@@ -2,6 +2,11 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.6.2
+
+- Discord Phoenix: the edit box under a message is closer to Vencord's – a bar on its left, the text in its normal color and only the changed words stand out, bold in a box with a background. (Phoenix colors a whole line in one color, so a single word can't get its own color.)
+- Site: the style picker shows its preview right beside the options and keeps it in view while you scroll; a click changes it at once.
+
 ## 1.6.1
 
 - Discord Phoenix: Phoenix can't draw colored code blocks, so the edit box under a message is now lines in your theme's colors (BEFORE in the removed color, AFTER in the added one, the changed words boxed). The log opens on the list of your chats with avatars; a chat opens its deleted and edited messages with the All / Deleted / Edited filter. Right-click a server → DMLogger → Log this server, as in Vencord. The log, settings and preview speak all 12 languages. Server names show instead of their IDs.

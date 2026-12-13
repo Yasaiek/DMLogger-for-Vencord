@@ -1,5 +1,10 @@
 # DMLogger – fr
 
+## 1.6.2
+
+- Discord Phoenix : l'encadré de modification se rapproche de Vencord – une barre à gauche, le texte dans sa couleur normale, seuls les mots changés ressortent, en gras dans une case avec fond. (Phoenix colore toute une ligne d'une seule couleur, un mot seul ne peut pas avoir la sienne.)
+- Site : l'aperçu du style est à côté des options et reste visible au défilement ; un clic le change aussitôt.
+
 ## 1.6.1
 
 - Discord Phoenix : Phoenix ne dessine pas de blocs de code colorés, l'encadré de modification devient donc des lignes aux couleurs de ton thème (AVANT dans la couleur des retraits, APRÈS dans celle des ajouts, mots changés encadrés). Le journal s'ouvre sur la liste de tes discussions avec avatars ; une discussion montre ses messages supprimés et modifiés avec le filtre Tout / Supprimés / Modifiés. Clic droit sur un serveur → DMLogger → Journaliser ce serveur, comme dans Vencord. Journal, réglages et aperçu en 12 langues. Noms des serveurs au lieu des ID.

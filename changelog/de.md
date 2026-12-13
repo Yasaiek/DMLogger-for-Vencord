@@ -1,5 +1,10 @@
 # DMLogger – de
 
+## 1.6.2
+
+- Discord Phoenix: die Bearbeitungsbox ist näher an Vencord – ein Balken links, der Text in normaler Farbe, nur die geänderten Wörter fallen auf: fett in einem Kasten mit Hintergrund. (Phoenix färbt eine ganze Zeile in einer Farbe, ein einzelnes Wort bekommt keine eigene.)
+- Website: die Stilvorschau steht neben den Optionen und bleibt beim Scrollen sichtbar; ein Klick ändert sie sofort.
+
 ## 1.6.1
 
 - Discord Phoenix: Phoenix zeichnet keine farbigen Codeblöcke, daher ist die Bearbeitungsbox jetzt Zeilen in den Farben deines Themes (VORHER in der Farbe für Entferntes, NACHHER für Hinzugefügtes, geänderte Wörter umrahmt). Das Protokoll öffnet mit der Liste deiner Chats mit Avataren; ein Chat zeigt seine gelöschten und bearbeiteten Nachrichten mit dem Filter Alle / Gelöscht / Bearbeitet. Rechtsklick auf einen Server → DMLogger → Diesen Server protokollieren, wie in Vencord. Protokoll, Einstellungen und Vorschau in 12 Sprachen. Servernamen statt IDs.

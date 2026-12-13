@@ -685,6 +685,7 @@ fn preview_body() -> Option<Node> {
    let w = words(lang);
    let t = theme();
    let (del, ed, ins, lab) = (rgb(t.del), rgb(t.ed), rgb(t.ins), rgb(t.label));
+   let _ = ins;
    let edit = crate::opt_text("editLayout", "below");
    let gone = crate::opt_text("deletedLayout", "badge");
    let (b1, b2) = w.pv_edit.split_once("{t}").unwrap_or((w.pv_edit, ""));
@@ -710,8 +711,13 @@ fn preview_body() -> Option<Node> {
             add(&col, None);
             parts.push(label(&head, TextStyle::Body, Some(ed))?);
             parts.push(label(&format!("{} · 13.12, 21:16", fill(edit_n, "n", "1").to_uppercase()), TextStyle::Body, Some(lab))?);
-            parts.push(words_row(&[(&before.to_uppercase(), Some(del)), (b1, Some(del)), ("8", None), (b2, Some(del))])?);
-            parts.push(words_row(&[(&after.to_uppercase(), Some(ins)), (b1, Some(ins)), ("9", None), (b2, Some(ins))])?);
+            // as in the chat: the text in its own color, the change in a box
+            for (word, change) in [(before, "8"), (after, "9")] {
+               let row = words_row(&[(&word.to_uppercase(), Some(lab)), (b1, None)])?;
+               add(&row, Node::create_badge(0, &Badge { text: change.to_owned(), color: Some(0x1e_1f22) }).ok());
+               add(&row, label(b2, TextStyle::Body, None));
+               parts.push(row);
+            }
          },
       }
    }

@@ -131,7 +131,7 @@ use crate::{
    },
 };
 
-pub const VERSION: &str = "1.6.1";
+pub const VERSION: &str = "1.6.2";
 const CACHE_MAX: usize = 20_000;
 
 // tags: fixed ones below 100, the log page's own from 1000 (page.rs)
@@ -173,6 +173,8 @@ const THEMES: [(&str, &str, Theme); 6] = [
    ("minimal", "Minimal", Theme { del: 0xff94_9ba4, ed: 0xff94_9ba4, ins: 0xffdb_dee1, label: 0xff94_9ba4 }),
 ];
 pub const FADED: u32 = 0xff6d_6f78;
+/// The color of a message's own text, for the edit box's lines.
+const TEXT: u32 = 0xffdb_dee1;
 
 /// The settings page in the account's language: every option says what it changes.
 fn define_settings(lang: &str) {
@@ -446,8 +448,9 @@ fn literal(s: &str) -> String {
    out
 }
 
-/// The Vencord plugin's edit box as lines: per edit (the last three) "EDIT n · date", the text before with the
-/// removed words boxed, in the removed color, and the text after with the added ones boxed, in the added color.
+/// The Vencord plugin's edit box as lines, each behind a quote bar (the box's left edge): per edit (the last three)
+/// "EDIT n · date", then the text before and after in the message's own color, the removed and added words bold in
+/// a box with a background. Phoenix draws a whole line in one color, so the box is what sets the change apart.
 fn edit_lines(app: &App, key: &str, older: &[String], current: Option<&str>, t: Theme, out: &mut Vec<(String, u32)>) {
    const SHOWN: usize = 3;
    let [edit_n, latest, before, after] = text::edit_words(app.lang);
@@ -476,7 +479,7 @@ fn edit_lines(app: &App, key: &str, older: &[String], current: Option<&str>, t: 
          let local = text::Local(*at as i64 + i64::from(host::local_offset(*at).unwrap_or(0)) * 1000);
          meta.push_str(&format!(" · {}", local.short()));
       }
-      out.push((meta, t.label));
+      out.push((if app.markup { format!("> {}", literal(&meta)) } else { meta }, t.label));
       let side = |keep: Op| -> String {
          match diff(old, now) {
             Some(ops) => ops
@@ -488,15 +491,20 @@ fn edit_lines(app: &App, key: &str, older: &[String], current: Option<&str>, t: 
                   }
                   let lead = &w[..w.len() - w.trim_start().len()];
                   let trail = &w[w.trim_end().len()..];
-                  format!("{lead}{}{trail}", code(w.trim()))
+                  format!("{lead}**{}**{trail}", code(w.trim()))
                })
                .collect(),
             None => if app.markup { literal(if keep == Op::Del { old } else { now }) } else { (if keep == Op::Del { old } else { now }).clone() },
          }
       };
-      let tag = |w: &str| if app.markup { format!("**{}**", w.to_uppercase()) } else { w.to_uppercase() };
-      out.push((format!("{} {}", tag(before), side(Op::Del)), t.del));
-      out.push((format!("{} {}", tag(after), side(Op::Add)), t.ins));
+      // the words before and after line up: the shorter label is padded with spaces markup keeps (U+2007)
+      let width = before.chars().count().max(after.chars().count());
+      let tag = |w: &str| {
+         let pad = "\u{2007}".repeat(width - w.chars().count());
+         if app.markup { format!("> **{}**{pad}", w.to_uppercase()) } else { format!("{}{pad}", w.to_uppercase()) }
+      };
+      out.push((format!("{} {}", tag(before), side(Op::Del)), TEXT));
+      out.push((format!("{} {}", tag(after), side(Op::Add)), TEXT));
    }
 }
 
@@ -523,7 +531,7 @@ fn lines(app: &mut App, id: u64) -> (Vec<(String, u32)>, Option<u32>) {
    let last = mark.e[n - 1].clone();
    let older = mark.e.clone();
    let current = app.cache.get(&id).map(|c| (c.c.clone(), Some(c.ai) == app.me));
-   let mut out = vec![(bold(&head), t.ed)];
+   let mut out = vec![(if app.markup { format!("> {}", bold(&head)) } else { head.clone() }, t.ed)];
    match opt_text("editLayout", "below").as_str() {
       "compact" => {},
       "minimal" => out.push((if app.markup { literal(&short(&last, 400)) } else { short(&last, 400) }, t.label)),
@@ -945,7 +953,7 @@ struct DmLogger;
 #[sunbird_sdk::plugin(
    grants: [rewrite, discord_write],
    description: "DMLogger: keeps deleted and edited messages from your DMs – in the chat and in a log with avatars",
-   version: "1.6.1",
+   version: "1.6.2",
    author: "Yasaiek",
 )]
 impl Plugin for DmLogger {
