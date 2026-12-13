@@ -20,11 +20,12 @@ import (
 // Sunbird keeps its things in its "home": %LOCALAPPDATA%\DiscordPhoenix\sunbird (Sunbird 0.8, and Phoenix
 // from Sunbird's mirror), or <Discord install>\phoenix\sunbird for the Phoenix inside the regular Discord
 // install (newer Sunbird). In the home:
-//   plugins\<name>.js       the plugins it starts with Discord
+//   plugins\<name>.wasm     the plugins it starts with Discord (or <name>.js; a .wasm wins over a .js)
 //   repos.json              plugin repositories added beside Sunbird's own catalog
 //   plugin-sources.json     which repository each plugin came from, so its updates come from there
-// The installer puts plugins\dmlogger.js into every home it finds and adds this project's GitHub releases as a
-// repository, so Sunbird updates DMLogger by itself whenever a new release is out.
+// The installer puts plugins\dmlogger.wasm into every home it finds (taking away the dmlogger.js of DMLogger
+// 1.5 and older) and adds this project's GitHub releases as a repository, so Sunbird updates DMLogger by itself
+// whenever a new release is out. The plugin is built from plugin/sunbird-wasm by the release workflow.
 
 //go:embed sunbird
 var sunbirdFS embed.FS
@@ -34,18 +35,31 @@ const sunbirdPlugin = "dmlogger"
 // sunbirdIndex: the plugin list this project's latest release carries (external.json), Sunbird's address for it.
 const sunbirdIndex = "https://github.com/" + repo + "/releases/latest/download/external.json"
 
-var reHeaderVer = regexp.MustCompile(`(?m)^// @version[ \t]+([0-9.]+)`)
+var (
+	reHeaderVer   = regexp.MustCompile(`(?m)^// @version[ \t]+([0-9.]+)`)
+	reManifestVer = regexp.MustCompile(`"version":"([0-9.]+)"`) // in the wasm's sunbird:manifest section
+)
 
-// sunbirdSource: the Phoenix plugin this installer carries, with its version set to the installer's plugin version.
+// sunbirdSource: the Phoenix plugin this installer carries, a Sunbird wasm component (its version is built in).
 func sunbirdSource() ([]byte, error) {
-	raw, err := sunbirdFS.ReadFile("sunbird/" + sunbirdPlugin + ".js")
-	if err != nil {
-		return nil, err
+	return sunbirdFS.ReadFile("sunbird/" + sunbirdPlugin + ".wasm")
+}
+
+// installedSunbird: the version of DMLogger in home's plugins folder ("" none, "?" unreadable).
+func installedSunbird(home string) string {
+	if b, err := os.ReadFile(filepath.Join(home, "plugins", sunbirdPlugin+".wasm")); err == nil {
+		if m := reManifestVer.FindSubmatch(b); m != nil {
+			return string(m[1])
+		}
+		return "?"
 	}
-	if v := pluginVersion(); v != "" {
-		raw = reHeaderVer.ReplaceAll(raw, []byte("// @version "+v))
+	if b, err := os.ReadFile(filepath.Join(home, "plugins", sunbirdPlugin+".js")); err == nil {
+		if m := reHeaderVer.FindSubmatch(b); m != nil {
+			return string(m[1])
+		}
+		return "?"
 	}
-	return raw, nil
+	return ""
 }
 
 type sunbirdInfo struct {
@@ -149,12 +163,8 @@ func findSunbird() sunbirdInfo {
 		check = []string{a} // what Sunbird loads; a copy left in an older home does not count
 	}
 	for _, h := range check {
-		if b, err := os.ReadFile(filepath.Join(h, "plugins", sunbirdPlugin+".js")); err == nil {
-			if m := reHeaderVer.FindSubmatch(b); m != nil {
-				in.Installed = string(m[1])
-			} else {
-				in.Installed = "?"
-			}
+		if v := installedSunbird(h); v != "" {
+			in.Installed = v
 			break
 		}
 	}
@@ -164,7 +174,7 @@ func findSunbird() sunbirdInfo {
 	return in
 }
 
-// installSunbird: dmlogger.js into every Sunbird home, and this project's releases as a repository of it, so
+// installSunbird: dmlogger.wasm into every Sunbird home, and this project's releases as a repository of it, so
 // Sunbird updates the plugin from there. Discord has to be closed: Sunbird reads these files once, at its start.
 func (s *setupState) installSunbird() error {
 	in := findSunbird()
@@ -180,7 +190,7 @@ func (s *setupState) installSunbird() error {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			return err
 		}
-		dst := filepath.Join(dir, sunbirdPlugin+".js")
+		dst := filepath.Join(dir, sunbirdPlugin+".wasm")
 		if err := os.WriteFile(dst+".tmp", src, 0o644); err != nil {
 			return err
 		}
@@ -189,6 +199,12 @@ func (s *setupState) installSunbird() error {
 			return err
 		}
 		s.line("DMLogger %s → %s", pluginVersion(), dst)
+		// the JS plugin of DMLogger 1.5 and older: the .wasm replaces it
+		if old := filepath.Join(dir, sunbirdPlugin+".js"); exists(old) {
+			if err := os.Remove(old); err == nil {
+				s.line("the older %s removed", old)
+			}
+		}
 		if from, err := carryOverSunbird(h, in.Homes); err != nil {
 			s.line("log and settings from %s not moved over: %v", from, err)
 		} else if from != "" {
@@ -302,12 +318,12 @@ func carrySettings(src, dst string) (bool, error) {
 // ---- the regular Discord's log, moved over to Phoenix ----
 //
 // The Vencord plugin writes dm-log.jsonl (one LogEntry per line, plugin/dmLogger/index.tsx). The Phoenix plugin
-// keeps its log in Sunbird's storage\dmlogger.json: {"log": [...], "marks": {...}} (plugin/sunbird/dmlogger.js).
+// keeps its log in Sunbird's storage\dmlogger.json: {"log": [...], "marks": {...}} (plugin/sunbird-wasm, and dmlogger.js before it).
 // Sunbird reads that file once, when the plugin starts, so this runs while Discord is closed.
 
 const (
-	sunbirdLogMax  = 3000 // LOG_MAX in dmlogger.js
-	sunbirdMarkMax = 3000 // MARK_MAX in dmlogger.js
+	sunbirdLogMax  = 3000 // LOG_MAX in plugin/sunbird-wasm/dmlogger/src/store.rs
+	sunbirdMarkMax = 3000 // MARK_MAX there
 )
 
 type vencordEntry struct {
@@ -608,11 +624,13 @@ func addSunbirdRepo(home string) error {
 // uninstallSunbird: the plugin and its repository out of every home. Its log (storage\dmlogger.json) stays.
 func (s *setupState) uninstallSunbird() error {
 	for _, h := range sunbirdHomes() {
-		p := filepath.Join(h, "plugins", sunbirdPlugin+".js")
-		if exists(p) {
-			s.line("removing %s", p)
-			if err := os.Remove(p); err != nil {
-				return err
+		for _, ext := range []string{".wasm", ".js"} {
+			p := filepath.Join(h, "plugins", sunbirdPlugin+ext)
+			if exists(p) {
+				s.line("removing %s", p)
+				if err := os.Remove(p); err != nil {
+					return err
+				}
 			}
 		}
 		var repos []string

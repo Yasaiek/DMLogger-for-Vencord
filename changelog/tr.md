@@ -1,5 +1,9 @@
 # DMLogger – tr
 
+## 1.6.0
+
+- Discord Phoenix: DMLogger artık bir Sunbird wasm eklentisi. Kayıt artık avatarlar, renkli SİLİNDİ / DÜZENLENDİ rozetleri, kırmızı silinen ve yeşil eklenen kelimeler, resimleriyle sohbetler, filtreler ve arama içeren gerçek bir sayfa. Düzenlenmiş bir mesajın altında Vencord'daki kutu: "Düzenleme n · tarih", ÖNCE ve SONRA, değişiklikler işaretli, temanın renklerinde. Yeni düğme simgesi, Vencord'daki. Kayıt ve ayarlar kalır; Sunbird eklentiyi kendisi günceller.
+
 ## 1.5.7
 
 - Sunbird 0.8.2 için düzeltme: normal Discord kurulumunun Phoenix'i için eklentilerini yeni bir klasörde (Discord\phoenix\sunbird) tutuyor ve eskisini geride bırakıyor. Yükleyici artık Sunbird'ün gerçekten kullandığı klasörü buluyor, DMLogger'ı oraya kuruyor ve Phoenix günlüğünü ve ayarlarını eski klasörden taşıyor.

@@ -1,5 +1,9 @@
 # DMLogger – zh
 
+## 1.6.0
+
+- Discord Phoenix：DMLogger 重写为 Sunbird 的 wasm 插件。日志现在是真正的页面：头像、彩色的「已删除 / 已编辑」标签、删除的词标红、新增的词标绿、带头像的聊天列表、筛选和搜索。被编辑的消息下方显示与 Vencord 相同的编辑框：「编辑 n · 时间」、之前和之后、标出改动，使用你的主题颜色。按钮图标也换成 Vencord 的。日志和设置保留；Sunbird 会自动更新插件。
+
 ## 1.5.7
 
 - 针对 Sunbird 0.8.2 的修复：对于常规 Discord 安装中的 Phoenix，它把插件放在新文件夹（Discord\phoenix\sunbird）中，并丢下旧文件夹。安装程序现在会找到 Sunbird 实际使用的文件夹，把 DMLogger 装到那里，并把 Phoenix 的日志和设置从旧文件夹搬过去。

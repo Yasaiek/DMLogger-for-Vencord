@@ -1,5 +1,9 @@
 # DMLogger – fr
 
+## 1.6.0
+
+- Discord Phoenix : DMLogger devient un plugin wasm pour Sunbird. Le journal est une vraie page avec avatars, badges colorés SUPPRIMÉ / MODIFIÉ, les mots retirés en rouge et ajoutés en vert, les discussions avec leurs images, des filtres et une recherche. Sous un message modifié, l'encadré de Vencord : « Modification n · date », AVANT et APRÈS avec les changements marqués, aux couleurs de ton thème. Nouvelle icône de bouton, celle de Vencord. Le journal et les réglages restent ; Sunbird met le plugin à jour tout seul.
+
 ## 1.5.7
 
 - Correctif pour Sunbird 0.8.2 : pour le Phoenix d'une installation normale de Discord, il garde ses plugins dans un nouveau dossier (Discord\phoenix\sunbird) et laisse l'ancien de côté. L'installateur trouve maintenant le dossier que Sunbird utilise vraiment, y installe DMLogger et y reprend le journal et les réglages Phoenix de l'ancien dossier.

@@ -1,0 +1,6 @@
+# the toolchain Sunbird 0.8.2 builds its own plugins with
+[toolchain]
+channel    = "nightly-2026-11-20"
+components = [ "rust-src" ]
+profile    = "minimal"
+targets    = [ "wasm32-unknown-unknown" ]

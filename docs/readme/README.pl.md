@@ -13,7 +13,7 @@
 
 DMLogger to plugin do Vencorda, który zatrzymuje usunięte i edytowane wiadomości z Twoich DM-ów: na czacie, w panelu i w pliku na Twoim komputerze. Wszystko ustawia jeden mały instalator, a aktualizuje się sam w Discordzie.
 
-> **🔥 Discord Feniks (Phoenix)** – DMLogger działa już w Feniksie (Phoenix) – nowej aplikacji Discorda przepisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda i raz uruchom przez niego Discorda, potem odpal instalator i wybierz Discord Phoenix (Sunbird). Albo pobierz wtyczkę do Sunbirda (.zip) i dodaj dmlogger.js w Ustawienia → Sunbird → Plugins → + File. Usunięte wiadomości zostają na czacie na czerwono, przy edytowanych widać poprzednią treść, a Sunbird sam aktualizuje DMLoggera.
+> **🔥 Discord Feniks (Phoenix)** – DMLogger działa już w Feniksie (Phoenix) – nowej aplikacji Discorda przepisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda i raz uruchom przez niego Discorda, potem odpal instalator i wybierz Discord Phoenix (Sunbird). Albo pobierz wtyczkę do Sunbirda (.zip) i dodaj dmlogger.wasm w Ustawienia → Sunbird → Plugins → + File. Usunięte wiadomości zostają na czacie na czerwono, przy edytowanych widać poprzednią treść, a Sunbird sam aktualizuje DMLoggera.
 >
 > ⚠️ DMLogger zniknął z Phoenixa po aktualizacji Sunbirda do 0.8.2? Dla Phoenixa ze zwykłej instalacji Discorda Sunbird 0.8.2 trzyma pluginy w nowym folderze (Discord\\phoenix\\sunbird), a stary zostawił. Zamknij Discorda i raz uruchom instalator (1.5.7 lub nowszy): wrzuci DMLoggera do nowego folderu i przeniesie Twój log i ustawienia. Inne pluginy i motywy Sunbirda trzeba dodać w Sunbirdzie jeszcze raz.
 >
@@ -32,7 +32,7 @@ DMLogger to plugin do Vencorda, który zatrzymuje usunięte i edytowane wiadomo�
 <p align="center"><img src="../img/pl/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/pl/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-W Phoenixie Sunbird pozwala wtyczce dodać tylko kolorowy tekst pod wiadomością: bez ramek, plakietek i animacji. Log to strona z przyciskami.
+W Phoenixie ramka edycji to kolorowy blok w kolorach motywu, a log to strona z avatarami, plakietkami i zmienionymi słowami na czerwono i zielono. Phoenix nie daje wtyczkom animacji, więc style są najbliżej Vencorda, jak się da.
 </details>
 
 - **Usunięte zostają widoczne** – Czerwona plakietka przy usuniętych, starsza treść pod edytowanymi, nawet po restarcie Discorda.

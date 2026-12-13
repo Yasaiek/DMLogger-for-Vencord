@@ -7,7 +7,8 @@ name: Release
 #   dmLogger.zip                the plugin folder, for a manual install
 #   index.tsx, native.ts        the plugin files, for the updater inside Discord
 #   dmlogger-sunbird.zip        the plugin for Discord Phoenix (Sunbird), for a manual install
-#   dmlogger.js, external.json  the same plugin and its index: Sunbird updates DMLogger from these
+#   dmlogger.wasm, external.json  the same plugin (a Sunbird wasm component, built from plugin/sunbird-wasm)
+#                               and its index: Sunbird updates DMLogger from these
 #                               (the installer adds this repo's latest release as a Sunbird repository)
 #   version.json                version, notes and the SHA-256 of all of the above
 on:
@@ -36,6 +37,29 @@ jobs:
           test -n "$V"
           echo "v=$V" >> "$GITHUB_OUTPUT"
           if gh release view "v$V" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Build the Phoenix plugin
+        if: steps.v.outputs.exists != '1'
+        run: |
+          V="${{ steps.v.outputs.v }}"
+          # the toolchain and the plugin-pack of the Sunbird release the plugin is built against
+          TC=$(grep -oP 'channel\s*=\s*"\K[^"]+' plugin/sunbird-wasm/rust-toolchain.toml)
+          rustup toolchain install "$TC" --profile minimal --component rust-src --target wasm32-unknown-unknown
+          SB=$(grep -oP 'tag = "\K[^"]+' plugin/sunbird-wasm/Cargo.toml)
+          git clone --depth 1 --branch "$SB" https://github.com/sunbird-tools/sunbird "$RUNNER_TEMP/sunbird"
+          (cd "$RUNNER_TEMP/sunbird" && cargo +"$TC" build --release -p plugin-pack)
+          # plugin-pack shrinks with binaryen's wasm-opt; this stand-in keeps the module as it is
+          mkdir -p "$RUNNER_TEMP/bin"
+          printf '%s\n' '#!/bin/sh' 'in=""; out=""' \
+            'while [ $# -gt 0 ]; do case "$1" in -o) out="$2"; shift 2;; -*) shift;; *) in="$1"; shift;; esac; done' \
+            'cp "$in" "$out"' > "$RUNNER_TEMP/bin/wasm-opt"
+          chmod +x "$RUNNER_TEMP/bin/wasm-opt"
+          # this release's version in the plugin's manifest
+          sed -i -E "s/^pub const VERSION: &str = \"[0-9.]+\";/pub const VERSION: \&str = \"$V\";/; s/^   version: \"[0-9.]+\",/   version: \"$V\",/" plugin/sunbird-wasm/dmlogger/src/lib.rs
+          grep -q "version: \"$V\"" plugin/sunbird-wasm/dmlogger/src/lib.rs
+          WASM_OPT="$RUNNER_TEMP/bin/wasm-opt" CARGO_TARGET_DIR="$RUNNER_TEMP/target" \
+            "$RUNNER_TEMP/sunbird/target/release/plugin-pack" plugin/sunbird-wasm/dmlogger --out "$RUNNER_TEMP/out"
+          cp "$RUNNER_TEMP/out/dmlogger.wasm" dmlogger.wasm
+          grep -aq "\"version\":\"$V\"" dmlogger.wasm
       - name: Build
         if: steps.v.outputs.exists != '1'
         env:
@@ -46,11 +70,9 @@ jobs:
           V="${{ steps.v.outputs.v }}"
           rm -rf installer/plugin && mkdir -p installer/plugin
           cp plugin/dmLogger/index.tsx plugin/dmLogger/native.ts installer/plugin/
-          # the Phoenix plugin, with this release's version in its header
-          sed -E "s#^// @version[ \t]+[0-9.]+#// @version $V#" plugin/sunbird/dmlogger.js > dmlogger.js
-          grep -q "^// @version $V\$" dmlogger.js
-          rm -rf installer/sunbird && mkdir -p installer/sunbird && cp dmlogger.js installer/sunbird/
-          zip -j dmlogger-sunbird.zip dmlogger.js
+          # the Phoenix plugin, built in the step before
+          rm -rf installer/sunbird && mkdir -p installer/sunbird && cp dmlogger.wasm installer/sunbird/
+          zip -j dmlogger-sunbird.zip dmlogger.wasm
           (cd installer && go vet ./... && go build -trimpath -ldflags "-H=windowsgui -s -w -X main.version=$V" -o ../DMLogger-Setup.exe .)
           cp DMLogger-Setup.exe DMLogger-Setup-update.bin
           (cd plugin && zip -r ../dmLogger.zip dmLogger)
@@ -81,16 +103,16 @@ jobs:
               "files": {f: sha(f) for f in ("index.tsx", "native.ts")},
               "zip": sha("dmLogger.zip"),
               "installer": {"sha256": sha("DMLogger-Setup.exe"), "size": os.path.getsize("DMLogger-Setup.exe")},
-              "sunbird": {"dmlogger.js": sha("dmlogger.js"), "zip": sha("dmlogger-sunbird.zip")},
+              "sunbird": {"dmlogger.wasm": sha("dmlogger.wasm"), "zip": sha("dmlogger-sunbird.zip")},
           }
           json.dump(info, open("version.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           print(json.dumps(info, ensure_ascii=False, indent=1))
           # Sunbird's plugin index for this repo (repos.rs in Sunbird): "url" is relative to this file
           index = [{
               "name": "dmlogger",
-              "description": "Keeps deleted and edited messages from your DMs – in the chat and in a log",
-              "url": "dmlogger.js",
-              "sha256": sha("dmlogger.js"),
+              "description": "Keeps deleted and edited messages from your DMs – in the chat and in a log with avatars",
+              "url": "dmlogger.wasm",
+              "sha256": sha("dmlogger.wasm"),
           }]
           json.dump(index, open("external.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           print(json.dumps(index, ensure_ascii=False, indent=1))
@@ -100,5 +122,5 @@ jobs:
         run: |
           V="${{ steps.v.outputs.v }}"
           gh release create "v$V" DMLogger-Setup.exe DMLogger-Setup-update.bin dmLogger.zip index.tsx native.ts version.json \
-            dmlogger-sunbird.zip dmlogger.js external.json \
+            dmlogger-sunbird.zip dmlogger.wasm external.json \
             --title "DMLogger $V" --notes-file notes.md

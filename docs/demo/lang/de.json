@@ -83,7 +83,7 @@
  "site.h1": "Sieh, was du nicht solltest 🤫",
  "site.lead": "DMLogger ist ein Vencord-Plugin, das gelöschte und bearbeitete Nachrichten aus deinen DMs behält: im Chat, in einem Panel und in einer Datei auf deinem Computer. Ein kleiner Installer richtet alles ein, und es aktualisiert sich direkt in Discord.",
  "site.phxT": "Discord Phoenix",
- "site.phx": "DMLogger läuft jetzt in Phoenix – Discords neuer, in Rust gebauter App – über Sunbird, einen Plugin-Loader dafür. Installiere Sunbird und starte Discord einmal darüber, dann starte den Installer und wähle Discord Phoenix (Sunbird). Oder lade das Sunbird-Plugin (.zip) und füge dmlogger.js unter Einstellungen → Sunbird → Plugins → + File hinzu. Gelöschte Nachrichten bleiben rot im Chat, bei bearbeiteten steht der alte Text, und Sunbird aktualisiert DMLogger selbst.",
+ "site.phx": "DMLogger läuft jetzt in Phoenix – Discords neuer, in Rust gebauter App – über Sunbird, einen Plugin-Loader dafür. Installiere Sunbird und starte Discord einmal darüber, dann starte den Installer und wähle Discord Phoenix (Sunbird). Oder lade das Sunbird-Plugin (.zip) und füge dmlogger.wasm unter Einstellungen → Sunbird → Plugins → + File hinzu. Gelöschte Nachrichten bleiben rot im Chat, bei bearbeiteten steht der alte Text, und Sunbird aktualisiert DMLogger selbst.",
  "site.phxMove": "⚠️ DMLogger nach dem Update von Sunbird auf 0.8.2 aus Phoenix verschwunden? Für das Phoenix einer normalen Discord-Installation legt Sunbird 0.8.2 seine Plugins in einem neuen Ordner ab (Discord\\phoenix\\sunbird) und hat den alten zurückgelassen. Schließe Discord und starte den Installer einmal (1.5.7 oder neuer): Er legt DMLogger in den neuen Ordner und übernimmt dein Log und deine Einstellungen. Andere Sunbird-Plugins und Themes musst du in Sunbird neu hinzufügen.",
  "site.dl": "Installer herunterladen",
  "site.zip": "Plugin-Ordner (.zip)",
@@ -118,6 +118,10 @@
  "site.mockNote": "So sieht es in Discord aus 👀 – echtes Aussehen und echte Texte des Plugins. Klick auf „ganze Versionen zeigen“ oder das 📄-Symbol am Eingabefeld.",
  "site.looksT": "🎨 Dein Stil",
  "site.looksD": "6 Designs, 4 Arten für Bearbeitungen, 4 Stile für Gelöschtes und abschaltbare Animationen – alles in den Plugin-Einstellungen. Klick dich durch, die Vorschau ändert sich live.",
+ "site.lkTheme": "Die Farben von allem, was DMLogger hinzufügt: Hinweise, Bearbeitungsboxen, markierte Wörter.",
+ "site.lkEdit": "Was du bei einer geänderten Nachricht siehst: eine Box mit VORHER / NACHHER, die Änderungen direkt im Text, ein kleiner Chip oder nur der alte Text.",
+ "site.lkDel": "Wie eine gelöschte Nachricht im Chat bleibt: mit Hinweis, farbig, durchgestrichen oder abgeblendet.",
+ "site.lkAnim": "Kleine Effekte, wenn ein Hinweis oder eine Box erscheint. Aus, wenn du es ruhig magst.",
  "site.pvT": "Vorschau",
  "site.pvFast": "⚡ Ergebnis sofort zeigen",
  "site.pvTyping": "💬 Gespräch abspielen",
@@ -125,5 +129,5 @@
  "site.clientT": "Zeigen in",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "In Phoenix erlaubt Sunbird einem Plugin nur farbigen Text unter einer Nachricht: keine Kästen, Labels oder Animationen. Das Log ist eine Seite mit Knöpfen."
+ "site.clientPNote": "In Phoenix ist die Bearbeitungsbox ein farbiger Block in den Farben deines Themes, und das Protokoll ist eine Seite mit Avataren, Abzeichen und geänderten Wörtern in Rot und Grün. Phoenix bietet Plugins keine Animationen, daher sind die Stile so nah an Vencord wie möglich."
 }

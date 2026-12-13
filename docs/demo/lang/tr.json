@@ -83,7 +83,7 @@
  "site.h1": "Görmemen gerekeni gör 🤫",
  "site.lead": "DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir Vencord eklentisidir: sohbette, bir panelde ve bilgisayarındaki bir dosyada. Küçük bir yükleyici her şeyi kurar, güncellemeler de doğrudan Discord'da gelir.",
  "site.phxT": "Discord Phoenix",
- "site.phx": "DMLogger artık Phoenix'te – Discord'un Rust ile yeniden yazılan yeni uygulamasında – onun için bir eklenti yükleyicisi olan Sunbird ile çalışıyor. Sunbird'ü kur ve Discord'u bir kez onunla aç, sonra kurulumu çalıştırıp Discord Phoenix (Sunbird) seç. Ya da Sunbird eklentisini (.zip) indir ve dmlogger.js'i Ayarlar → Sunbird → Plugins → + File ile ekle. Silinen mesajlar sohbette kırmızı kalır, düzenlenenlerde eski metin görünür ve Sunbird DMLogger'ı kendisi günceller.",
+ "site.phx": "DMLogger artık Phoenix'te – Discord'un Rust ile yeniden yazılan yeni uygulamasında – onun için bir eklenti yükleyicisi olan Sunbird ile çalışıyor. Sunbird'ü kur ve Discord'u bir kez onunla aç, sonra kurulumu çalıştırıp Discord Phoenix (Sunbird) seç. Ya da Sunbird eklentisini (.zip) indir ve dmlogger.wasm'i Ayarlar → Sunbird → Plugins → + File ile ekle. Silinen mesajlar sohbette kırmızı kalır, düzenlenenlerde eski metin görünür ve Sunbird DMLogger'ı kendisi günceller.",
  "site.phxMove": "⚠️ Sunbird 0.8.2'ye güncellendikten sonra DMLogger Phoenix'ten mi kayboldu? Normal Discord kurulumunun Phoenix'i için Sunbird 0.8.2 eklentilerini yeni bir klasörde (Discord\\phoenix\\sunbird) tutuyor ve eskisini geride bıraktı. Discord'u kapat ve yükleyiciyi bir kez çalıştır (1.5.7 veya daha yeni): DMLogger'ı yeni klasöre koyar, günlüğünü ve ayarlarını taşır. Diğer Sunbird eklentilerini ve temalarını Sunbird'de yeniden eklemen gerekir.",
  "site.dl": "Yükleyiciyi indir",
  "site.zip": "Eklenti klasörü (.zip)",
@@ -118,6 +118,10 @@
  "site.mockNote": "Discord'da böyle görünüyor 👀 – eklentinin gerçek görünümü ve metinleri. “tam sürümleri göster”e ya da mesaj kutusunun yanındaki 📄 simgesine tıkla.",
  "site.looksT": "🎨 Senin tarzın",
  "site.looksD": "6 tema, düzenlemeler için 4 görünüm, silinenler için 4 stil ve kapatılabilen animasyonlar – hepsi eklenti ayarlarında. Tıkla, önizleme anında değişir.",
+ "site.lkTheme": "DMLogger'ın eklediği her şeyin renkleri: etiketler, düzenleme kutuları, işaretli kelimeler.",
+ "site.lkEdit": "Değiştirilen bir mesajda gördüğün: ÖNCE / SONRA kutusu, metnin içinde işaretli değişiklikler, küçük bir rozet ya da sadece eski metin.",
+ "site.lkDel": "Silinen bir mesajın sohbette nasıl kaldığı: etiketle, renkli, üstü çizili ya da soluk.",
+ "site.lkAnim": "Bir etiket ya da kutu belirdiğinde küçük efektler. Hareket istemiyorsan kapat.",
  "site.pvT": "Önizleme",
  "site.pvFast": "⚡ Sonucu hemen göster",
  "site.pvTyping": "💬 Sohbeti oynat",
@@ -125,5 +129,5 @@
  "site.clientT": "Göster",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "Phoenix'te Sunbird bir eklentinin mesajın altına yalnızca renkli metin eklemesine izin verir: kutu, etiket veya animasyon yok. Günlük düğmeli bir sayfadır."
+ "site.clientPNote": "Phoenix'te düzenleme kutusu temanın renklerinde renkli bir blok, kayıt ise avatarlar, rozetler ve kırmızı/yeşil değişen kelimelerle bir sayfadır. Phoenix eklentilere animasyon vermez; stiller Vencord'a olabildiğince yakındır."
 }

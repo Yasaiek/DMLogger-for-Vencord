@@ -13,7 +13,7 @@
 
 DMLogger es un plugin de Vencord que guarda los mensajes borrados y editados de tus MD: en el chat, en un panel y en un archivo en tu ordenador. Un pequeño instalador lo prepara todo, y se actualiza solo dentro de Discord.
 
-> **🔥 Discord Phoenix** – DMLogger ya funciona en Phoenix –la nueva app de Discord reescrita en Rust– con Sunbird, un cargador de plugins para ella. Instala Sunbird y abre Discord una vez con él; luego ejecuta el instalador y elige Discord Phoenix (Sunbird). O descarga el plugin para Sunbird (.zip) y añade dmlogger.js en Ajustes → Sunbird → Plugins → + File. Los mensajes borrados se quedan en rojo en el chat, los editados muestran el texto anterior y Sunbird actualiza DMLogger solo.
+> **🔥 Discord Phoenix** – DMLogger ya funciona en Phoenix –la nueva app de Discord reescrita en Rust– con Sunbird, un cargador de plugins para ella. Instala Sunbird y abre Discord una vez con él; luego ejecuta el instalador y elige Discord Phoenix (Sunbird). O descarga el plugin para Sunbird (.zip) y añade dmlogger.wasm en Ajustes → Sunbird → Plugins → + File. Los mensajes borrados se quedan en rojo en el chat, los editados muestran el texto anterior y Sunbird actualiza DMLogger solo.
 >
 > ⚠️ ¿DMLogger desapareció de Phoenix tras actualizar Sunbird a 0.8.2? Para el Phoenix de una instalación normal de Discord, Sunbird 0.8.2 guarda sus plugins en una carpeta nueva (Discord\\phoenix\\sunbird) y dejó atrás la antigua. Cierra Discord y ejecuta el instalador una vez (1.5.7 o más reciente): pone DMLogger en la carpeta nueva y trae tu registro y tus ajustes. Los demás plugins y temas de Sunbird hay que añadirlos de nuevo en Sunbird.
 >
@@ -32,7 +32,7 @@ DMLogger es un plugin de Vencord que guarda los mensajes borrados y editados de 
 <p align="center"><img src="../img/es/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/es/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-En Phoenix, Sunbird solo deja a un plugin añadir texto de color bajo un mensaje: sin recuadros, etiquetas ni animaciones. El registro es una página con botones.
+En Phoenix el cuadro de edición es un bloque de color con los colores de tu tema y el registro es una página con avatares, insignias y las palabras cambiadas en rojo y verde. Phoenix no da animaciones a los plugins, así que los estilos se acercan a Vencord todo lo posible.
 </details>
 
 - **Lo borrado sigue visible** – Una etiqueta roja en los mensajes borrados y el texto anterior bajo los editados, incluso tras reiniciar.

@@ -83,7 +83,7 @@
  "site.h1": "Veja o que você não deveria 🤫",
  "site.lead": "O DMLogger é um plugin para Vencord que guarda mensagens apagadas e editadas das suas DMs: no chat, num painel e num arquivo no seu computador. Um instalador pequeno prepara tudo, e ele se atualiza sozinho dentro do Discord.",
  "site.phxT": "Discord Phoenix",
- "site.phx": "O DMLogger agora funciona no Phoenix – o novo app do Discord reescrito em Rust – pelo Sunbird, um carregador de plugins para ele. Instale o Sunbird e abra o Discord uma vez por ele, depois rode o instalador e escolha Discord Phoenix (Sunbird). Ou baixe o plugin para o Sunbird (.zip) e adicione o dmlogger.js em Configurações → Sunbird → Plugins → + File. Mensagens apagadas ficam em vermelho no chat, as editadas mostram o texto anterior, e o Sunbird atualiza o DMLogger sozinho.",
+ "site.phx": "O DMLogger agora funciona no Phoenix – o novo app do Discord reescrito em Rust – pelo Sunbird, um carregador de plugins para ele. Instale o Sunbird e abra o Discord uma vez por ele, depois rode o instalador e escolha Discord Phoenix (Sunbird). Ou baixe o plugin para o Sunbird (.zip) e adicione o dmlogger.wasm em Configurações → Sunbird → Plugins → + File. Mensagens apagadas ficam em vermelho no chat, as editadas mostram o texto anterior, e o Sunbird atualiza o DMLogger sozinho.",
  "site.phxMove": "⚠️ O DMLogger sumiu do Phoenix depois de o Sunbird atualizar para 0.8.2? No Phoenix de uma instalação normal do Discord, o Sunbird 0.8.2 guarda os plugins numa pasta nova (Discord\\phoenix\\sunbird) e deixou a antiga para trás. Feche o Discord e execute o instalador uma vez (1.5.7 ou mais recente): ele coloca o DMLogger na pasta nova e traz seu registro e suas configurações. Os outros plugins e temas do Sunbird precisam ser adicionados de novo no Sunbird.",
  "site.dl": "Baixar o instalador",
  "site.zip": "Pasta do plugin (.zip)",
@@ -118,6 +118,10 @@
  "site.mockNote": "É assim que fica no Discord 👀 – visual e textos reais do plugin. Clique em “ver versões completas” ou no ícone 📄 ao lado da caixa de mensagem.",
  "site.looksT": "🎨 Seu estilo",
  "site.looksD": "6 temas, 4 jeitos de mostrar edições, 4 estilos para apagadas e animações que dá para desligar – tudo nas configurações do plugin. Clique, a prévia muda na hora.",
+ "site.lkTheme": "As cores de tudo o que o DMLogger adiciona: rótulos, caixas de edição e palavras marcadas.",
+ "site.lkEdit": "O que você vê numa mensagem alterada: uma caixa ANTES / DEPOIS, as mudanças no próprio texto, um pequeno selo ou só o texto antigo.",
+ "site.lkDel": "Como uma mensagem apagada fica no chat: com rótulo, colorida, riscada ou esmaecida.",
+ "site.lkAnim": "Pequenos efeitos quando um rótulo ou caixa aparece. Desligue se preferir tudo parado.",
  "site.pvT": "Prévia",
  "site.pvFast": "⚡ Mostrar o resultado na hora",
  "site.pvTyping": "💬 Tocar a conversa",
@@ -125,5 +129,5 @@
  "site.clientT": "Mostrar no",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "No Phoenix, o Sunbird só deixa um plugin adicionar texto colorido sob uma mensagem: sem caixas, etiquetas ou animações. O log é uma página com botões."
+ "site.clientPNote": "No Phoenix a caixa de edição é um bloco colorido nas cores do seu tema e o registro é uma página com avatares, selos e as palavras alteradas em vermelho e verde. O Phoenix não dá animações aos plugins, então os estilos ficam o mais perto possível do Vencord."
 }

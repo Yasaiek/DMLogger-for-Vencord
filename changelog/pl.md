@@ -1,5 +1,9 @@
 # DMLogger – pl
 
+## 1.6.0
+
+- Discord Phoenix: DMLogger przepisany na wtyczkę WASM do Sunbirda. Log to teraz prawdziwa strona z avatarami, kolorowymi plakietkami USUNIĘTO / EDYTOWANO, usuniętymi słowami na czerwono i dodanymi na zielono, czatami z ich zdjęciami, filtrami i wyszukiwarką. Pod edytowaną wiadomością ramka jak w Vencordzie: „Edycja n · data”, PRZED i PO z zaznaczonymi zmianami, w kolorach Twojego motywu. Nowa ikonka przycisku, ta z Vencorda. Log i ustawienia zostają; Sunbird sam aktualizuje wtyczkę.
+
 ## 1.5.7
 
 - Poprawka pod Sunbirda 0.8.2: dla Phoenixa ze zwykłej instalacji Discorda trzyma on pluginy w nowym folderze (Discord\phoenix\sunbird) i zostawia stary. Instalator znajduje teraz folder, którego Sunbird naprawdę używa, instaluje tam DMLoggera i przenosi log oraz ustawienia z Phoenixa ze starego folderu.

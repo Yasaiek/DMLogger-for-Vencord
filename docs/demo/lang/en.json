@@ -83,7 +83,7 @@
  "site.h1": "See what you shouldn't 🤫",
  "site.lead": "DMLogger is a Vencord plugin that keeps deleted and edited messages from your DMs – in the chat, in a panel and in a file on your computer. One small installer sets it all up, and it updates itself right inside Discord.",
  "site.phxT": "Discord Phoenix",
- "site.phx": "DMLogger now works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird and start Discord through it once, then run the installer and pick Discord Phoenix (Sunbird). Or download the Sunbird plugin (.zip) and add dmlogger.js in Settings → Sunbird → Plugins → + File. Deleted messages stay in the chat in red, edits show the older text, and Sunbird updates DMLogger by itself.",
+ "site.phx": "DMLogger now works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird and start Discord through it once, then run the installer and pick Discord Phoenix (Sunbird). Or download the Sunbird plugin (.zip) and add dmlogger.wasm in Settings → Sunbird → Plugins → + File. Deleted messages stay in the chat in red, edits show the older text, and Sunbird updates DMLogger by itself.",
  "site.phxMove": "⚠️ DMLogger gone from Phoenix after Sunbird updated to 0.8.2? For the Phoenix of a regular Discord install, Sunbird 0.8.2 keeps its plugins in a new folder (Discord\\phoenix\\sunbird) and left the old one behind. Close Discord and run the installer once (1.5.7 or newer): it puts DMLogger in the new folder and brings your log and settings over. Other Sunbird plugins and themes have to be added again in Sunbird.",
  "site.dl": "Download the installer",
  "site.zip": "Plugin folder (.zip)",
@@ -118,6 +118,10 @@
  "site.mockNote": "This is how it looks in Discord 👀 – the plugin's real look and texts. Click “show full versions” or the 📄 icon by the message box.",
  "site.looksT": "🎨 Your style",
  "site.looksD": "6 themes, 4 ways to show edits, 4 ways to show deleted messages and animations you can switch off – all in the plugin's settings. Click around, the preview changes live.",
+ "site.lkTheme": "The colors of everything DMLogger adds: labels, edit boxes, the marked words.",
+ "site.lkEdit": "What you see at a message someone changed: a box with BEFORE / AFTER, the changes right in the text, a small chip, or just the old text.",
+ "site.lkDel": "How a message someone deleted stays in the chat: with a label, in color, struck through or faded.",
+ "site.lkAnim": "Little effects when a label or box shows up. Off if you prefer things still.",
  "site.pvT": "Preview",
  "site.pvFast": "⚡ Show the result at once",
  "site.pvTyping": "💬 Play the conversation",
@@ -125,5 +129,5 @@
  "site.clientT": "Show in",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "In Phoenix, Sunbird lets a plugin add only colored text under a message: no boxes, badges or animations. The log is a page with buttons."
+ "site.clientPNote": "In Phoenix the edit box is a colored block in your theme's colors and the log is a page with avatars, badges and the changed words in red and green. Phoenix has no animations for plugins, so the styles are as close to Vencord as it allows."
 }

@@ -10,8 +10,8 @@
   ?lang=xx           language
   ?scene=chat|panel  what to show (default: both, animated)
   ?static=1          the finished state, no animation (used for the screenshots in the README)
-  ?client=phoenix    how the Phoenix plugin (plugin/sunbird/dmlogger.js) draws the same: Sunbird lets it add only
-                     colored text under a message (no boxes, badges or animations) and show the log as a page
+  ?client=phoenix    how the Phoenix plugin (plugin/sunbird-wasm) draws the same: under a message a line of text or an
+                     ```ansi block in Phoenix's palette (no animations), and the log as a Phoenix page with avatars
 -->
 <style>
 :root { --bg: #313338; --bg2: #2b2d31; --bg3: #1e1f22; --input: #383a40; --text: #dbdee1; --head: #f2f3f5; --muted: #949ba4; --link: #00a8fc; --warn: #f0b232; --danger: #f23f43; --pos: #23a55a; }
@@ -70,20 +70,36 @@ body { font: 16px/1.375 "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-seri
 .mc { padding: 0 16px 16px; }
 .dml-wrap { height: 470px !important; }
 .av32 { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex-shrink: 0; }
-/* ---- Discord Phoenix (Sunbird): what plugin/sunbird/dmlogger.js draws ---- */
+/* ---- Discord Phoenix (Sunbird): what plugin/sunbird-wasm draws ---- */
 .px-acc { margin-top: 2px; font-size: 15px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
-.px-acc b { font-weight: 700; }
-.px-q { border-left: 4px solid #4e5058; border-radius: 2px; padding-left: 10px; margin: 2px 0; }
+.px-ansi { margin-top: 4px; max-width: 720px; padding: 7px 9px; background: #2b2d31; border: 1px solid #1e1f22; border-radius: 4px; font: 13.5px/1.45 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; color: #dbdee1; }
+.px-ansi u { font-weight: 700; }
 .px-page { position: absolute; inset: 0; z-index: 6; background: var(--bg); display: none; flex-direction: column; }
 .px-page.on { display: flex; }
 .px-ph { height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid rgba(0,0,0,.28); color: var(--head); font-weight: 600; }
 .px-ph .bk { font-size: 20px; color: #b5bac1; cursor: pointer; }
-.px-body { flex: 1; overflow: hidden; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
-.px-sec h4 { margin: 0 0 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: var(--muted); }
-.px-sec p { margin: 0; white-space: pre-wrap; font-size: 14.5px; color: var(--text); }
+.px-body { flex: 1; overflow: hidden; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; }
+.px-mut { color: var(--muted); font-size: 13px; }
+.px-search { height: 34px; border-radius: 6px; background: #1e1f22; color: #6d6f78; display: flex; align-items: center; padding: 0 10px; font-size: 14px; }
+.px-seg { display: flex; background: #1e1f22; border-radius: 8px; padding: 3px; gap: 3px; width: max-content; }
+.px-seg span { padding: 4px 12px; border-radius: 6px; color: #b5bac1; font-size: 13.5px; font-weight: 500; }
+.px-seg span.on { background: #4e5058; color: #fff; }
+.px-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.px-chip { display: flex; align-items: center; gap: 5px; }
+.px-chip .av { width: 20px; height: 20px; font-size: 10px; }
+.px-chip span { padding: 3px 11px; border-radius: 999px; background: #4e5058; color: #dbdee1; font-size: 13px; font-weight: 500; }
+.px-chip span.on { background: #5865f2; color: #fff; }
+.px-hr { height: 1px; background: rgba(255,255,255,.07); }
+.px-day { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.px-e { display: flex; gap: 12px; }
+.px-e .av { width: 40px; height: 40px; font-size: 15px; }
+.px-eh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.px-eh b { color: var(--head); font-weight: 500; }
+.px-badge { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 6px; }
+.px-ln { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
 .px-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .px-btns button { font: inherit; font-size: 14px; font-weight: 500; color: #dbdee1; background: #4e5058; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
-.px-btns button:hover { background: #6d6f78; } .px-btns button.danger { background: #da373c; color: #fff; }
+.px-btns button.danger { background: #da373c; color: #fff; }
 /* pointer */
 html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
 #ptr { position: absolute; z-index: 9; left: 60%; top: 110%; pointer-events: none; transition: left .7s cubic-bezier(.2,.8,.2,1), top .7s cubic-bezier(.2,.8,.2,1), transform .15s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
@@ -160,28 +176,45 @@ async function type(el, text) {
 // how DMLogger draws edits/deletions: the same classes as the plugin (demo/theme.css comes from its THEME_CSS)
 const LOOK = { theme: q.get("theme") || "discord", edit: q.get("edit") || "below", del: q.get("del") || "badge", anim: q.get("anim") || "subtle" };
 const lookCls = () => `dml-t-${LOOK.theme} dml-an-${LOOK.anim}`;
-// Discord Phoenix: the colors dmlogger.js uses for its lines (THEMES there), the same as the Vencord themes
+// Discord Phoenix: the plugin's theme colors (THEMES in plugin/sunbird-wasm/dmlogger/src/lib.rs) and the ANSI
+// colors its edit box uses (ansi() there), in Phoenix's own ANSI palette
 const PX = q.get("client") === "phoenix";
 const PXC = {
-  discord: { del: "#f23f43", ed: "#f0b232", label: "#949ba4" }, cyber: { del: "#ff2bd6", ed: "#00e5ff", label: "#7df9ff" },
-  anime: { del: "#ff5fa2", ed: "#a78bfa", label: "#f9a8d4" }, terminal: { del: "#ff5555", ed: "#33ff66", label: "#2fbf55" },
-  vapor: { del: "#ff71ce", ed: "#01cdfe", label: "#b967ff" }, minimal: { del: "#949ba4", ed: "#949ba4", label: "#949ba4" },
+  discord: { del: "#f23f43", ed: "#f0b232", ins: "#23a55a", label: "#949ba4", a: [33, 31, 32, 30] },
+  cyber: { del: "#ff2bd6", ed: "#00e5ff", ins: "#39ff14", label: "#7df9ff", a: [36, 35, 32, 34] },
+  anime: { del: "#ff5fa2", ed: "#a78bfa", ins: "#34d399", label: "#f9a8d4", a: [35, 31, 32, 35] },
+  terminal: { del: "#ff5555", ed: "#33ff66", ins: "#33ff66", label: "#2fbf55", a: [32, 31, 32, 32] },
+  vapor: { del: "#ff71ce", ed: "#01cdfe", ins: "#05ffa1", label: "#b967ff", a: [36, 35, 32, 34] },
+  minimal: { del: "#949ba4", ed: "#949ba4", ins: "#dbdee1", label: "#949ba4", a: [37, 30, 37, 30] },
 };
+const ANSI = { 30: "#8e9297", 31: "#ec6361", 32: "#45a366", 33: "#ce8100", 34: "#4591ec", 35: "#f549c9", 36: "#049faa", 37: "#dbdee1" };
 const pxc = () => PXC[LOOK.theme] || PXC.discord, FADED = "#6d6f78";
 // the log page's texts: the Phoenix plugin speaks Polish or English there
 const PXT = {
-  pl: { title: "DMLogger – log", sub: "DMLogger — ostatnie zmiany", head: "{n} z {all} wpisów · log na dysku: sunbird\\storage\\dmlogger.json", all: "Wszystko {n}", del: "Usunięte {n}", ed: "Edytowane {n}", chats: "Czaty", allChats: "Wszystkie czaty", tagDel: "USUNIĘTO", tagEd: "EDYTOWANO", before: "PRZED", after: "PO", clear: "Wyczyść log" },
-  en: { title: "DMLogger – log", sub: "DMLogger — recent changes", head: "{n} of {all} entries · log on disk: sunbird\\storage\\dmlogger.json", all: "All {n}", del: "Deleted {n}", ed: "Edited {n}", chats: "Chats", allChats: "All chats", tagDel: "DELETED", tagEd: "EDITED", before: "BEFORE", after: "AFTER", clear: "Clear log" },
+  pl: { title: "DMLogger – log", head: "{n} wpisów · log na dysku: sunbird\\storage\\dmlogger.json", search: "Szukaj w logu", all: "Wszystko {n}", del: "Usunięte {n}", ed: "Edytowane {n}", allChats: "Wszystkie czaty", group: "Grupa", tagDel: "USUNIĘTO", tagEd: "EDYTOWANO", inChat: "w: {x}", clear: "Wyczyść log" },
+  en: { title: "DMLogger – log", head: "{n} entries · log on disk: sunbird\\storage\\dmlogger.json", search: "Search the log", all: "All {n}", del: "Deleted {n}", ed: "Edited {n}", allChats: "All chats", group: "Group", tagDel: "DELETED", tagEd: "EDITED", inChat: "in: {x}", clear: "Clear log" },
 };
 const px = (k, v = {}) => (PXT[lang] || PXT.en)[k].replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
+// an edit as the plugin draws it under the message (edit_box() in lib.rs): an ```ansi block
 function pxHist(el, before, after) {
   const [b1, b2] = mm("m2").split("{t}"), c = pxc(), head = esc(t("ed1"));
   el.querySelector(".px-acc")?.remove();
   const w = document.createElement("div"); w.className = "px-acc";
+  const tx = el.querySelector(".tx");
   if (LOOK.edit === "compact") w.innerHTML = `<span style="color:${c.ed}">${head}</span>`;
   else if (LOOK.edit === "minimal") w.innerHTML = `<span style="color:${c.label}">${esc(b1 + before + b2)}</span>`;
-  else if (LOOK.edit === "inline") w.innerHTML = `<div style="color:${c.ed}"><b>${head}</b>\n${esc(b1)}<s>${before}</s> <b>${after}</b>${esc(b2)}</div>`;
-  else w.innerHTML = `<div style="color:${c.label}"><b>${head}</b><div class="px-q">${esc(b1 + before + b2)}</div></div>`;
+  else if (LOOK.edit === "inline") {
+    // the message itself shows the change: the old words struck through, the new ones bold
+    tx.innerHTML = `${esc(b1)}<s>${before}</s> <b>${after}</b>${esc(b2)}<span class="edl">${esc(mm("ed"))}</span>`;
+    w.innerHTML = `<span style="color:${c.ed}">${head}</span>`;
+  } else {
+    const [h, d, i, l] = c.a.map(n => ANSI[n]);
+    const bw = t("before").toUpperCase(), aw = t("after").toUpperCase(), wd = Math.max(bw.length, aw.length);
+    const pad = s => s + " ".repeat(wd - s.length);
+    w.innerHTML = `<div class="px-ansi"><b style="color:${h}">${head}</b>\n<span style="color:${l}">${esc(t("editN", { n: 1 }).toUpperCase())} · ${esc(short(day(21, 16)))}</span>\n`
+      + `<span style="color:${l}">${esc(pad(bw))}</span> ${esc(b1)}<u style="color:${d}">${before}</u>${esc(b2)}\n`
+      + `<span style="color:${l}">${esc(pad(aw))}</span> ${esc(b1)}<u style="color:${i}">${after}</u>${esc(b2)}</div>`;
+  }
   el.querySelector(".body").appendChild(w);
 }
 function pxDeleted(el) {
@@ -194,25 +227,27 @@ function pxDeleted(el) {
   w.innerHTML = `<span style="color:${line}">${esc(t("del"))}</span>`;
   el.querySelector(".body").appendChild(w);
 }
-// the log as dmlogger.js shows it: a Phoenix page of text sections and button rows
+// the log as the plugin shows it (page.rs): a Phoenix page with a search box, filters, the chats with their
+// pictures and the entries with avatars, colored badges and the removed / added words in red and green
 function pxPage(open) {
   $("#pxpage").classList.toggle("on", open);
   if (!open) return;
-  const [b1, b2] = mm("m2").split("{t}");
+  const [b1, b2] = mm("m2").split("{t}"), c = pxc();
   $("#pxTitle").textContent = px("title");
-  const sec = (title, text) => `<div class="px-sec">${title ? `<h4>${esc(title)}</h4>` : ""}<p>${esc(text)}</p></div>`;
-  const btns = (title, list) => `<div class="px-sec">${title ? `<h4>${esc(title)}</h4>` : ""}<div class="px-btns">${list.map(([l, cls]) => `<button class="${cls || ""}">${esc(l)}</button>`).join("")}</div></div>`;
+  const av = (l, color) => `<div class="av" style="background:${color}">${l}</div>`;
+  const chip = (l, color, text, on) => `<div class="px-chip">${l ? av(l, color) : ""}<span class="${on ? "on" : ""}">${esc(text)}</span></div>`;
+  const dl = t("bDel").toLowerCase(), el = t("bEd").toLowerCase();
+  const entry = (l, color, who, del, time, where, body) => `<div class="px-e">${av(l, color)}<div><div class="px-eh"><b>${esc(who)}</b><span class="px-badge" style="background:${del ? c.del : c.ed}">${esc(del ? px("tagDel") : px("tagEd"))}</span><span class="px-mut">${time}</span><span class="px-mut">${esc(px("inChat", { x: where }))}</span></div>${body}</div></div>`;
+  const ln = (sign, color, parts) => `<div class="px-ln"><span style="color:${color}">${sign}</span>${parts.map(([x, on]) => `<span style="color:${on ? color : "inherit"}">${esc(x)}</span>`).join("")}</div>`;
   const dayStr = day(0, 0).toLocaleDateString(dateTag(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  $("#pxBody").innerHTML = sec(px("sub"), px("head", { n: 4, all: 4 }))
-    + btns("", [["● " + px("all", { n: 4 })], [px("del", { n: 2 })], [px("ed", { n: 2 })]])
-    + btns(px("chats"), [["● " + px("allChats") + "  🗑2 ✏2"], ["sam  🗑1 ✏1"], ["👥 maya  🗑1"], ["🏠 Gaming Hub  ✏1"]])
-    + sec(dayStr[0].toUpperCase() + dayStr.slice(1), [
-      `🗑 sam · ${px("tagDel")} · 21:18\n${mm("m3")}`,
-      `✏ sam · ${px("tagEd")} · 21:16\n${px("before")}: ${b1}8${b2}\n${px("after")}: ${b1}9${b2}`,
-      `🗑 maya · ${px("tagDel")} · 20:41\n😂😂😂`,
-      `✏ maya · ${px("tagEd")} · 19:02\n${px("before")}: gg ez\n${px("after")}: gg wp`,
-    ].join("\n\n"))
-    + btns("", [[px("clear"), "danger"]]);
+  $("#pxBody").innerHTML = `<div class="px-mut">${esc(px("head", { n: 4 }))}</div><div class="px-search">${esc(px("search"))}</div>`
+    + `<div class="px-seg"><span class="on">${esc(px("all", { n: 4 }))}</span><span>${esc(px("del", { n: 2 }))}</span><span>${esc(px("ed", { n: 2 }))}</span></div>`
+    + `<div class="px-chips">${chip("", "", px("allChats"), true)}${chip("S", "#e67e22", `sam · ${dl} 1 · ${el} 1`)}${chip("M", "#eb459e", `${px("group")}: maya · ${dl} 1`)}${chip("GH", "#5865f2", `Gaming Hub · ${el} 1`)}</div><div class="px-hr"></div>`
+    + `<div class="px-day">${esc(dayStr)}</div>`
+    + entry("S", "#e67e22", "sam", true, "21:18", "sam", `<div>${esc(mm("m3"))}</div>`)
+    + entry("S", "#e67e22", "sam", false, "21:16", "sam", ln("−", c.del, [[b1], ["8", 1], [b2]]) + ln("+", c.ins, [[b1], ["9", 1], [b2]]))
+    + entry("M", "#eb459e", "maya", true, "20:41", px("group") + ": maya", "<div>😂😂😂</div>")
+    + `<div class="px-btns"><button class="danger">${esc(px("clear"))}</button></div>`;
 }
 function hist(el, before, after, at, full, open) {
   if (PX) return pxHist(el, before, after);

@@ -13,7 +13,7 @@
 
 DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir Vencord eklentisidir: sohbette, bir panelde ve bilgisayarındaki bir dosyada. Küçük bir yükleyici her şeyi kurar, güncellemeler de doğrudan Discord'da gelir.
 
-> **🔥 Discord Phoenix** – DMLogger artık Phoenix'te – Discord'un Rust ile yeniden yazılan yeni uygulamasında – onun için bir eklenti yükleyicisi olan Sunbird ile çalışıyor. Sunbird'ü kur ve Discord'u bir kez onunla aç, sonra kurulumu çalıştırıp Discord Phoenix (Sunbird) seç. Ya da Sunbird eklentisini (.zip) indir ve dmlogger.js'i Ayarlar → Sunbird → Plugins → + File ile ekle. Silinen mesajlar sohbette kırmızı kalır, düzenlenenlerde eski metin görünür ve Sunbird DMLogger'ı kendisi günceller.
+> **🔥 Discord Phoenix** – DMLogger artık Phoenix'te – Discord'un Rust ile yeniden yazılan yeni uygulamasında – onun için bir eklenti yükleyicisi olan Sunbird ile çalışıyor. Sunbird'ü kur ve Discord'u bir kez onunla aç, sonra kurulumu çalıştırıp Discord Phoenix (Sunbird) seç. Ya da Sunbird eklentisini (.zip) indir ve dmlogger.wasm'i Ayarlar → Sunbird → Plugins → + File ile ekle. Silinen mesajlar sohbette kırmızı kalır, düzenlenenlerde eski metin görünür ve Sunbird DMLogger'ı kendisi günceller.
 >
 > ⚠️ Sunbird 0.8.2'ye güncellendikten sonra DMLogger Phoenix'ten mi kayboldu? Normal Discord kurulumunun Phoenix'i için Sunbird 0.8.2 eklentilerini yeni bir klasörde (Discord\\phoenix\\sunbird) tutuyor ve eskisini geride bıraktı. Discord'u kapat ve yükleyiciyi bir kez çalıştır (1.5.7 veya daha yeni): DMLogger'ı yeni klasöre koyar, günlüğünü ve ayarlarını taşır. Diğer Sunbird eklentilerini ve temalarını Sunbird'de yeniden eklemen gerekir.
 >
@@ -32,7 +32,7 @@ DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir V
 <p align="center"><img src="../img/tr/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/tr/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-Phoenix'te Sunbird bir eklentinin mesajın altına yalnızca renkli metin eklemesine izin verir: kutu, etiket veya animasyon yok. Günlük düğmeli bir sayfadır.
+Phoenix'te düzenleme kutusu temanın renklerinde renkli bir blok, kayıt ise avatarlar, rozetler ve kırmızı/yeşil değişen kelimelerle bir sayfadır. Phoenix eklentilere animasyon vermez; stiller Vencord'a olabildiğince yakındır.
 </details>
 
 - **Silinen görünür kalır** – Silinen mesajlarda kırmızı etiket, düzenlenenlerin altında eski metin – yeniden başlatmadan sonra bile.

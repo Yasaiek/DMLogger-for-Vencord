@@ -2,6 +2,10 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.6.0
+
+- Discord Phoenix: DMLogger is rebuilt as a Sunbird wasm plugin. The log is now a real page with avatars, colored DELETED / EDITED badges, the removed words in red and the added ones in green, the chats with their pictures, filters and search. Under an edited message, the Vencord edit box: "Edit n · date", BEFORE and AFTER with the changed words marked, in your theme's colors. A new button icon, the one from Vencord. Your log and settings stay; Sunbird updates the plugin by itself.
+
 ## 1.5.7
 
 - Fix for Sunbird 0.8.2: it keeps its plugins in a new folder for the Phoenix of a regular Discord install (Discord\phoenix\sunbird) and leaves the old one behind. The installer now finds the folder Sunbird really uses, installs DMLogger there and brings the Phoenix log and settings over from the old folder.

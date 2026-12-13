@@ -13,7 +13,7 @@
 
 DMLogger is a Vencord plugin that keeps deleted and edited messages from your DMs – in the chat, in a panel and in a file on your computer. One small installer sets it all up, and it updates itself right inside Discord.
 
-> **🔥 Discord Phoenix** – DMLogger now works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird and start Discord through it once, then run the installer and pick Discord Phoenix (Sunbird). Or download the Sunbird plugin (.zip) and add dmlogger.js in Settings → Sunbird → Plugins → + File. Deleted messages stay in the chat in red, edits show the older text, and Sunbird updates DMLogger by itself.
+> **🔥 Discord Phoenix** – DMLogger now works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird and start Discord through it once, then run the installer and pick Discord Phoenix (Sunbird). Or download the Sunbird plugin (.zip) and add dmlogger.wasm in Settings → Sunbird → Plugins → + File. Deleted messages stay in the chat in red, edits show the older text, and Sunbird updates DMLogger by itself.
 >
 > ⚠️ DMLogger gone from Phoenix after Sunbird updated to 0.8.2? For the Phoenix of a regular Discord install, Sunbird 0.8.2 keeps its plugins in a new folder (Discord\\phoenix\\sunbird) and left the old one behind. Close Discord and run the installer once (1.5.7 or newer): it puts DMLogger in the new folder and brings your log and settings over. Other Sunbird plugins and themes have to be added again in Sunbird.
 >
@@ -32,7 +32,7 @@ DMLogger is a Vencord plugin that keeps deleted and edited messages from your DM
 <p align="center"><img src="docs/img/en/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="docs/img/en/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-In Phoenix, Sunbird lets a plugin add only colored text under a message: no boxes, badges or animations. The log is a page with buttons.
+In Phoenix the edit box is a colored block in your theme's colors and the log is a page with avatars, badges and the changed words in red and green. Phoenix has no animations for plugins, so the styles are as close to Vencord as it allows.
 </details>
 
 - **Deleted stays visible** – A red label on deleted messages, the older text under edited ones – even after a Discord restart.

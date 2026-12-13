@@ -13,7 +13,7 @@
 
 DMLogger è un plugin per Vencord che conserva i messaggi eliminati e modificati dei tuoi DM: nella chat, in un pannello e in un file sul tuo computer. Un piccolo installer prepara tutto, e si aggiorna da solo dentro Discord.
 
-> **🔥 Discord Phoenix** – DMLogger ora funziona in Phoenix – la nuova app di Discord riscritta in Rust – tramite Sunbird, un caricatore di plugin per essa. Installa Sunbird e avvia Discord una volta tramite esso, poi avvia l'installer e scegli Discord Phoenix (Sunbird). Oppure scarica il plugin per Sunbird (.zip) e aggiungi dmlogger.js in Impostazioni → Sunbird → Plugins → + File. I messaggi eliminati restano in rosso nella chat, quelli modificati mostrano il testo precedente e Sunbird aggiorna DMLogger da solo.
+> **🔥 Discord Phoenix** – DMLogger ora funziona in Phoenix – la nuova app di Discord riscritta in Rust – tramite Sunbird, un caricatore di plugin per essa. Installa Sunbird e avvia Discord una volta tramite esso, poi avvia l'installer e scegli Discord Phoenix (Sunbird). Oppure scarica il plugin per Sunbird (.zip) e aggiungi dmlogger.wasm in Impostazioni → Sunbird → Plugins → + File. I messaggi eliminati restano in rosso nella chat, quelli modificati mostrano il testo precedente e Sunbird aggiorna DMLogger da solo.
 >
 > ⚠️ DMLogger sparito da Phoenix dopo l'aggiornamento di Sunbird alla 0.8.2? Per il Phoenix di un'installazione normale di Discord, Sunbird 0.8.2 tiene i plugin in una nuova cartella (Discord\\phoenix\\sunbird) e ha lasciato indietro quella vecchia. Chiudi Discord e avvia l'installer una volta (1.5.7 o più recente): mette DMLogger nella nuova cartella e ci porta il tuo registro e le tue impostazioni. Gli altri plugin e temi di Sunbird vanno aggiunti di nuovo in Sunbird.
 >
@@ -32,7 +32,7 @@ DMLogger è un plugin per Vencord che conserva i messaggi eliminati e modificati
 <p align="center"><img src="../img/it/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/it/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-In Phoenix, Sunbird permette a un plugin solo testo colorato sotto un messaggio: niente riquadri, etichette o animazioni. Il log è una pagina con pulsanti.
+In Phoenix il riquadro delle modifiche è un blocco colorato nei colori del tuo tema e il registro è una pagina con avatar, badge e parole cambiate in rosso e verde. Phoenix non offre animazioni ai plugin, quindi gli stili sono il più vicini possibile a Vencord.
 </details>
 
 - **L'eliminato resta visibile** – Un'etichetta rossa sui messaggi eliminati e il testo precedente sotto quelli modificati, anche dopo un riavvio.

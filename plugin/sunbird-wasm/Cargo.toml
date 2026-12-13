@@ -1,0 +1,20 @@
+# DMLogger for Discord Phoenix as a Sunbird wasm plugin. Built with Sunbird's plugin-pack:
+#   plugin-pack plugin/sunbird-wasm/dmlogger --out <dir>   (CARGO_TARGET_DIR set, wasm-opt on PATH)
+[workspace]
+members  = ["dmlogger"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+# the SDK of the Sunbird release the plugin is built for
+sunbird-sdk = { git = "https://github.com/sunbird-tools/sunbird", tag = "v0.8.2" }
+
+[profile.release]
+codegen-units = 1
+lto           = true
+opt-level     = "z"
+panic         = "abort"
+strip         = true

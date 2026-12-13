@@ -13,7 +13,7 @@
 
 DMLogger ist ein Vencord-Plugin, das gelöschte und bearbeitete Nachrichten aus deinen DMs behält: im Chat, in einem Panel und in einer Datei auf deinem Computer. Ein kleiner Installer richtet alles ein, und es aktualisiert sich direkt in Discord.
 
-> **🔥 Discord Phoenix** – DMLogger läuft jetzt in Phoenix – Discords neuer, in Rust gebauter App – über Sunbird, einen Plugin-Loader dafür. Installiere Sunbird und starte Discord einmal darüber, dann starte den Installer und wähle Discord Phoenix (Sunbird). Oder lade das Sunbird-Plugin (.zip) und füge dmlogger.js unter Einstellungen → Sunbird → Plugins → + File hinzu. Gelöschte Nachrichten bleiben rot im Chat, bei bearbeiteten steht der alte Text, und Sunbird aktualisiert DMLogger selbst.
+> **🔥 Discord Phoenix** – DMLogger läuft jetzt in Phoenix – Discords neuer, in Rust gebauter App – über Sunbird, einen Plugin-Loader dafür. Installiere Sunbird und starte Discord einmal darüber, dann starte den Installer und wähle Discord Phoenix (Sunbird). Oder lade das Sunbird-Plugin (.zip) und füge dmlogger.wasm unter Einstellungen → Sunbird → Plugins → + File hinzu. Gelöschte Nachrichten bleiben rot im Chat, bei bearbeiteten steht der alte Text, und Sunbird aktualisiert DMLogger selbst.
 >
 > ⚠️ DMLogger nach dem Update von Sunbird auf 0.8.2 aus Phoenix verschwunden? Für das Phoenix einer normalen Discord-Installation legt Sunbird 0.8.2 seine Plugins in einem neuen Ordner ab (Discord\\phoenix\\sunbird) und hat den alten zurückgelassen. Schließe Discord und starte den Installer einmal (1.5.7 oder neuer): Er legt DMLogger in den neuen Ordner und übernimmt dein Log und deine Einstellungen. Andere Sunbird-Plugins und Themes musst du in Sunbird neu hinzufügen.
 >
@@ -32,7 +32,7 @@ DMLogger ist ein Vencord-Plugin, das gelöschte und bearbeitete Nachrichten aus 
 <p align="center"><img src="../img/de/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/de/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-In Phoenix erlaubt Sunbird einem Plugin nur farbigen Text unter einer Nachricht: keine Kästen, Labels oder Animationen. Das Log ist eine Seite mit Knöpfen.
+In Phoenix ist die Bearbeitungsbox ein farbiger Block in den Farben deines Themes, und das Protokoll ist eine Seite mit Avataren, Abzeichen und geänderten Wörtern in Rot und Grün. Phoenix bietet Plugins keine Animationen, daher sind die Stile so nah an Vencord wie möglich.
 </details>
 
 - **Gelöschtes bleibt sichtbar** – Ein rotes Label an gelöschten Nachrichten, der alte Text unter bearbeiteten – auch nach einem Neustart.
