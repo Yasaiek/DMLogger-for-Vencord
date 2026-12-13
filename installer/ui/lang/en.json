@@ -129,5 +129,5 @@
  "site.clientT": "Show in",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "In Phoenix the edit box is a colored block in your theme's colors and the log is a page with avatars, badges and the changed words in red and green. Phoenix has no animations for plugins, so the styles are as close to Vencord as it allows."
+ "site.clientPNote": "In Phoenix edits show as lines under the message in your theme's colors, and the log is a page: your chats with avatars, then each chat's deleted and edited messages with the changed words in red and green. Phoenix has no animations for plugins, so the styles are as close to Vencord as it allows."
 }

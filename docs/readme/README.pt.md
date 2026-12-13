@@ -32,7 +32,7 @@ O DMLogger é um plugin para Vencord que guarda mensagens apagadas e editadas da
 <p align="center"><img src="../img/pt/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/pt/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-No Phoenix a caixa de edição é um bloco colorido nas cores do seu tema e o registro é uma página com avatares, selos e as palavras alteradas em vermelho e verde. O Phoenix não dá animações aos plugins, então os estilos ficam o mais perto possível do Vencord.
+No Phoenix as edições aparecem como linhas sob a mensagem nas cores do seu tema, e o registro é uma página: seus chats com avatares e, em cada um, as mensagens apagadas e editadas com as palavras alteradas em vermelho e verde. O Phoenix não dá animações aos plugins, então os estilos ficam o mais perto possível do Vencord.
 </details>
 
 - **O apagado continua visível** – Uma etiqueta vermelha nas mensagens apagadas e o texto anterior sob as editadas, mesmo depois de reiniciar.

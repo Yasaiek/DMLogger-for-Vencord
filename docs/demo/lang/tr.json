@@ -129,5 +129,5 @@
  "site.clientT": "Göster",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "Phoenix'te düzenleme kutusu temanın renklerinde renkli bir blok, kayıt ise avatarlar, rozetler ve kırmızı/yeşil değişen kelimelerle bir sayfadır. Phoenix eklentilere animasyon vermez; stiller Vencord'a olabildiğince yakındır."
+ "site.clientPNote": "Phoenix'te düzenlemeler mesajın altında temanın renklerinde satırlar olarak görünür; kayıt ise bir sayfadır: avatarlarıyla sohbetlerin, her birinde değişen kelimeleri kırmızı ve yeşil olan silinmiş ve düzenlenmiş mesajlar. Phoenix eklentilere animasyon vermez; stiller Vencord'a olabildiğince yakındır."
 }

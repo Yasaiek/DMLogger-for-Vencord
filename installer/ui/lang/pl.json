@@ -129,5 +129,5 @@
  "site.clientT": "Pokaż w",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "W Phoenixie ramka edycji to kolorowy blok w kolorach motywu, a log to strona z avatarami, plakietkami i zmienionymi słowami na czerwono i zielono. Phoenix nie daje wtyczkom animacji, więc style są najbliżej Vencorda, jak się da."
+ "site.clientPNote": "W Phoenixie edycje to linijki pod wiadomością w kolorach motywu, a log to strona: Twoje czaty z avatarami, a w każdym usunięte i edytowane wiadomości ze zmienionymi słowami na czerwono i zielono. Phoenix nie daje wtyczkom animacji, więc style są najbliżej Vencorda, jak się da."
 }

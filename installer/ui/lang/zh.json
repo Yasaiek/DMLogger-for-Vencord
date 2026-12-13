@@ -129,5 +129,5 @@
  "site.clientT": "显示于",
  "site.clientV": "🎮 Discord（Vencord）",
  "site.clientP": "🔥 Discord Phoenix（Sunbird）",
- "site.clientPNote": "在 Phoenix 中，编辑框是主题颜色的彩色块，日志是带头像、标签、红绿标出改动词的页面。Phoenix 不给插件提供动画，所以样式已尽量接近 Vencord。"
+ "site.clientPNote": "在 Phoenix 中，编辑以主题颜色的几行显示在消息下方；日志是一个页面：带头像的聊天列表，每个聊天里是被删除和编辑的消息，改动的词标红和标绿。Phoenix 不给插件提供动画，所以样式已尽量接近 Vencord。"
 }

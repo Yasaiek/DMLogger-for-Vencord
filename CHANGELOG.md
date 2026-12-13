@@ -2,6 +2,10 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.6.1
+
+- Discord Phoenix: Phoenix can't draw colored code blocks, so the edit box under a message is now lines in your theme's colors (BEFORE in the removed color, AFTER in the added one, the changed words boxed). The log opens on the list of your chats with avatars; a chat opens its deleted and edited messages with the All / Deleted / Edited filter. Right-click a server → DMLogger → Log this server, as in Vencord. The log, settings and preview speak all 12 languages. Server names show instead of their IDs.
+
 ## 1.6.0
 
 - Discord Phoenix: DMLogger is rebuilt as a Sunbird wasm plugin. The log is now a real page with avatars, colored DELETED / EDITED badges, the removed words in red and the added ones in green, the chats with their pictures, filters and search. Under an edited message, the Vencord edit box: "Edit n · date", BEFORE and AFTER with the changed words marked, in your theme's colors. A new button icon, the one from Vencord. Your log and settings stay; Sunbird updates the plugin by itself.

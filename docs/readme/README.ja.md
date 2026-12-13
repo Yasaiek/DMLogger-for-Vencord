@@ -32,7 +32,7 @@ DMLogger は DM の削除・編集されたメッセージを残す Vencord プ�
 <p align="center"><img src="../img/ja/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/ja/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-Phoenix では編集ボックスはテーマの色の色付きブロック、ログはアバター・バッジ・赤と緑の変更語があるページです。Phoenix はプラグインにアニメーションを提供しないため、見た目はできる限り Vencord に近づけています。
+Phoenix では編集はメッセージの下にテーマの色の行で表示され、ログはページです：アバター付きのチャット一覧、各チャットに削除・編集されたメッセージ（変更語は赤と緑）。Phoenix はプラグインにアニメーションを提供しないため、見た目はできる限り Vencord に近づけています。
 </details>
 
 - **削除されても見える** – 削除メッセージに赤いラベル、編集メッセージの下に前の文章。再起動後も残ります。

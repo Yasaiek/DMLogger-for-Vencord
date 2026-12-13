@@ -10,8 +10,8 @@
   ?lang=xx           language
   ?scene=chat|panel  what to show (default: both, animated)
   ?static=1          the finished state, no animation (used for the screenshots in the README)
-  ?client=phoenix    how the Phoenix plugin (plugin/sunbird-wasm) draws the same: under a message a line of text or an
-                     ```ansi block in Phoenix's palette (no animations), and the log as a Phoenix page with avatars
+  ?client=phoenix    how the Phoenix plugin (plugin/sunbird-wasm) draws the same: lines under a message, each in one of
+                     the theme's colors (no boxes or animations), and the log as a Phoenix page: the chats, then one chat
 -->
 <style>
 :root { --bg: #313338; --bg2: #2b2d31; --bg3: #1e1f22; --input: #383a40; --text: #dbdee1; --head: #f2f3f5; --muted: #949ba4; --link: #00a8fc; --warn: #f0b232; --danger: #f23f43; --pos: #23a55a; }
@@ -72,8 +72,13 @@ body { font: 16px/1.375 "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-seri
 .av32 { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex-shrink: 0; }
 /* ---- Discord Phoenix (Sunbird): what plugin/sunbird-wasm draws ---- */
 .px-acc { margin-top: 2px; font-size: 15px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
-.px-ansi { margin-top: 4px; max-width: 720px; padding: 7px 9px; background: #2b2d31; border: 1px solid #1e1f22; border-radius: 4px; font: 13.5px/1.45 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; color: #dbdee1; }
-.px-ansi u { font-weight: 700; }
+.px-acc code { font: 13px Consolas, "Cascadia Mono", monospace; background: #2b2d31; border: 1px solid #1e1f22; border-radius: 4px; padding: 0 3px; color: #dbdee1; }
+.px-row { display: flex; align-items: center; gap: 12px; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+.px-row:hover { background: rgba(78,80,88,.3); }
+.px-row .av { width: 32px; height: 32px; font-size: 13px; }
+.px-row b { color: var(--head); font-weight: 500; }
+.px-back { width: max-content; font: inherit; font-size: 14px; color: #dbdee1; background: #4e5058; border: 0; border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.px-ch { display: flex; align-items: center; gap: 12px; color: var(--head); font-size: 18px; font-weight: 600; }
 .px-page { position: absolute; inset: 0; z-index: 6; background: var(--bg); display: none; flex-direction: column; }
 .px-page.on { display: flex; }
 .px-ph { height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid rgba(0,0,0,.28); color: var(--head); font-weight: 600; }
@@ -176,8 +181,7 @@ async function type(el, text) {
 // how DMLogger draws edits/deletions: the same classes as the plugin (demo/theme.css comes from its THEME_CSS)
 const LOOK = { theme: q.get("theme") || "discord", edit: q.get("edit") || "below", del: q.get("del") || "badge", anim: q.get("anim") || "subtle" };
 const lookCls = () => `dml-t-${LOOK.theme} dml-an-${LOOK.anim}`;
-// Discord Phoenix: the plugin's theme colors (THEMES in plugin/sunbird-wasm/dmlogger/src/lib.rs) and the ANSI
-// colors its edit box uses (ansi() there), in Phoenix's own ANSI palette
+// Discord Phoenix: the plugin's theme colors (THEMES in plugin/sunbird-wasm/dmlogger/src/lib.rs)
 const PX = q.get("client") === "phoenix";
 const PXC = {
   discord: { del: "#f23f43", ed: "#f0b232", ins: "#23a55a", label: "#949ba4", a: [33, 31, 32, 30] },
@@ -187,7 +191,6 @@ const PXC = {
   vapor: { del: "#ff71ce", ed: "#01cdfe", ins: "#05ffa1", label: "#b967ff", a: [36, 35, 32, 34] },
   minimal: { del: "#949ba4", ed: "#949ba4", ins: "#dbdee1", label: "#949ba4", a: [37, 30, 37, 30] },
 };
-const ANSI = { 30: "#8e9297", 31: "#ec6361", 32: "#45a366", 33: "#ce8100", 34: "#4591ec", 35: "#f549c9", 36: "#049faa", 37: "#dbdee1" };
 const pxc = () => PXC[LOOK.theme] || PXC.discord, FADED = "#6d6f78";
 // the log page's texts: the Phoenix plugin speaks Polish or English there
 const PXT = {
@@ -195,25 +198,24 @@ const PXT = {
   en: { title: "DMLogger – log", head: "{n} entries · log on disk: sunbird\\storage\\dmlogger.json", search: "Search the log", all: "All {n}", del: "Deleted {n}", ed: "Edited {n}", allChats: "All chats", group: "Group", tagDel: "DELETED", tagEd: "EDITED", inChat: "in: {x}", clear: "Clear log" },
 };
 const px = (k, v = {}) => (PXT[lang] || PXT.en)[k].replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
-// an edit as the plugin draws it under the message (edit_box() in lib.rs): an ```ansi block
+// an edit as the plugin draws it under the message (lines() in lib.rs): one line per decorator, each in one
+// theme color: the header, "EDIT 1 · date", BEFORE with the removed words boxed, AFTER with the added ones boxed
 function pxHist(el, before, after) {
   const [b1, b2] = mm("m2").split("{t}"), c = pxc(), head = esc(t("ed1"));
-  el.querySelector(".px-acc")?.remove();
+  el.querySelectorAll(".px-acc").forEach(x => x.remove());
   const w = document.createElement("div"); w.className = "px-acc";
   const tx = el.querySelector(".tx");
-  if (LOOK.edit === "compact") w.innerHTML = `<span style="color:${c.ed}">${head}</span>`;
-  else if (LOOK.edit === "minimal") w.innerHTML = `<span style="color:${c.label}">${esc(b1 + before + b2)}</span>`;
+  const ln = (color, html) => `<div style="color:${color}">${html}</div>`;
+  if (LOOK.edit === "compact") w.innerHTML = ln(c.ed, `<b>${head}</b>`);
+  else if (LOOK.edit === "minimal") w.innerHTML = ln(c.ed, `<b>${head}</b>`) + ln(c.label, esc(b1 + before + b2));
   else if (LOOK.edit === "inline") {
     // the message itself shows the change: the old words struck through, the new ones bold
     tx.innerHTML = `${esc(b1)}<s>${before}</s> <b>${after}</b>${esc(b2)}<span class="edl">${esc(mm("ed"))}</span>`;
-    w.innerHTML = `<span style="color:${c.ed}">${head}</span>`;
+    w.innerHTML = ln(c.ed, `<b>${head}</b>`);
   } else {
-    const [h, d, i, l] = c.a.map(n => ANSI[n]);
-    const bw = t("before").toUpperCase(), aw = t("after").toUpperCase(), wd = Math.max(bw.length, aw.length);
-    const pad = s => s + " ".repeat(wd - s.length);
-    w.innerHTML = `<div class="px-ansi"><b style="color:${h}">${head}</b>\n<span style="color:${l}">${esc(t("editN", { n: 1 }).toUpperCase())} · ${esc(short(day(21, 16)))}</span>\n`
-      + `<span style="color:${l}">${esc(pad(bw))}</span> ${esc(b1)}<u style="color:${d}">${before}</u>${esc(b2)}\n`
-      + `<span style="color:${l}">${esc(pad(aw))}</span> ${esc(b1)}<u style="color:${i}">${after}</u>${esc(b2)}</div>`;
+    w.innerHTML = ln(c.ed, `<b>${head}</b>`) + ln(c.label, `${esc(t("editN", { n: 1 }).toUpperCase())} · ${esc(short(day(21, 16)))}`)
+      + ln(c.del, `<b>${esc(t("before").toUpperCase())}</b> ${esc(b1)}<code>${before}</code>${esc(b2)}`)
+      + ln(c.ins, `<b>${esc(t("after").toUpperCase())}</b> ${esc(b1)}<code>${after}</code>${esc(b2)}`);
   }
   el.querySelector(".body").appendChild(w);
 }
@@ -227,27 +229,41 @@ function pxDeleted(el) {
   w.innerHTML = `<span style="color:${line}">${esc(t("del"))}</span>`;
   el.querySelector(".body").appendChild(w);
 }
-// the log as the plugin shows it (page.rs): a Phoenix page with a search box, filters, the chats with their
-// pictures and the entries with avatars, colored badges and the removed / added words in red and green
+// the log as the plugin shows it (page.rs): the chats with their pictures and counts; a press opens one, with
+// the All / Deleted / Edited filter and its entries: avatars, colored badges, removed / added words in red and green
+let pxChat = "";
 function pxPage(open) {
   $("#pxpage").classList.toggle("on", open);
-  if (!open) return;
+  if (!open) { pxChat = ""; return; }
   const [b1, b2] = mm("m2").split("{t}"), c = pxc();
   $("#pxTitle").textContent = px("title");
   const av = (l, color) => `<div class="av" style="background:${color}">${l}</div>`;
-  const chip = (l, color, text, on) => `<div class="px-chip">${l ? av(l, color) : ""}<span class="${on ? "on" : ""}">${esc(text)}</span></div>`;
   const dl = t("bDel").toLowerCase(), el = t("bEd").toLowerCase();
-  const entry = (l, color, who, del, time, where, body) => `<div class="px-e">${av(l, color)}<div><div class="px-eh"><b>${esc(who)}</b><span class="px-badge" style="background:${del ? c.del : c.ed}">${esc(del ? px("tagDel") : px("tagEd"))}</span><span class="px-mut">${time}</span><span class="px-mut">${esc(px("inChat", { x: where }))}</span></div>${body}</div></div>`;
+  const cnt = (d, e) => [d ? `${dl} ${d}` : "", e ? `${el} ${e}` : ""].filter(Boolean).join(" · ");
+  const CH = [["sam", "S", "#e67e22", "sam", 1, 1], ["grp", "M", "#eb459e", px("group") + ": maya", 1, 0], ["srv", "GH", "#5865f2", "Gaming Hub", 0, 1]];
+  const top = `<div class="px-mut">${esc(px("head", { n: 4 }))}</div><div class="px-search">${esc(px("search"))}</div>`;
+  if (!pxChat) {
+    $("#pxBody").innerHTML = top + `<div class="px-row" data-ch="*"><div class="av" style="background:#5865f2">✱</div><b>${esc(px("allChats"))}</b><span class="px-mut">${esc(cnt(2, 2))}</span></div>`
+      + CH.map(([k, l, col, n, d, e]) => `<div class="px-row" data-ch="${k}">${av(l, col)}<b>${esc(n)}</b><span class="px-mut">${esc(cnt(d, e))}</span></div>`).join("")
+      + `<div class="px-btns"><button class="danger">${esc(px("clear"))}</button></div>`;
+    document.querySelectorAll("#pxBody [data-ch]").forEach(r => r.onclick = () => { pxChat = r.dataset.ch; pxPage(true); });
+    return;
+  }
+  const entry = (l, color, who, del, time, where, body) => `<div class="px-e">${av(l, color)}<div><div class="px-eh"><b>${esc(who)}</b><span class="px-badge" style="background:${del ? c.del : c.ed}">${esc(del ? px("tagDel") : px("tagEd"))}</span><span class="px-mut">${time}</span>${pxChat === "*" ? `<span class="px-mut">${esc(px("inChat", { x: where }))}</span>` : ""}</div>${body}</div></div>`;
   const ln = (sign, color, parts) => `<div class="px-ln"><span style="color:${color}">${sign}</span>${parts.map(([x, on]) => `<span style="color:${on ? color : "inherit"}">${esc(x)}</span>`).join("")}</div>`;
+  const E = [
+    ["sam", entry("S", "#e67e22", "sam", true, "21:18", "sam", `<div>${esc(mm("m3"))}</div>`), true],
+    ["sam", entry("S", "#e67e22", "sam", false, "21:16", "sam", ln("−", c.del, [[b1], ["8", 1], [b2]]) + ln("+", c.ins, [[b1], ["9", 1], [b2]])), false],
+    ["grp", entry("M", "#eb459e", "maya", true, "20:41", px("group") + ": maya", "<div>😂😂😂</div>"), true],
+    ["srv", entry("M", "#eb459e", "maya", false, "19:02", "Gaming Hub", ln("−", c.del, [["gg"], ["ez", 1]]) + ln("+", c.ins, [["gg"], ["wp", 1]])), false],
+  ].filter(x => pxChat === "*" || x[0] === pxChat);
+  const ch = CH.find(x => x[0] === pxChat), d = E.filter(x => x[2]).length;
   const dayStr = day(0, 0).toLocaleDateString(dateTag(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  $("#pxBody").innerHTML = `<div class="px-mut">${esc(px("head", { n: 4 }))}</div><div class="px-search">${esc(px("search"))}</div>`
-    + `<div class="px-seg"><span class="on">${esc(px("all", { n: 4 }))}</span><span>${esc(px("del", { n: 2 }))}</span><span>${esc(px("ed", { n: 2 }))}</span></div>`
-    + `<div class="px-chips">${chip("", "", px("allChats"), true)}${chip("S", "#e67e22", `sam · ${dl} 1 · ${el} 1`)}${chip("M", "#eb459e", `${px("group")}: maya · ${dl} 1`)}${chip("GH", "#5865f2", `Gaming Hub · ${el} 1`)}</div><div class="px-hr"></div>`
-    + `<div class="px-day">${esc(dayStr)}</div>`
-    + entry("S", "#e67e22", "sam", true, "21:18", "sam", `<div>${esc(mm("m3"))}</div>`)
-    + entry("S", "#e67e22", "sam", false, "21:16", "sam", ln("−", c.del, [[b1], ["8", 1], [b2]]) + ln("+", c.ins, [[b1], ["9", 1], [b2]]))
-    + entry("M", "#eb459e", "maya", true, "20:41", px("group") + ": maya", "<div>😂😂😂</div>")
-    + `<div class="px-btns"><button class="danger">${esc(px("clear"))}</button></div>`;
+  $("#pxBody").innerHTML = top + `<button class="px-back" id="pxAll">← ${esc(px("allChats"))}</button>`
+    + (ch ? `<div class="px-ch">${av(ch[1], ch[2])}${esc(ch[3])}</div>` : "")
+    + `<div class="px-seg"><span class="on">${esc(px("all", { n: E.length }))}</span><span>${esc(px("del", { n: d }))}</span><span>${esc(px("ed", { n: E.length - d }))}</span></div>`
+    + `<div class="px-day">${esc(dayStr)}</div>` + E.map(x => x[1]).join("");
+  $("#pxAll").onclick = () => { pxChat = ""; pxPage(true); };
 }
 function hist(el, before, after, at, full, open) {
   if (PX) return pxHist(el, before, after);

@@ -64,6 +64,7 @@ use sunbird::plugin::{
       intercept,
       set_content,
    },
+   storage,
    settings::{
       self,
       Choice as SettingChoice,
@@ -84,6 +85,10 @@ use sunbird::plugin::{
    },
    ui::{
       self,
+      Action,
+      Choice,
+      MenuTarget,
+      MessageAction,
       Button,
       ButtonStyle,
       Component,
@@ -122,12 +127,11 @@ use crate::{
       iso,
       js,
       label,
-      plain,
       short,
    },
 };
 
-pub const VERSION: &str = "1.6.0";
+pub const VERSION: &str = "1.6.1";
 const CACHE_MAX: usize = 20_000;
 
 // tags: fixed ones below 100, the log page's own from 1000 (page.rs)
@@ -138,11 +142,12 @@ const T_BULK: u32 = 4;
 const T_READY: u32 = 5;
 const T_CHANNEL: u32 = 6;
 const T_HISTORY: u32 = 7;
-const T_LINE: u32 = 8;
+const T_LINE: u32 = 100; // to T_LINE + LINES
 const T_BUTTON: u32 = 9;
 const T_COMMAND: u32 = 10;
 const T_DELETED: u32 = 11;
 const T_SEEN: u32 = 12;
+const T_MENU: u32 = 13;
 
 const EYE: &str = r#"<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M12 5c5.5 0 9.3 4.4 10.6 6.4a1.1 1.1 0 0 1 0 1.2C21.3 14.6 17.5 19 12 19S2.7 14.6 1.4 12.6a1.1 1.1 0 0 1 0-1.2C2.7 9.4 6.5 5 12 5Zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 2.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Z"/></svg>"#;
 
@@ -169,10 +174,9 @@ const THEMES: [(&str, &str, Theme); 6] = [
 ];
 pub const FADED: u32 = 0xff6d_6f78;
 
-/// The settings page in the account's language (Polish or English): every option says what it changes.
+/// The settings page in the account's language: every option says what it changes.
 fn define_settings(lang: &str) {
-   let pl = lang == "pl";
-   let tr = |p: &'static str, e: &'static str| if pl { p } else { e };
+   let w = text::words(lang);
    let select = |options: &[(&str, &str)], default: &str| {
       SettingKind::Select(Select {
          options: options
@@ -190,105 +194,46 @@ fn define_settings(lang: &str) {
       kind,
    };
    let themes = [
-      ("discord", tr("Discord – czerwony i żółty", "Discord – red and yellow")),
-      ("cyber", tr("Cyber – neonowy róż i błękit", "Cyber – neon pink and cyan")),
-      ("anime", tr("Anime UwU – róż i fiolet", "Anime UwU – pink and violet")),
-      ("terminal", tr("Terminal – zielony jak w konsoli", "Terminal – console green")),
-      ("vapor", tr("Vaporwave – róż i turkus", "Vaporwave – pink and teal")),
-      ("minimal", tr("Minimal – szary, bez kolorów", "Minimal – grey, no colors")),
+      ("discord", w.th_discord),
+      ("cyber", w.th_cyber),
+      ("anime", w.th_anime),
+      ("terminal", w.th_terminal),
+      ("vapor", w.th_vapor),
+      ("minimal", w.th_minimal),
    ];
-   let deleted = [
-      ("badge", tr("Napis „usunięto” pod wiadomością", "A \"deleted\" line under the message")),
-      ("tint", tr("Cała wiadomość w kolorze motywu + napis", "The whole message in the theme's color + the line")),
-      ("strike", tr("Tekst przekreślony + napis", "Text struck through + the line")),
-      ("faded", tr("Wiadomość przygaszona (szara) + napis", "Message faded (grey) + the line")),
-   ];
-   let edits = [
-      ("below", tr("Ramka PRZED / PO pod wiadomością (jak w Vencordzie)", "BEFORE / AFTER box under the message (like Vencord)")),
-      ("inline", tr("Zmiany zaznaczone w samej wiadomości", "Changes marked in the message itself")),
-      ("compact", tr("Tylko napis „Edytowano” – szczegóły w logu", "Just \"Edited\" – the details are in the log")),
-      ("minimal", tr("Tylko poprzednia treść, na szaro", "Just the previous text, in grey")),
-   ];
+   let deleted = [("badge", w.dl_badge), ("tint", w.dl_tint), ("strike", w.dl_strike), ("faded", w.dl_faded)];
+   let edits = [("below", w.lyp_below), ("inline", w.lyp_inline), ("compact", w.lyp_compact), ("minimal", w.lyp_minimal)];
    settings::define(&[
-      spec(
-         "openLog",
-         tr("Otwórz log", "Open the log"),
-         tr(
-            "Wszystkie usunięte i edytowane wiadomości: z avatarami, filtrami i wyszukiwarką. To samo otwiera przycisk przy polu wiadomości i /dmlog.",
-            "Every deleted and edited message, with avatars, filters and search. The button by the message box and /dmlog open it too.",
-         ),
-         SettingKind::Button(Some(Icon::Svg(ICON.to_owned()))),
-      ),
-      spec(
-         "preview",
-         tr("Podgląd wyglądu", "Preview the look"),
-         tr(
-            "Pokazuje, jak wyglądają usunięte i edytowane wiadomości przy ustawieniach poniżej. Zmieniaj je – podgląd odświeża się sam.",
-            "Shows how deleted and edited messages look with the settings below. Change them – the preview follows.",
-         ),
-         SettingKind::Button(Some(Icon::Svg(EYE.to_owned()))),
-      ),
-      spec(
-         "theme",
-         tr("Motyw (kolory)", "Theme (colors)"),
-         tr(
-            "Kolory DMLoggera pod wiadomościami i w logu: usunięte, edycje, usunięte i dodane słowa.",
-            "DMLogger's colors under messages and in the log: deleted, edits, removed and added words.",
-         ),
-         select(&themes, "discord"),
-      ),
-      spec(
-         "editLayout",
-         tr("Edytowane wiadomości", "Edited messages"),
-         tr("Co widać przy wiadomości, którą ktoś zmienił.", "What shows at a message someone changed."),
-         select(&edits, "below"),
-      ),
-      spec(
-         "deletedLayout",
-         tr("Usunięte wiadomości", "Deleted messages"),
-         tr(
-            "Jak wygląda wiadomość, którą ktoś usunął (zostaje na czacie, jeśli opcja niżej jest włączona).",
-            "How a message someone deleted looks (it stays in the chat when the option below is on).",
-         ),
-         select(&deleted, "badge"),
-      ),
-      spec(
-         "keep",
-         tr("Zostawiaj usunięte wiadomości na czacie", "Keep deleted messages in the chat"),
-         tr(
-            "Usunięta wiadomość nie znika – zostaje z napisem, także po restarcie Discorda. Wyłączone: znika jak zwykle, ale i tak trafia do logu.",
-            "A deleted message does not disappear – it stays, marked, also after Discord restarts. Off: it goes as usual but still lands in the log.",
-         ),
-         switch(true),
-      ),
-      spec(
-         "toast",
-         tr("Powiadomienie przy usunięciu i edycji", "Notice on delete and edit"),
-         tr("Baner z avatarem osoby, gdy ktoś usunie albo zmieni wiadomość.", "A banner with the person's avatar when someone deletes or changes a message."),
-         switch(true),
-      ),
-      spec(
-         "self",
-         tr("Loguj też moje wiadomości", "Log my own messages too"),
-         tr("Zapisuj także to, co sam usuniesz albo zmienisz.", "Also keep what you delete or change yourself."),
-         switch(true),
-      ),
-      spec(
-         "groups",
-         tr("Loguj czaty grupowe", "Log group chats"),
-         tr("Zwykłe DM-y są logowane zawsze; to dokłada czaty grupowe.", "Regular DMs are always logged; this adds group chats."),
-         switch(false),
-      ),
-      spec(
-         "guildIds",
-         tr("Serwery do logowania", "Servers to log"),
-         tr(
-            "ID serwerów po przecinku (prawy klik na serwer → Kopiuj ID serwera). Puste = żadnych serwerów, tylko DM-y.",
-            "Server IDs, comma-separated (right-click a server → Copy Server ID). Empty = no servers, DMs only.",
-         ),
-         SettingKind::Text(String::new()),
-      ),
+      spec("openLog", w.s_open, w.s_open_d, SettingKind::Button(Some(Icon::Svg(ICON.to_owned())))),
+      spec("preview", w.s_prev, w.s_prev_d, SettingKind::Button(Some(Icon::Svg(EYE.to_owned())))),
+      spec("theme", w.s_theme, w.s_theme_d, select(&themes, "discord")),
+      spec("editLayout", w.s_edit, w.s_edit_d, select(&edits, "below")),
+      spec("deletedLayout", w.s_del, w.s_del_d, select(&deleted, "badge")),
+      spec("keep", w.s_keep, w.s_keep_d, switch(true)),
+      spec("toast", w.s_toast, w.s_toast_d, switch(true)),
+      spec("self", w.s_self, w.s_self_d, switch(true)),
+      spec("groups", w.s_groups, w.s_groups_d, switch(false)),
+      spec("guildIds", w.s_guilds, w.s_guilds_d, SettingKind::Text(String::new())),
    ]);
+}
+
+/// Whether a server is in the settings' list of servers to log.
+fn in_settings(guild: &str) -> bool {
+   opt_text("guildIds", "").split([',', ';', ' ', '\n']).any(|id| id.trim() == guild)
+}
+
+/// A server's name from Phoenix's cache, for the notice after its menu row.
+async fn guild_name(id: u64) -> String {
+   let rows = sql(
+      "SELECT coalesce(json_extract(CAST(v AS TEXT), '$.name'), json_extract(CAST(v AS TEXT), '$.properties.name')) FROM guilds WHERE k = ?"
+         .to_owned(),
+      vec![format!("{id:020}")],
+   )
+   .await;
+   match rows.ok().and_then(|r| r.rows.into_iter().next()).and_then(|r| r.into_iter().next()) {
+      Some(Cell::Text(name)) => name,
+      _ => id.to_string(),
+   }
 }
 
 pub fn opt_text(key: &str, default: &str) -> String {
@@ -336,6 +281,8 @@ pub struct App {
    markup:      bool,
    /// Messages drawn on screen that were read from Phoenix, so each is read once.
    asked:       HashSet<u64>,
+   /// Servers logged from their right-click menu (the settings' list counts too).
+   guilds:      Vec<String>,
 }
 
 thread_local! {
@@ -347,9 +294,10 @@ thread_local! {
 struct Held {
    _subs:       Vec<Subscription>,
    _intercept:  Option<Interceptor>,
-   line:        Option<Decorator>,
+   lines:       Vec<Decorator>,
    _button:     Option<(Node, Mounted)>,
    _command:    Option<Command>,
+   _menu:       Option<Action>,
 }
 
 pub fn with<R>(f: impl FnOnce(&mut App) -> R) -> Option<R> {
@@ -358,7 +306,7 @@ pub fn with<R>(f: impl FnOnce(&mut App) -> R) -> Option<R> {
 
 fn redraw(id: Option<u64>) {
    HELD.with_borrow(|held| {
-      if let Some(line) = &held.line {
+      for line in &held.lines {
          line.invalidate(id);
       }
    });
@@ -406,6 +354,10 @@ impl App {
          pending: HashMap::new(),
          markup: true,
          asked: HashSet::new(),
+         guilds: storage::get("guilds")
+            .and_then(|g| Value::parse(&g))
+            .map(|g| g.items().iter().filter_map(Value::text).collect())
+            .unwrap_or_default(),
       }
    }
 
@@ -451,7 +403,7 @@ impl App {
       }
       if let Some(guild) = guild {
          let guild = guild.to_string();
-         return opt_text("guildIds", "").split([',', ';', ' ', '\n']).any(|id| id.trim() == guild);
+         return self.guilds.contains(&guild) || in_settings(&guild);
       }
       if channel.and_then(|ch| self.ch_type.get(&ch)) == Some(&3) {
          return opt_bool("groups", false);
@@ -469,31 +421,35 @@ fn notify(title: &str, who: &str, ai: u64, av: Option<&str>, body: &str) {
    ui::notify_picture(&title, Some(&short(body, 160)), false, &avatar_url(&ai.to_string(), av), PictureShape::Circle);
 }
 
-// ---- the line under a message ----
+// ---- the lines under a message ----
+//
+// Each line is its own decorator, so each has its own color: Phoenix draws a decoration in one color (markdown in
+// it keeps Discord's own look), and has no ANSI colors or boxes for plugins.
 
-/// The six themes as ANSI colors (Phoenix draws ```ansi blocks in its own palette): header, removed, added,
-/// labels. 30 grey, 31 red, 32 green, 33 yellow, 34 blue, 35 pink, 36 cyan, 37 white.
-fn ansi() -> [&'static str; 4] {
-   match opt_text("theme", "discord").as_str() {
-      "cyber" => ["36", "35", "32", "34"],
-      "anime" => ["35", "31", "32", "35"],
-      "terminal" => ["32", "31", "32", "32"],
-      "vapor" => ["36", "35", "32", "34"],
-      "minimal" => ["37", "30", "37", "30"],
-      _ => ["33", "31", "32", "30"],
+/// Lines under one message at most: the header, then three per edit for the last three edits.
+const LINES: u32 = 10;
+
+/// A word for inline code: backticks would end it.
+fn code(s: &str) -> String {
+   format!("`{}`", s.replace('`', "ˋ"))
+}
+
+/// Text that is shown as it is in Discord markup.
+fn literal(s: &str) -> String {
+   let mut out = String::with_capacity(s.len());
+   for c in s.chars() {
+      if matches!(c, '*' | '_' | '~' | '`' | '|' | '>' | '#' | '[' | ']' | '\\') {
+         out.push('\\');
+      }
+      out.push(if c == '\n' { ' ' } else { c });
    }
+   out
 }
 
-/// Text that can sit on one line of a code block.
-fn in_block(s: &str) -> String {
-   s.replace('\u{1b}', "").replace("```", "`\u{200b}``").replace("\r", "").replace('\n', " ↵ ")
-}
-
-/// The Vencord plugin's edit box, as an ANSI block: the header, then per edit (the last three) "Edit n · date"
-/// and the text before with the removed words marked, over the text after with the added ones marked.
-fn edit_box(app: &App, key: &str, head: &str, older: &[String], current: Option<&str>) -> String {
+/// The Vencord plugin's edit box as lines: per edit (the last three) "EDIT n · date", the text before with the
+/// removed words boxed, in the removed color, and the text after with the added ones boxed, in the added color.
+fn edit_lines(app: &App, key: &str, older: &[String], current: Option<&str>, t: Theme, out: &mut Vec<(String, u32)>) {
    const SHOWN: usize = 3;
-   let [c_head, c_del, c_ins, c_label] = ansi();
    let [edit_n, latest, before, after] = text::edit_words(app.lang);
    // each edit as (when, before, after): from the log, else from the line's own older texts
    let mut edits: Vec<(Option<u64>, String, String)> = app
@@ -507,21 +463,10 @@ fn edit_box(app: &App, key: &str, head: &str, older: &[String], current: Option<
       edits = older
          .iter()
          .enumerate()
-         .map(|(i, old)| {
-            let next = older.get(i + 1).map(String::as_str).or(current).unwrap_or("");
-            (None, old.clone(), next.to_owned())
-         })
+         .map(|(i, old)| (None, old.clone(), older.get(i + 1).map(String::as_str).or(current).unwrap_or("").to_owned()))
          .collect();
    }
-   let esc = |code: &str| format!("\u{1b}[{code}m");
-   let reset = esc("0");
-   let width = before.chars().count().max(after.chars().count());
-   let pad = |w: &str| format!("{}{}", w.to_uppercase(), " ".repeat(width - w.chars().count()));
-   let mut out = format!("```ansi\n{}{}{reset}\n", esc(&format!("1;{c_head}")), in_block(head));
    let total = edits.len();
-   if total > SHOWN {
-      out.push_str(&format!("{}… +{}{reset}\n", esc(c_label), total - SHOWN));
-   }
    for (i, (at, old, now)) in edits.iter().enumerate().skip(total.saturating_sub(SHOWN)) {
       let mut meta = fill(edit_n, "n", &(i + 1).to_string()).to_uppercase();
       if total > 1 && i + 1 == total {
@@ -531,81 +476,84 @@ fn edit_box(app: &App, key: &str, head: &str, older: &[String], current: Option<
          let local = text::Local(*at as i64 + i64::from(host::local_offset(*at).unwrap_or(0)) * 1000);
          meta.push_str(&format!(" · {}", local.short()));
       }
-      out.push_str(&format!("{}{meta}{reset}\n", esc(c_label)));
-      let mark = |side: Op, color: &str| -> String {
+      out.push((meta, t.label));
+      let side = |keep: Op| -> String {
          match diff(old, now) {
             Some(ops) => ops
                .iter()
-               .filter(|(op, _)| *op == Op::Same || *op == side)
-               .map(|(op, t)| {
-                  let t = in_block(t);
-                  if *op == Op::Same || t.trim().is_empty() {
-                     return t;
+               .filter(|(op, _)| *op == Op::Same || *op == keep)
+               .map(|(op, w)| {
+                  if *op == Op::Same || w.trim().is_empty() || !app.markup {
+                     return if app.markup { literal(w) } else { w.replace('\n', " ") };
                   }
-                  let lead = &t[..t.len() - t.trim_start().len()];
-                  let trail = &t[t.trim_end().len()..];
-                  format!("{lead}{}{}{reset}{trail}", esc(&format!("1;4;{color}")), t.trim())
+                  let lead = &w[..w.len() - w.trim_start().len()];
+                  let trail = &w[w.trim_end().len()..];
+                  format!("{lead}{}{trail}", code(w.trim()))
                })
                .collect(),
-            None => format!("{}{}{reset}", esc(color), in_block(if side == Op::Del { old } else { now })),
+            None => if app.markup { literal(if keep == Op::Del { old } else { now }) } else { (if keep == Op::Del { old } else { now }).clone() },
          }
       };
-      out.push_str(&format!("{}{}{reset} {}\n", esc(c_label), pad(before), mark(Op::Del, c_del)));
-      out.push_str(&format!("{}{}{reset} {}\n", esc(c_label), pad(after), mark(Op::Add, c_ins)));
+      let tag = |w: &str| if app.markup { format!("**{}**", w.to_uppercase()) } else { w.to_uppercase() };
+      out.push((format!("{} {}", tag(before), side(Op::Del)), t.del));
+      out.push((format!("{} {}", tag(after), side(Op::Add)), t.ins));
    }
-   out.push_str("```");
-   out
 }
 
-fn line(id: u64) -> Option<Rendered> {
+/// What goes under message `id`, line by line: (text, color), and the tint for the message itself.
+fn lines(app: &mut App, id: u64) -> (Vec<(String, u32)>, Option<u32>) {
+   let t = theme();
+   let key = id.to_string();
+   if app.store.is_deleted(&key) {
+      let text = label(app.lang, 0, 0);
+      let (color, tint) = match opt_text("deletedLayout", "badge").as_str() {
+         "tint" => (t.del, Some(t.del)),
+         "faded" => (FADED, Some(FADED)),
+         "strike" => (t.del, Some(FADED)),
+         _ => (t.del, None),
+      };
+      return (vec![(text, color)], tint);
+   }
+   let Some(mark) = app.store.marks.get(&key).filter(|m| !m.e.is_empty()) else {
+      return (Vec::new(), None);
+   };
+   let n = mark.e.len();
+   let head = if n == 1 { label(app.lang, 1, 1) } else { label(app.lang, 2, n) };
+   let bold = |h: &str| if app.markup { format!("**{}**", literal(h)) } else { h.to_owned() };
+   let last = mark.e[n - 1].clone();
+   let older = mark.e.clone();
+   let current = app.cache.get(&id).map(|c| (c.c.clone(), Some(c.ai) == app.me));
+   let mut out = vec![(bold(&head), t.ed)];
+   match opt_text("editLayout", "below").as_str() {
+      "compact" => {},
+      "minimal" => out.push((if app.markup { literal(&short(&last, 400)) } else { short(&last, 400) }, t.label)),
+      // someone else's message shows the changes in its own text; one's own gets the box
+      "inline" => {
+         if let Some((c, true)) = &current {
+            edit_lines(app, &key, &older, Some(c), t, &mut out);
+         }
+      },
+      _ => edit_lines(app, &key, &older, current.as_ref().map(|(c, _)| c.as_str()), t, &mut out),
+   }
+   (out, None)
+}
+
+fn line(tag: u32, id: u64) -> Option<Rendered> {
+   let i = (tag - T_LINE) as usize;
    with(|app| {
       // every message drawn: its text is known if it is edited or deleted later
-      if !app.cache.contains_key(&id) && app.asked.insert(id) {
+      if i == 0 && !app.cache.contains_key(&id) && app.asked.insert(id) {
          if app.asked.len() > 50_000 {
             app.asked.clear();
          }
          host::defer(T_SEEN, id);
       }
-      let t = theme();
-      let key = id.to_string();
-      let piece = |text: String, color: u32| Piece { text, color: Some(color), icons: Vec::new() };
-      if app.store.is_deleted(&key) {
-         let text = label(app.lang, 0, 0);
-         let (color, tint) = match opt_text("deletedLayout", "badge").as_str() {
-            "tint" => (t.del, Some(t.del)),
-            "faded" => (FADED, Some(FADED)),
-            "strike" => (t.del, Some(FADED)),
-            _ => (t.del, None),
-         };
-         return Some(Rendered { pieces: vec![piece(text, color)], tint });
-      }
-      let mark = app.store.marks.get(&key)?;
-      if mark.e.is_empty() {
-         return None;
-      }
-      let n = mark.e.len();
-      let head = if n == 1 { label(app.lang, 1, 1) } else { label(app.lang, 2, n) };
-      let last = &mark.e[n - 1];
-      let cached = app.cache.get(&id);
-      let (text, color) = match opt_text("editLayout", "below").as_str() {
-         "compact" => (head, t.ed),
-         "minimal" => (short(last, 400), t.label),
-         "inline" => {
-            // someone else's message shows the changes in its own text; the line under one's own has them
-            let mine = cached.is_some_and(|c| Some(c.ai) == app.me);
-            match cached.filter(|_| mine) {
-               Some(c) if app.markup => (edit_box(app, &key, &head, &mark.e, Some(&c.c)), t.label),
-               Some(c) => (plain(&format!("{head}\n{}", diff_markup(last, &c.c))), t.ed),
-               None => (head, t.ed),
-            }
-         },
-         _ if !app.markup => {
-            let quotes = mark.e.iter().map(|v| format!("  {}", short(v, 300))).collect::<Vec<_>>().join("\n");
-            (format!("{head}\n{quotes}"), t.label)
-         },
-         _ => (edit_box(app, &key, &head, &mark.e, cached.map(|c| c.c.as_str())), t.label),
-      };
-      Some(Rendered { pieces: vec![piece(text, color)], tint: None })
+      let (all, tint) = lines(app, id);
+      let (text, color) = all.into_iter().nth(i)?;
+      Some(Rendered {
+         pieces: vec![Piece { text, color: Some(color), icons: Vec::new() }],
+         tint: if i == 0 { tint } else { None },
+      })
    })
    .flatten()
 }
@@ -997,7 +945,7 @@ struct DmLogger;
 #[sunbird_sdk::plugin(
    grants: [rewrite, discord_write],
    description: "DMLogger: keeps deleted and edited messages from your DMs – in the chat and in a log with avatars",
-   version: "1.6.0",
+   version: "1.6.1",
    author: "Yasaiek",
 )]
 impl Plugin for DmLogger {
@@ -1022,13 +970,21 @@ impl Plugin for DmLogger {
       }
       let interceptor =
          intercept_responses(T_HISTORY, &Route { method: Some(Method::Get), endpoint: Api::Messages.into() });
-      let line = match ui::decorate(T_LINE, Decoration::MessageContentMarkup.name(), 0) {
-         Ok(d) => Some(d),
-         Err(_) => {
-            with(|app| app.markup = false);
-            ui::decorate(T_LINE, Decoration::MessageContent.name(), 0).inspect_err(|e| warn(&format!("line: {}", e.name()))).ok()
-         },
-      };
+      let mut lines = Vec::new();
+      for i in 0..LINES {
+         let place = if with(|app| app.markup).unwrap_or(true) { Decoration::MessageContentMarkup } else { Decoration::MessageContent };
+         match ui::decorate(T_LINE + i, place.name(), i as i32) {
+            Ok(d) => lines.push(d),
+            Err(_) if i == 0 && place == Decoration::MessageContentMarkup => {
+               // a build without markup lines: plain ones
+               with(|app| app.markup = false);
+               if let Ok(d) = ui::decorate(T_LINE, Decoration::MessageContent.name(), 0) {
+                  lines.push(d);
+               }
+            },
+            Err(e) => warn(&format!("line {i}: {}", e.name())),
+         }
+      }
       let button = Node::create(T_BUTTON, &Component::Button(Button {
          label:    "DMLogger".to_owned(),
          icon:     Some(Icon::Svg(ICON.to_owned())),
@@ -1052,7 +1008,16 @@ impl Plugin for DmLogger {
       }])
       .inspect_err(|e| warn(&format!("/dmlog: {e:?}")))
       .ok();
-      HELD.set(Held { _subs: subs, _intercept: Some(interceptor), line, _button: button, _command: command });
+            // right-click a server → DMLogger → Log this server, as in the Vencord plugin
+      let menu = ui::add_menu_action(T_MENU, MenuTarget::Guild, &MessageAction {
+         row:         Choice { label: "DMLogger".to_owned(), icon: Some(Icon::Svg(ICON.to_owned())), danger: false },
+         priority:    0,
+         conditional: false,
+         children:    vec![Choice { label: text::words("en").ctx_log.to_owned(), icon: None, danger: false }],
+      })
+      .inspect_err(|e| warn(&format!("server menu: {}", e.name())))
+      .ok();
+      HELD.set(Held { _subs: subs, _intercept: Some(interceptor), lines, _button: button, _command: command, _menu: menu });
       with(|app| app.store.save_stats());
       learn().await;
       define_settings(with(|app| app.lang).unwrap_or("en"));
@@ -1135,7 +1100,7 @@ impl Plugin for DmLogger {
    }
 
    fn render(tag: u32, id: u64) -> Option<Rendered> {
-      if tag == T_LINE { line(id) } else { None }
+      if (T_LINE..T_LINE + LINES).contains(&tag) { line(tag, id) } else { None }
    }
 
    async fn ui_event(tag: u32, event: Event, _place: Place) {
@@ -1161,6 +1126,40 @@ impl Plugin for DmLogger {
       if key == "editLayout" {
          reshow_edits().await;
       }
+   }
+
+   fn menu_children(tag: u32, _target: MenuTarget, id: u64) -> Vec<Choice> {
+      if tag != T_MENU {
+         return Vec::new();
+      }
+      let (lang, on) = with(|app| (app.lang, app.guilds.contains(&id.to_string()) || in_settings(&id.to_string()))).unwrap_or(("en", false));
+      let w = text::words(lang);
+      vec![Choice { label: (if on { w.ctx_stop } else { w.ctx_log }).to_owned(), icon: None, danger: on }]
+   }
+
+   async fn menu_action(tag: u32, _child: Option<u32>, _target: MenuTarget, id: u64) {
+      if tag != T_MENU {
+         return;
+      }
+      let key = id.to_string();
+      let name = guild_name(id).await;
+      let w = text::words(with(|app| app.lang).unwrap_or("en"));
+      let note = with(|app| {
+         if let Some(i) = app.guilds.iter().position(|g| *g == key) {
+            app.guilds.remove(i);
+            if in_settings(&key) { w.ctx_settings.to_owned() } else { fill(w.ctx_off, "x", &name) }
+         } else if in_settings(&key) {
+            w.ctx_settings.to_owned()
+         } else {
+            app.guilds.push(key.clone());
+            fill(w.ctx_on, "x", &name)
+         }
+      })
+      .unwrap_or_default();
+      with(|app| {
+         let _ = storage::set("guilds", &text::js_list(&app.guilds));
+      });
+      ui::toast(&note);
    }
 
    async fn setting_pressed(key: String) {

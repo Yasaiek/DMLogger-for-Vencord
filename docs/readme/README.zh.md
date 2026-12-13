@@ -32,7 +32,7 @@ DMLogger 是一个 Vencord 插件，会保留私信中被删除和编辑的消�
 <p align="center"><img src="../img/zh/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/zh/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-在 Phoenix 中，编辑框是主题颜色的彩色块，日志是带头像、标签、红绿标出改动词的页面。Phoenix 不给插件提供动画，所以样式已尽量接近 Vencord。
+在 Phoenix 中，编辑以主题颜色的几行显示在消息下方；日志是一个页面：带头像的聊天列表，每个聊天里是被删除和编辑的消息，改动的词标红和标绿。Phoenix 不给插件提供动画，所以样式已尽量接近 Vencord。
 </details>
 
 - **删除的仍然可见** – 已删除消息带红色标签，已编辑消息下方显示旧文字——重启后依然保留。

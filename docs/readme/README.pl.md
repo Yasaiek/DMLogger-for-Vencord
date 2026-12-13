@@ -32,7 +32,7 @@ DMLogger to plugin do Vencorda, który zatrzymuje usunięte i edytowane wiadomo�
 <p align="center"><img src="../img/pl/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/pl/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-W Phoenixie ramka edycji to kolorowy blok w kolorach motywu, a log to strona z avatarami, plakietkami i zmienionymi słowami na czerwono i zielono. Phoenix nie daje wtyczkom animacji, więc style są najbliżej Vencorda, jak się da.
+W Phoenixie edycje to linijki pod wiadomością w kolorach motywu, a log to strona: Twoje czaty z avatarami, a w każdym usunięte i edytowane wiadomości ze zmienionymi słowami na czerwono i zielono. Phoenix nie daje wtyczkom animacji, więc style są najbliżej Vencorda, jak się da.
 </details>
 
 - **Usunięte zostają widoczne** – Czerwona plakietka przy usuniętych, starsza treść pod edytowanymi, nawet po restarcie Discorda.

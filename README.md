@@ -32,7 +32,7 @@ DMLogger is a Vencord plugin that keeps deleted and edited messages from your DM
 <p align="center"><img src="docs/img/en/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="docs/img/en/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-In Phoenix the edit box is a colored block in your theme's colors and the log is a page with avatars, badges and the changed words in red and green. Phoenix has no animations for plugins, so the styles are as close to Vencord as it allows.
+In Phoenix edits show as lines under the message in your theme's colors, and the log is a page: your chats with avatars, then each chat's deleted and edited messages with the changed words in red and green. Phoenix has no animations for plugins, so the styles are as close to Vencord as it allows.
 </details>
 
 - **Deleted stays visible** – A red label on deleted messages, the older text under edited ones – even after a Discord restart.

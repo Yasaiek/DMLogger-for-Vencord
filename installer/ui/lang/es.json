@@ -129,5 +129,5 @@
  "site.clientT": "Mostrar en",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "En Phoenix el cuadro de edición es un bloque de color con los colores de tu tema y el registro es una página con avatares, insignias y las palabras cambiadas en rojo y verde. Phoenix no da animaciones a los plugins, así que los estilos se acercan a Vencord todo lo posible."
+ "site.clientPNote": "En Phoenix las ediciones aparecen como líneas bajo el mensaje con los colores de tu tema, y el registro es una página: tus chats con avatares y, en cada uno, los mensajes borrados y editados con las palabras cambiadas en rojo y verde. Phoenix no da animaciones a los plugins, así que los estilos se acercan a Vencord todo lo posible."
 }

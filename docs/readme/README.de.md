@@ -32,7 +32,7 @@ DMLogger ist ein Vencord-Plugin, das gelöschte und bearbeitete Nachrichten aus 
 <p align="center"><img src="../img/de/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/de/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-In Phoenix ist die Bearbeitungsbox ein farbiger Block in den Farben deines Themes, und das Protokoll ist eine Seite mit Avataren, Abzeichen und geänderten Wörtern in Rot und Grün. Phoenix bietet Plugins keine Animationen, daher sind die Stile so nah an Vencord wie möglich.
+In Phoenix erscheinen Bearbeitungen als Zeilen unter der Nachricht in den Farben deines Themes, und das Protokoll ist eine Seite: deine Chats mit Avataren, darin gelöschte und bearbeitete Nachrichten mit geänderten Wörtern in Rot und Grün. Phoenix bietet Plugins keine Animationen, daher sind die Stile so nah an Vencord wie möglich.
 </details>
 
 - **Gelöschtes bleibt sichtbar** – Ein rotes Label an gelöschten Nachrichten, der alte Text unter bearbeiteten – auch nach einem Neustart.

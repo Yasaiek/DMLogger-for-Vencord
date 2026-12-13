@@ -1,5 +1,9 @@
 # DMLogger – es
 
+## 1.6.1
+
+- Discord Phoenix: Phoenix no dibuja bloques de código de colores, así que el cuadro de edición ahora son líneas con los colores de tu tema (ANTES en el color de lo quitado, DESPUÉS en el de lo añadido, palabras cambiadas en recuadro). El registro abre con la lista de tus chats con avatares; un chat muestra sus mensajes borrados y editados con el filtro Todo / Borrados / Editados. Clic derecho en un servidor → DMLogger → Registrar este servidor, como en Vencord. Registro, ajustes y vista previa en 12 idiomas. Nombres de servidores en lugar de ID.
+
 ## 1.6.0
 
 - Discord Phoenix: DMLogger ahora es un plugin wasm de Sunbird. El registro es una página real con avatares, insignias de colores BORRADO / EDITADO, las palabras quitadas en rojo y las añadidas en verde, los chats con sus fotos, filtros y búsqueda. Bajo un mensaje editado, el cuadro de Vencord: «Edición n · fecha», ANTES y DESPUÉS con los cambios marcados, en los colores de tu tema. Nuevo icono del botón, el de Vencord. Tu registro y ajustes se mantienen; Sunbird actualiza el plugin solo.

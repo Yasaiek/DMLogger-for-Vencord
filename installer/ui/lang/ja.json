@@ -129,5 +129,5 @@
  "site.clientT": "表示先",
  "site.clientV": "🎮 Discord（Vencord）",
  "site.clientP": "🔥 Discord Phoenix（Sunbird）",
- "site.clientPNote": "Phoenix では編集ボックスはテーマの色の色付きブロック、ログはアバター・バッジ・赤と緑の変更語があるページです。Phoenix はプラグインにアニメーションを提供しないため、見た目はできる限り Vencord に近づけています。"
+ "site.clientPNote": "Phoenix では編集はメッセージの下にテーマの色の行で表示され、ログはページです：アバター付きのチャット一覧、各チャットに削除・編集されたメッセージ（変更語は赤と緑）。Phoenix はプラグインにアニメーションを提供しないため、見た目はできる限り Vencord に近づけています。"
 }

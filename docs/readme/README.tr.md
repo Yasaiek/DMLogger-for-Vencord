@@ -32,7 +32,7 @@ DMLogger, özel mesajlarındaki silinen ve düzenlenen mesajları saklayan bir V
 <p align="center"><img src="../img/tr/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/tr/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-Phoenix'te düzenleme kutusu temanın renklerinde renkli bir blok, kayıt ise avatarlar, rozetler ve kırmızı/yeşil değişen kelimelerle bir sayfadır. Phoenix eklentilere animasyon vermez; stiller Vencord'a olabildiğince yakındır.
+Phoenix'te düzenlemeler mesajın altında temanın renklerinde satırlar olarak görünür; kayıt ise bir sayfadır: avatarlarıyla sohbetlerin, her birinde değişen kelimeleri kırmızı ve yeşil olan silinmiş ve düzenlenmiş mesajlar. Phoenix eklentilere animasyon vermez; stiller Vencord'a olabildiğince yakındır.
 </details>
 
 - **Silinen görünür kalır** – Silinen mesajlarda kırmızı etiket, düzenlenenlerin altında eski metin – yeniden başlatmadan sonra bile.

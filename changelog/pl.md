@@ -1,5 +1,9 @@
 # DMLogger – pl
 
+## 1.6.1
+
+- Discord Phoenix: Phoenix nie rysuje kolorowych bloków kodu, więc ramka edycji pod wiadomością to teraz linijki w kolorach motywu (PRZED w kolorze usuniętych, PO w kolorze dodanych, zmienione słowa w ramkach). Log otwiera się na liście czatów z avatarami; kliknięty czat pokazuje usunięte i edytowane wiadomości z filtrem Wszystko / Usunięte / Edytowane. Prawy klik na serwer → DMLogger → Loguj ten serwer, jak w Vencordzie. Log, ustawienia i podgląd są w 12 językach. Zamiast ID serwerów widać ich nazwy.
+
 ## 1.6.0
 
 - Discord Phoenix: DMLogger przepisany na wtyczkę WASM do Sunbirda. Log to teraz prawdziwa strona z avatarami, kolorowymi plakietkami USUNIĘTO / EDYTOWANO, usuniętymi słowami na czerwono i dodanymi na zielono, czatami z ich zdjęciami, filtrami i wyszukiwarką. Pod edytowaną wiadomością ramka jak w Vencordzie: „Edycja n · data”, PRZED i PO z zaznaczonymi zmianami, w kolorach Twojego motywu. Nowa ikonka przycisku, ta z Vencorda. Log i ustawienia zostają; Sunbird sam aktualizuje wtyczkę.

@@ -129,5 +129,5 @@
  "site.clientT": "Afficher dans",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "Dans Phoenix, l'encadré de modification est un bloc coloré aux couleurs de ton thème et le journal est une page avec avatars, badges et mots changés en rouge et vert. Phoenix ne donne pas d'animations aux plugins, les styles sont donc aussi proches de Vencord que possible."
+ "site.clientPNote": "Dans Phoenix, les modifications s'affichent en lignes sous le message aux couleurs de ton thème, et le journal est une page : tes discussions avec avatars, puis dans chacune les messages supprimés et modifiés, mots changés en rouge et vert. Phoenix ne donne pas d'animations aux plugins, les styles sont donc aussi proches de Vencord que possible."
 }

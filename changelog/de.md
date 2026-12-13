@@ -1,5 +1,9 @@
 # DMLogger – de
 
+## 1.6.1
+
+- Discord Phoenix: Phoenix zeichnet keine farbigen Codeblöcke, daher ist die Bearbeitungsbox jetzt Zeilen in den Farben deines Themes (VORHER in der Farbe für Entferntes, NACHHER für Hinzugefügtes, geänderte Wörter umrahmt). Das Protokoll öffnet mit der Liste deiner Chats mit Avataren; ein Chat zeigt seine gelöschten und bearbeiteten Nachrichten mit dem Filter Alle / Gelöscht / Bearbeitet. Rechtsklick auf einen Server → DMLogger → Diesen Server protokollieren, wie in Vencord. Protokoll, Einstellungen und Vorschau in 12 Sprachen. Servernamen statt IDs.
+
 ## 1.6.0
 
 - Discord Phoenix: DMLogger ist jetzt ein Sunbird-Wasm-Plugin. Das Protokoll ist eine echte Seite mit Avataren, farbigen Abzeichen GELÖSCHT / BEARBEITET, entfernten Wörtern in Rot und hinzugefügten in Grün, Chats mit Bildern, Filtern und Suche. Unter einer bearbeiteten Nachricht die Bearbeitungsbox wie in Vencord: „Bearbeitung n · Datum“, VORHER und NACHHER mit markierten Änderungen, in den Farben deines Themes. Neues Button-Symbol wie in Vencord. Protokoll und Einstellungen bleiben; Sunbird aktualisiert das Plugin selbst.

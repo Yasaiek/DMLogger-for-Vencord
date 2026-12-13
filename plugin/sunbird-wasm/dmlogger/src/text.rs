@@ -1,152 +1,230 @@
-//! Words, dates, JSON text and the word diff: everything here is plain Rust, no host calls.
+//! Words, dates, JSON text and the word diff. The words are in i18n.json (12 languages, written by
+//! tools/phoenix_i18n.py from the Vencord plugin's texts and the Phoenix plugin's own).
 
-/// The line under a message in the 12 languages of the Vencord plugin: deleted, edited once, edited n times.
-const LABELS: [(&str, [&str; 3]); 12] = [
-   ("en", ["🗑 deleted (DMLogger)", "✏ Edited once (DMLogger)", "✏ Edited {n} times (DMLogger)"]),
-   ("pl", ["🗑 usunięto (DMLogger)", "✏ Edytowano 1 raz (DMLogger)", "✏ Edytowano {n} razy (DMLogger)"]),
-   ("de", ["🗑 gelöscht (DMLogger)", "✏ 1× bearbeitet (DMLogger)", "✏ {n}× bearbeitet (DMLogger)"]),
-   ("fr", ["🗑 supprimé (DMLogger)", "✏ Modifié 1 fois (DMLogger)", "✏ Modifié {n} fois (DMLogger)"]),
-   ("es", ["🗑 borrado (DMLogger)", "✏ Editado 1 vez (DMLogger)", "✏ Editado {n} veces (DMLogger)"]),
-   ("it", ["🗑 eliminato (DMLogger)", "✏ Modificato 1 volta (DMLogger)", "✏ Modificato {n} volte (DMLogger)"]),
-   ("pt", ["🗑 apagada (DMLogger)", "✏ Editada 1 vez (DMLogger)", "✏ Editada {n} vezes (DMLogger)"]),
-   ("ru", ["🗑 удалено (DMLogger)", "✏ Изменено 1 раз (DMLogger)", "✏ Изменено раз: {n} (DMLogger)"]),
-   ("uk", ["🗑 видалено (DMLogger)", "✏ Змінено 1 раз (DMLogger)", "✏ Змінено разів: {n} (DMLogger)"]),
-   ("tr", ["🗑 silindi (DMLogger)", "✏ 1 kez düzenlendi (DMLogger)", "✏ {n} kez düzenlendi (DMLogger)"]),
-   ("ja", ["🗑 削除済み (DMLogger)", "✏ 1 回編集 (DMLogger)", "✏ {n} 回編集 (DMLogger)"]),
-   ("zh", ["🗑 已删除 (DMLogger)", "✏ 已编辑 1 次 (DMLogger)", "✏ 已编辑 {n} 次 (DMLogger)"]),
-];
+use std::{
+   cell::RefCell,
+   collections::HashMap,
+};
 
-/// The edit box under a message, in the Vencord plugin's words: "Edit {n}", " (latest)", before, after.
-const EDIT_WORDS: [(&str, [&str; 4]); 12] = [
-   ("en", ["Edit {n}", " (latest)", "before", "after"]),
-   ("pl", ["Edycja {n}", " (ostatnia)", "przed", "po"]),
-   ("de", ["Bearbeitung {n}", " (letzte)", "vorher", "nachher"]),
-   ("fr", ["Modification {n}", " (dernière)", "avant", "après"]),
-   ("es", ["Edición {n}", " (última)", "antes", "después"]),
-   ("it", ["Modifica {n}", " (ultima)", "prima", "dopo"]),
-   ("pt", ["Edição {n}", " (última)", "antes", "depois"]),
-   ("ru", ["Правка {n}", " (последняя)", "до", "после"]),
-   ("uk", ["Правка {n}", " (остання)", "до", "після"]),
-   ("tr", ["Düzenleme {n}", " (son)", "önce", "sonra"]),
-   ("ja", ["編集 {n}", "（最新）", "前", "後"]),
-   ("zh", ["编辑 {n}", "（最新）", "之前", "之后"]),
-];
+use crate::sunbird::plugin::json::{
+   Kind,
+   Value,
+};
 
-pub fn edit_words(lang: &str) -> [&'static str; 4] {
-   EDIT_WORDS.iter().find(|(c, _)| *c == lang).unwrap_or(&EDIT_WORDS[0]).1
-}
+const I18N: &str = include_str!("../i18n.json");
+const LANGS: [&str; 12] = ["en", "pl", "de", "fr", "es", "it", "pt", "ru", "uk", "tr", "ja", "zh"];
 
-/// The page's words, in Polish or English.
+/// Every text of one language. Read once per language and kept for the plugin's life.
 pub struct Words {
-   pub title:      &'static str,
-   pub empty:      &'static str,
-   pub head:       &'static str,
-   pub search:     &'static str,
-   pub all:        &'static str,
-   pub deleted:    &'static str,
-   pub edited:     &'static str,
-   pub all_chats:  &'static str,
-   pub group:      &'static str,
-   pub server:     &'static str,
-   pub tag_del:    &'static str,
-   pub tag_ed:     &'static str,
-   pub more:       &'static str,
-   pub clear:      &'static str,
-   pub clear_q:    &'static str,
-   pub cleared:    &'static str,
-   pub cancel:     &'static str,
-   pub unknown:    &'static str,
-   pub attach:     &'static str,
-   pub nothing:    &'static str,
-   pub copy:       &'static str,
-   pub copied:     &'static str,
-   pub in_chat:    &'static str,
+   pub title: &'static str,
+   pub head: &'static str,
+   pub search: &'static str,
+   pub all: &'static str,
+   pub deleted: &'static str,
+   pub edited: &'static str,
+   pub all_chats: &'static str,
+   pub group: &'static str,
+   pub server: &'static str,
+   pub tag_del: &'static str,
+   pub tag_ed: &'static str,
+   pub more: &'static str,
+   pub clear: &'static str,
+   pub clear_q: &'static str,
+   pub cleared: &'static str,
+   pub cancel: &'static str,
+   pub unknown: &'static str,
+   pub attach: &'static str,
+   pub nothing: &'static str,
+   pub in_chat: &'static str,
    pub notify_del: &'static str,
-   pub notify_ed:  &'static str,
-   pub days:       [&'static str; 7],
-   pub months:     [&'static str; 12],
+   pub notify_ed: &'static str,
+   pub empty: &'static str,
+   pub del: &'static str,
+   pub ed1: &'static str,
+   pub ed_n: &'static str,
+   pub edit_n: &'static str,
+   pub latest: &'static str,
+   pub before: &'static str,
+   pub after: &'static str,
+   pub day_fmt: &'static str,
+   pub s_open: &'static str,
+   pub s_open_d: &'static str,
+   pub s_prev: &'static str,
+   pub s_prev_d: &'static str,
+   pub s_theme: &'static str,
+   pub s_theme_d: &'static str,
+   pub s_edit: &'static str,
+   pub s_edit_d: &'static str,
+   pub s_del: &'static str,
+   pub s_del_d: &'static str,
+   pub s_keep: &'static str,
+   pub s_keep_d: &'static str,
+   pub s_toast: &'static str,
+   pub s_toast_d: &'static str,
+   pub s_self: &'static str,
+   pub s_self_d: &'static str,
+   pub s_groups: &'static str,
+   pub s_groups_d: &'static str,
+   pub s_guilds: &'static str,
+   pub s_guilds_d: &'static str,
+   pub th_discord: &'static str,
+   pub th_cyber: &'static str,
+   pub th_anime: &'static str,
+   pub th_terminal: &'static str,
+   pub th_vapor: &'static str,
+   pub th_minimal: &'static str,
+   pub lyp_below: &'static str,
+   pub lyp_inline: &'static str,
+   pub lyp_compact: &'static str,
+   pub lyp_minimal: &'static str,
+   pub dl_badge: &'static str,
+   pub dl_tint: &'static str,
+   pub dl_strike: &'static str,
+   pub dl_faded: &'static str,
+   pub pv_title: &'static str,
+   pub pv_intro: &'static str,
+   pub pv_keep_on: &'static str,
+   pub pv_keep_off: &'static str,
+   pub pv_note: &'static str,
+   pub pv_edited: &'static str,
+   pub pv_edit: &'static str,
+   pub pv_del: &'static str,
+   pub ctx_log: &'static str,
+   pub ctx_stop: &'static str,
+   pub ctx_on: &'static str,
+   pub ctx_off: &'static str,
+   pub ctx_settings: &'static str,
+   pub days: [&'static str; 7],
+   pub months: [&'static str; 12],
 }
 
-pub const PL: Words = Words {
-   title:      "DMLogger – log",
-   empty:      "Nic jeszcze nie złapane. Usunięte i edytowane wiadomości z DM-ów pojawią się tutaj.",
-   head:       "{n} wpisów · log na dysku: sunbird\\storage\\dmlogger.json",
-   search:     "Szukaj w logu",
-   all:        "Wszystko {n}",
-   deleted:    "Usunięte {n}",
-   edited:     "Edytowane {n}",
-   all_chats:  "Wszystkie czaty",
-   group:      "Grupa",
-   server:     "Serwer",
-   tag_del:    "USUNIĘTO",
-   tag_ed:     "EDYTOWANO",
-   more:       "Pokaż więcej",
-   clear:      "Wyczyść log",
-   clear_q:    "Wyczyścić cały log? Tego nie da się cofnąć.",
-   cleared:    "Log wyczyszczony",
-   cancel:     "Anuluj",
-   unknown:    "(treść nieznana – wiadomość sprzed włączenia DMLoggera)",
-   attach:     "Załączniki: {x}",
-   nothing:    "Nic nie pasuje.",
-   copy:       "Kopiuj",
-   copied:     "Skopiowano",
-   in_chat:    "w: {x}",
-   notify_del: "{who} usunął(-ęła) wiadomość",
-   notify_ed:  "{who} edytował(a) wiadomość",
-   days:       ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"],
-   months:     [
-      "stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września",
-      "października", "listopada", "grudnia",
-   ],
-};
+thread_local! {
+   static WORDS: RefCell<HashMap<&'static str, &'static Words>> = RefCell::new(HashMap::new());
+}
 
-pub const EN: Words = Words {
-   title:      "DMLogger – log",
-   empty:      "Nothing caught yet. Deleted and edited messages from your DMs show up here.",
-   head:       "{n} entries · log on disk: sunbird\\storage\\dmlogger.json",
-   search:     "Search the log",
-   all:        "All {n}",
-   deleted:    "Deleted {n}",
-   edited:     "Edited {n}",
-   all_chats:  "All chats",
-   group:      "Group",
-   server:     "Server",
-   tag_del:    "DELETED",
-   tag_ed:     "EDITED",
-   more:       "Show more",
-   clear:      "Clear log",
-   clear_q:    "Clear the whole log? This can't be undone.",
-   cleared:    "Log cleared",
-   cancel:     "Cancel",
-   unknown:    "(text unknown – the message is older than DMLogger's start)",
-   attach:     "Attachments: {x}",
-   nothing:    "Nothing matches.",
-   copy:       "Copy",
-   copied:     "Copied",
-   in_chat:    "in: {x}",
-   notify_del: "{who} deleted a message",
-   notify_ed:  "{who} edited a message",
-   days:       ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-   months:     [
-      "January", "February", "March", "April", "May", "June", "July", "August", "September",
-      "October", "November", "December",
-   ],
-};
+fn leak(s: String) -> &'static str {
+   Box::leak(s.into_boxed_str())
+}
 
-/// The language code a locale like `pl-PL` or `en_US` starts with, when the Vencord plugin had it.
+fn load(lang: &'static str) -> Words {
+   let all = Value::parse(I18N);
+   let pick = |l: &str| all.as_ref().and_then(|a| a.get(l));
+   let (mine, en) = (pick(lang), pick("en"));
+   let value = |key: &str| mine.as_ref().and_then(|m| m.get(key)).or_else(|| en.as_ref().and_then(|e| e.get(key)));
+   let get = |key: &str| leak(value(key).and_then(|v| v.text()).unwrap_or_default());
+   let list = |key: &str| -> Vec<&'static str> {
+      value(key)
+         .filter(|v| v.kind() == Kind::Array)
+         .map(|v| v.items().iter().map(|x| leak(x.text().unwrap_or_default())).collect())
+         .unwrap_or_default()
+   };
+   let days = list("days");
+   let months = list("months");
+   Words {
+         title: get("title"),
+         head: get("head"),
+         search: get("search"),
+         all: get("all"),
+         deleted: get("deleted"),
+         edited: get("edited"),
+         all_chats: get("all_chats"),
+         group: get("group"),
+         server: get("server"),
+         tag_del: get("tag_del"),
+         tag_ed: get("tag_ed"),
+         more: get("more"),
+         clear: get("clear"),
+         clear_q: get("clear_q"),
+         cleared: get("cleared"),
+         cancel: get("cancel"),
+         unknown: get("unknown"),
+         attach: get("attach"),
+         nothing: get("nothing"),
+         in_chat: get("in_chat"),
+         notify_del: get("notify_del"),
+         notify_ed: get("notify_ed"),
+         empty: get("empty"),
+         del: get("del"),
+         ed1: get("ed1"),
+         ed_n: get("edN"),
+         edit_n: get("edit_n"),
+         latest: get("latest"),
+         before: get("before"),
+         after: get("after"),
+         day_fmt: get("day_fmt"),
+         s_open: get("s_open"),
+         s_open_d: get("s_open_d"),
+         s_prev: get("s_prev"),
+         s_prev_d: get("s_prev_d"),
+         s_theme: get("s_theme"),
+         s_theme_d: get("s_theme_d"),
+         s_edit: get("s_edit"),
+         s_edit_d: get("s_edit_d"),
+         s_del: get("s_del"),
+         s_del_d: get("s_del_d"),
+         s_keep: get("s_keep"),
+         s_keep_d: get("s_keep_d"),
+         s_toast: get("s_toast"),
+         s_toast_d: get("s_toast_d"),
+         s_self: get("s_self"),
+         s_self_d: get("s_self_d"),
+         s_groups: get("s_groups"),
+         s_groups_d: get("s_groups_d"),
+         s_guilds: get("s_guilds"),
+         s_guilds_d: get("s_guilds_d"),
+         th_discord: get("th_discord"),
+         th_cyber: get("th_cyber"),
+         th_anime: get("th_anime"),
+         th_terminal: get("th_terminal"),
+         th_vapor: get("th_vapor"),
+         th_minimal: get("th_minimal"),
+         lyp_below: get("lyp_below"),
+         lyp_inline: get("lyp_inline"),
+         lyp_compact: get("lyp_compact"),
+         lyp_minimal: get("lyp_minimal"),
+         dl_badge: get("dl_badge"),
+         dl_tint: get("dl_tint"),
+         dl_strike: get("dl_strike"),
+         dl_faded: get("dl_faded"),
+         pv_title: get("pv_title"),
+         pv_intro: get("pv_intro"),
+         pv_keep_on: get("pv_keep_on"),
+         pv_keep_off: get("pv_keep_off"),
+         pv_note: get("pv_note"),
+         pv_edited: get("pv_edited"),
+         pv_edit: get("pv_edit"),
+         pv_del: get("pv_del"),
+         ctx_log: get("ctx_log"),
+         ctx_stop: get("ctx_stop"),
+         ctx_on: get("ctx_on"),
+         ctx_off: get("ctx_off"),
+         ctx_settings: get("ctx_settings"),
+      days: std::array::from_fn(|i| days.get(i).copied().unwrap_or("")),
+      months: std::array::from_fn(|i| months.get(i).copied().unwrap_or("")),
+   }
+}
+
+/// The language code a locale like `pl-PL` or `en_US` starts with, when DMLogger speaks it.
 pub fn lang_of(locale: &str) -> &'static str {
    let code = locale.split(['-', '_']).next().unwrap_or("en").to_ascii_lowercase();
-   LABELS.iter().find(|(c, _)| *c == code).map_or("en", |(c, _)| c)
+   LANGS.iter().find(|c| **c == code).copied().unwrap_or("en")
 }
 
 pub fn words(lang: &str) -> &'static Words {
-   if lang == "pl" { &PL } else { &EN }
+   let lang = lang_of(lang);
+   WORDS.with_borrow_mut(|cache| *cache.entry(lang).or_insert_with(|| Box::leak(Box::new(load(lang)))))
 }
 
 /// Line `i` under a message (0 deleted, 1 edited once, 2 edited n times).
 pub fn label(lang: &str, i: usize, n: usize) -> String {
-   let set = LABELS.iter().find(|(c, _)| *c == lang).unwrap_or(&LABELS[0]).1;
-   set[i].replace("{n}", &n.to_string())
+   let w = words(lang);
+   [w.del, w.ed1, w.ed_n][i.min(2)].replace("{n}", &n.to_string())
+}
+
+/// "Edit {n}", " (latest)", before, after.
+pub fn edit_words(lang: &str) -> [&'static str; 4] {
+   let w = words(lang);
+   [w.edit_n, w.latest, w.before, w.after]
 }
 
 pub fn fill(template: &str, key: &str, value: &str) -> String {
@@ -238,12 +316,17 @@ impl Local {
       format!("{:02}:{:02}", mins / 60, mins % 60)
    }
 
-   /// "Sunday, 13 December 2026" / "Niedziela, 13 grudnia 2026".
+   /// "Sunday, 13 December 2026" / "Niedziela, 13 grudnia 2026", in the language's own order.
    pub fn day_name(self, w: &Words) -> String {
       let day = self.day();
       let (y, m, d) = civil(day);
       let weekday = (day.rem_euclid(7) + 4) % 7;
-      format!("{}, {d} {} {y}", w.days[weekday as usize], w.months[(m - 1) as usize])
+      w.day_fmt
+         .replace("{wd}", w.days[weekday as usize])
+         .replace("{mn}", &m.to_string())
+         .replace("{m}", w.months[(m - 1) as usize])
+         .replace("{d}", &d.to_string())
+         .replace("{y}", &y.to_string())
    }
 }
 
@@ -373,9 +456,4 @@ pub fn diff_markup(a: &str, b: &str) -> String {
       out.push_str(trail);
    }
    out
-}
-
-/// Markup a line under a message drops where it is drawn as plain text.
-pub fn plain(s: &str) -> String {
-   s.replace("**", "").replace("~~", "").replace("\n> ", "\n").trim_start_matches("> ").to_owned()
 }

@@ -129,5 +129,5 @@
  "site.clientT": "Mostra in",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "In Phoenix il riquadro delle modifiche è un blocco colorato nei colori del tuo tema e il registro è una pagina con avatar, badge e parole cambiate in rosso e verde. Phoenix non offre animazioni ai plugin, quindi gli stili sono il più vicini possibile a Vencord."
+ "site.clientPNote": "In Phoenix le modifiche appaiono come righe sotto il messaggio nei colori del tuo tema, e il registro è una pagina: le tue chat con avatar e in ognuna i messaggi eliminati e modificati, con le parole cambiate in rosso e verde. Phoenix non offre animazioni ai plugin, quindi gli stili sono il più vicini possibile a Vencord."
 }

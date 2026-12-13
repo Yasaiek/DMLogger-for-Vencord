@@ -1,5 +1,9 @@
 # DMLogger – tr
 
+## 1.6.1
+
+- Discord Phoenix: Phoenix renkli kod blokları çizemediği için mesajın altındaki düzenleme kutusu artık temanın renklerinde satırlar (ÖNCE silinen rengiyle, SONRA eklenen rengiyle, değişen kelimeler kutu içinde). Kayıt avatarlı sohbet listesiyle açılır; bir sohbet, Tümü / Silinen / Düzenlenen filtresiyle mesajlarını gösterir. Sunucuya sağ tık → DMLogger → Bu sunucuyu kaydet, Vencord'daki gibi. Kayıt, ayarlar ve önizleme 12 dilde. ID yerine sunucu adları.
+
 ## 1.6.0
 
 - Discord Phoenix: DMLogger artık bir Sunbird wasm eklentisi. Kayıt artık avatarlar, renkli SİLİNDİ / DÜZENLENDİ rozetleri, kırmızı silinen ve yeşil eklenen kelimeler, resimleriyle sohbetler, filtreler ve arama içeren gerçek bir sayfa. Düzenlenmiş bir mesajın altında Vencord'daki kutu: "Düzenleme n · tarih", ÖNCE ve SONRA, değişiklikler işaretli, temanın renklerinde. Yeni düğme simgesi, Vencord'daki. Kayıt ve ayarlar kalır; Sunbird eklentiyi kendisi günceller.

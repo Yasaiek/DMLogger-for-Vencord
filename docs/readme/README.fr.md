@@ -32,7 +32,7 @@ DMLogger est un plugin Vencord qui garde les messages supprimés et modifiés de
 <p align="center"><img src="../img/fr/phoenix-chat.png" width="720" alt="DMLogger in Discord Phoenix"></p>
 <p align="center"><img src="../img/fr/phoenix-panel.png" width="720" alt="DMLogger log in Discord Phoenix"></p>
 
-Dans Phoenix, l'encadré de modification est un bloc coloré aux couleurs de ton thème et le journal est une page avec avatars, badges et mots changés en rouge et vert. Phoenix ne donne pas d'animations aux plugins, les styles sont donc aussi proches de Vencord que possible.
+Dans Phoenix, les modifications s'affichent en lignes sous le message aux couleurs de ton thème, et le journal est une page : tes discussions avec avatars, puis dans chacune les messages supprimés et modifiés, mots changés en rouge et vert. Phoenix ne donne pas d'animations aux plugins, les styles sont donc aussi proches de Vencord que possible.
 </details>
 
 - **Le supprimé reste visible** – Une étiquette rouge sur les messages supprimés, l'ancien texte sous les modifiés – même après un redémarrage.

@@ -129,5 +129,5 @@
  "site.clientT": "Zeigen in",
  "site.clientV": "🎮 Discord (Vencord)",
  "site.clientP": "🔥 Discord Phoenix (Sunbird)",
- "site.clientPNote": "In Phoenix ist die Bearbeitungsbox ein farbiger Block in den Farben deines Themes, und das Protokoll ist eine Seite mit Avataren, Abzeichen und geänderten Wörtern in Rot und Grün. Phoenix bietet Plugins keine Animationen, daher sind die Stile so nah an Vencord wie möglich."
+ "site.clientPNote": "In Phoenix erscheinen Bearbeitungen als Zeilen unter der Nachricht in den Farben deines Themes, und das Protokoll ist eine Seite: deine Chats mit Avataren, darin gelöschte und bearbeitete Nachrichten mit geänderten Wörtern in Rot und Grün. Phoenix bietet Plugins keine Animationen, daher sind die Stile so nah an Vencord wie möglich."
 }
