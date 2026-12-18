@@ -1,5 +1,9 @@
 # DMLogger – de
 
+## 1.6.3
+
+- Vencord: Der Text von Bearbeitungen im DMLogger-Panel ist wieder lesbar – das neuere Discord setzt in diesem Fenster keine Textfarbe, er war schwarz. Panel und Bearbeitungsbox nutzen jetzt Discords Textfarbe (auch unter ihrem neuen Namen) mit hellem Ersatz.
+
 ## 1.6.2
 
 - Discord Phoenix: die Bearbeitungsbox ist näher an Vencord – ein Balken links, der Text in normaler Farbe, nur die geänderten Wörter fallen auf: fett in einem Kasten mit Hintergrund. (Phoenix färbt eine ganze Zeile in einer Farbe, ein einzelnes Wort bekommt keine eigene.)

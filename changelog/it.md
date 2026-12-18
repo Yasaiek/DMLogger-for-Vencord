@@ -1,5 +1,9 @@
 # DMLogger – it
 
+## 1.6.3
+
+- Vencord: il testo delle modifiche nel pannello di DMLogger è di nuovo leggibile – il Discord più recente non imposta un colore del testo in quella finestra, e usciva nero. Pannello e riquadro delle modifiche usano ora il colore del testo di Discord (anche col nuovo nome), con uno chiaro di riserva.
+
 ## 1.6.2
 
 - Discord Phoenix: il riquadro delle modifiche è più vicino a Vencord – una barra a sinistra, il testo nel colore normale e risaltano solo le parole cambiate, in grassetto in un riquadro con sfondo. (Phoenix colora un'intera riga di un solo colore, una parola non può averne uno suo.)

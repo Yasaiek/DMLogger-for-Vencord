@@ -40,7 +40,7 @@ type ModalProps = { transitionState: any; onClose: () => void; };
 const Native = VencordNative.pluginHelpers.DMLogger as PluginNative<typeof import("./native")>;
 
 /** Wersja pluginu — wydanie na GitHubie powstaje, gdy ta liczba wzrośnie. */
-export const PLUGIN_VERSION = "1.6.2";
+export const PLUGIN_VERSION = "1.6.3";
 const REPO_URL = "https://github.com/Yasaiek/DMLogger-for-Vencord";
 
 // ---------- języki (12, jak instalator) ----------
@@ -830,12 +830,12 @@ type DelLayout = "badge" | "tint" | "strike" | "faded";
 type Anim = "off" | "subtle" | "fun";
 
 const THEME_CSS = `
-.dml-t-discord, :where(.dml-acc, .dml-wrap, .dml-prev) { --dml-del: #f23f43; --dml-ed: #f0b232; --dml-ins: #23a55a; --dml-bg: var(--background-secondary, #2b2d31); --dml-radius: 4px; --dml-font: inherit; --dml-glow: none; --dml-label: var(--text-muted, #949ba4); --dml-text: var(--text-normal, #dbdee1); }
+.dml-t-discord, :where(.dml-acc, .dml-wrap, .dml-prev) { --dml-del: #f23f43; --dml-ed: #f0b232; --dml-ins: #23a55a; --dml-bg: var(--background-secondary, #2b2d31); --dml-radius: 4px; --dml-font: inherit; --dml-glow: none; --dml-label: var(--text-muted, #949ba4); --dml-text: var(--text-default, var(--text-normal, #dbdee1)); }
 .dml-t-cyber { --dml-del: #ff2bd6; --dml-ed: #00e5ff; --dml-ins: #39ff14; --dml-bg: linear-gradient(90deg, rgba(0,229,255,.09), rgba(255,43,214,.07)); --dml-radius: 0px; --dml-font: "Cascadia Code", "JetBrains Mono", Consolas, monospace; --dml-glow: 0 0 14px rgba(0,229,255,.25); --dml-label: #7df9ff; }
 .dml-t-anime { --dml-del: #ff5fa2; --dml-ed: #a78bfa; --dml-ins: #34d399; --dml-bg: linear-gradient(135deg, rgba(255,95,162,.15), rgba(167,139,250,.15)); --dml-radius: 16px; --dml-glow: 0 4px 18px rgba(255,95,162,.18); --dml-label: #f9a8d4; }
 .dml-t-terminal { --dml-del: #ff5555; --dml-ed: #33ff66; --dml-ins: #33ff66; --dml-bg: #070b07; --dml-radius: 2px; --dml-font: "Cascadia Mono", Consolas, "Courier New", monospace; --dml-glow: inset 0 0 0 1px #1f5f2f; --dml-label: #2fbf55; --dml-text: #b6ffb6; }
 .dml-t-vapor { --dml-del: #ff71ce; --dml-ed: #01cdfe; --dml-ins: #05ffa1; --dml-bg: linear-gradient(135deg, rgba(185,103,255,.2), rgba(1,205,254,.12)); --dml-radius: 10px; --dml-glow: 0 0 18px rgba(255,113,206,.2); --dml-label: #b967ff; }
-.dml-t-minimal { --dml-del: var(--text-muted, #949ba4); --dml-ed: var(--text-muted, #949ba4); --dml-ins: var(--text-normal, #dbdee1); --dml-bg: transparent; --dml-radius: 0px; --dml-glow: none; }
+.dml-t-minimal { --dml-del: var(--text-muted, #949ba4); --dml-ed: var(--text-muted, #949ba4); --dml-ins: var(--text-default, var(--text-normal, #dbdee1)); --dml-bg: transparent; --dml-radius: 0px; --dml-glow: none; }
 
 /* usunięta wiadomość: plakietka i efekty na samej treści */
 .dml-badge { display: inline-block; margin-top: 2px; font-size: 12px; font-weight: 700; color: #fff; background: var(--dml-del); border-radius: 8px; padding: 1px 8px; font-family: var(--dml-font); }
@@ -853,7 +853,7 @@ const THEME_CSS = `
 .dml-c-faded { opacity: .42; filter: grayscale(.7); }
 
 /* edycja: ramka pod wiadomością */
-.dml-ebox { margin-top: 4px; padding: 6px 10px; border-left: 3px solid var(--dml-ed); border-radius: var(--dml-radius); background: var(--dml-bg); box-shadow: var(--dml-glow); font-size: 13px; max-width: 720px; font-family: var(--dml-font); color: var(--dml-text); position: relative; overflow: hidden; }
+.dml-ebox { margin-top: 4px; padding: 6px 10px; border-left: 3px solid var(--dml-ed); border-radius: var(--dml-radius); background: var(--dml-bg); box-shadow: var(--dml-glow); font-size: 13px; max-width: 720px; font-family: var(--dml-font); color: var(--dml-text, #dbdee1); position: relative; overflow: hidden; }
 .dml-t-cyber .dml-ebox { border-left-width: 2px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); background-image: var(--dml-bg), repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); }
 .dml-t-anime .dml-ebox { border-left: 0; border: 1px solid rgba(255,95,162,.35); padding: 8px 12px; }
 .dml-t-terminal .dml-ebox { border-left: 0; }
@@ -913,7 +913,7 @@ const THEME_CSS = `
 .dml-pm { display: flex; gap: 12px; }
 .dml-pav { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; color: #fff; font-weight: 700; background: #e67e22; }
 .dml-pn { color: var(--header-primary, #f2f3f5); font-weight: 500; } .dml-pn small { color: var(--text-muted); font-size: 12px; font-weight: 400; margin-left: 6px; }
-.dml-pc { color: var(--text-normal, #dbdee1); }
+.dml-pc { color: var(--text-default, var(--text-normal, #dbdee1)); }
 `;
 
 const CONTENT_FX: Record<DelLayout, string> = {
@@ -1247,7 +1247,8 @@ const WARN = "var(--text-warning, #f0b232)";
 // Wygląd panelu: jedna porcja CSS (wstrzykiwana razem z panelem), kolory ze zmiennych Discorda,
 // więc pasuje do każdego motywu.
 const PANEL_CSS = `
-.dml-wrap { font-family: var(--dml-font); display: flex; gap: 0; height: min(70vh, 720px); margin: 0 -16px -16px; border-top: 1px solid var(--background-modifier-accent, rgba(255,255,255,.06)); }
+/* the panel's text in Discord's text colour: a modal of newer Discord sets none, and the edits came out black */
+.dml-wrap { color: var(--dml-text, #dbdee1); font-family: var(--dml-font); display: flex; gap: 0; height: min(70vh, 720px); margin: 0 -16px -16px; border-top: 1px solid var(--background-modifier-accent, rgba(255,255,255,.06)); }
 .dml-side { width: 244px; flex-shrink: 0; overflow-y: auto; padding: 10px 8px; background: var(--background-secondary, #2b2d31); }
 .dml-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .dml-scroll { flex: 1; overflow-y: auto; padding: 4px 16px 16px; }
@@ -1279,7 +1280,7 @@ const PANEL_CSS = `
 .dml-seg button.on { background: var(--background-modifier-selected, #404249); color: var(--interactive-active, #fff); }
 .dml-seg button small { font-size: 11px; color: var(--text-muted); }
 .dml-search { flex: 1; min-width: 80px; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; background: var(--background-tertiary, #1e1f22); color: var(--text-muted); }
-.dml-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text-normal); font: inherit; font-size: 14px; }
+.dml-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text-default, var(--text-normal, #dbdee1)); font: inherit; font-size: 14px; }
 .dml-ib { width: 32px; height: 32px; border-radius: 8px; border: 0; display: grid; place-items: center; cursor: pointer; background: var(--background-tertiary, #1e1f22); color: var(--interactive-normal, #b5bac1); flex-shrink: 0; transition: background .12s, color .12s; }
 .dml-ib:hover { color: var(--interactive-hover, #fff); background: var(--background-modifier-selected, #404249); }
 .dml-ib.danger:hover, .dml-ib.sure { color: #fff; background: var(--status-danger, #da373c); }
@@ -1301,7 +1302,7 @@ const PANEL_CSS = `
 .dml-tag.dml-del { color: #fff; background: var(--dml-del); } .dml-tag.dml-ed { color: #1e1f22; background: var(--dml-ed); }
 .dml-where { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; color: var(--text-muted); font-size: 12px; cursor: pointer; }
 .dml-where:hover { color: var(--text-link, #00a8fc); text-decoration: underline; }
-.dml-text { color: var(--text-normal); font-size: 15px; line-height: 1.375; white-space: pre-wrap; word-break: break-word; margin-top: 2px; }
+.dml-text { color: var(--text-default, var(--text-normal, #dbdee1)); font-size: 15px; line-height: 1.375; white-space: pre-wrap; word-break: break-word; margin-top: 2px; }
 .dml-atts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .dml-att { display: inline-flex; align-items: center; gap: 6px; max-width: 260px; padding: 4px 9px; border-radius: 6px; background: var(--background-secondary, #2b2d31); border: 1px solid var(--background-modifier-accent, rgba(255,255,255,.06)); color: var(--text-link, #00a8fc); font-size: 13px; text-decoration: none; }
 .dml-att span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1788,7 +1789,7 @@ function UpdateProgress({ onDone }: { onDone?: (ok: boolean) => void; }) {
     return (
         <pre style={{
             maxHeight: 180, overflow: "auto", fontSize: 12, margin: "8px 0 0", padding: 8, borderRadius: 6,
-            background: "var(--background-secondary)", color: "var(--text-normal)", whiteSpace: "pre-wrap"
+            background: "var(--background-secondary)", color: "var(--text-default, var(--text-normal, #dbdee1))", whiteSpace: "pre-wrap"
         }}>
             {st.lines.slice(-40).join("\n") || "…"}
         </pre>

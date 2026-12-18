@@ -1,5 +1,9 @@
 # DMLogger – tr
 
+## 1.6.3
+
+- Vencord: DMLogger panelindeki düzenleme metni yeniden okunuyor – yeni Discord bu pencerede metin rengi vermiyor, metin siyah çıkıyordu. Panel ve düzenleme kutusu artık Discord'un metin rengini (yeni adıyla da) ve açık bir yedek rengi kullanıyor.
+
 ## 1.6.2
 
 - Discord Phoenix: düzenleme kutusu Vencord'a daha yakın – solda bir çubuk, metin normal renginde, sadece değişen kelimeler öne çıkar: arka planlı bir kutuda kalın. (Phoenix bir satırın tamamını tek renge boyar, tek kelimeye ayrı renk verilemez.)

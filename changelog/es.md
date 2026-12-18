@@ -1,5 +1,9 @@
 # DMLogger – es
 
+## 1.6.3
+
+- Vencord: el texto de las ediciones en el panel de DMLogger vuelve a leerse: el Discord más nuevo no pone color de texto en esa ventana y salía negro. El panel y el recuadro de edición usan ahora el color de texto de Discord (también con su nombre nuevo), con uno claro de reserva.
+
 ## 1.6.2
 
 - Discord Phoenix: el cuadro de edición se parece más al de Vencord: una barra a la izquierda, el texto en su color normal y solo destacan las palabras cambiadas, en negrita dentro de un recuadro con fondo. (Phoenix colorea toda la línea de un color, así que una palabra sola no puede tener color propio.)

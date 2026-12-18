@@ -2,6 +2,10 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.6.3
+
+- Vencord: the text of edits in the DMLogger panel is readable again – newer Discord sets no text colour in that window, so it came out black. The panel and the edit box now use Discord's text colour (also under its new name), with a light fallback.
+
 ## 1.6.2
 
 - Discord Phoenix: the edit box under a message is closer to Vencord's – a bar on its left, the text in its normal color and only the changed words stand out, bold in a box with a background. (Phoenix colors a whole line in one color, so a single word can't get its own color.)

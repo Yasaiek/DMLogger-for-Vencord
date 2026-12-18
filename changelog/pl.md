@@ -1,5 +1,9 @@
 # DMLogger – pl
 
+## 1.6.3
+
+- Vencord: tekst edycji w panelu DMLoggera znów jest czytelny – nowszy Discord nie ustawia w tym oknie koloru tekstu, więc wychodził czarny. Panel i ramka edycji biorą teraz kolor tekstu Discorda (także pod jego nową nazwą), z jasnym zapasowym.
+
 ## 1.6.2
 
 - Discord Phoenix: ramka edycji pod wiadomością bliżej Vencorda – pasek z lewej, tekst w zwykłym kolorze, a wyróżniają się tylko zmienione słowa: pogrubione, w ramce z tłem. (Phoenix koloruje całą linijkę jednym kolorem, więc pojedyncze słowo nie dostanie własnego koloru.)

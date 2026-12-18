@@ -131,7 +131,7 @@ use crate::{
    },
 };
 
-pub const VERSION: &str = "1.6.2";
+pub const VERSION: &str = "1.6.3";
 const CACHE_MAX: usize = 20_000;
 
 // tags: fixed ones below 100, the log page's own from 1000 (page.rs)
@@ -953,7 +953,7 @@ struct DmLogger;
 #[sunbird_sdk::plugin(
    grants: [rewrite, discord_write],
    description: "DMLogger: keeps deleted and edited messages from your DMs – in the chat and in a log with avatars",
-   version: "1.6.2",
+   version: "1.6.3",
    author: "Yasaiek",
 )]
 impl Plugin for DmLogger {
