@@ -117,7 +117,7 @@
  "site.bug": "Signaler un bug",
  "site.mockNote": "Voilà à quoi ça ressemble dans Discord 👀 – le vrai look et les vrais textes du plugin. Clique sur « voir les versions complètes » ou sur l'icône 📄 près de la zone de saisie.",
  "site.looksT": "🎨 Ton style",
- "site.looksD": "6 thèmes, 4 façons d'afficher les modifications, 4 styles pour les supprimés et des animations désactivables – tout dans les réglages du plugin. Clique, l'aperçu change en direct.",
+ "site.looksD": "7 thèmes, 4 façons d'afficher les modifications, 4 styles pour les supprimés et des animations désactivables – tout dans les réglages du plugin. Clique, l'aperçu change en direct.",
  "site.lkTheme": "Les couleurs de tout ce qu'ajoute DMLogger : mentions, encadrés de modification, mots marqués.",
  "site.lkEdit": "Ce que tu vois sur un message modifié : un encadré AVANT / APRÈS, les changements dans le texte, une petite pastille ou juste l'ancien texte.",
  "site.lkDel": "Comment un message supprimé reste dans le chat : avec une mention, en couleur, barré ou estompé.",

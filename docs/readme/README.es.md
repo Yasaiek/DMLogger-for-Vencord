@@ -44,9 +44,9 @@ En Phoenix las ediciones aparecen como líneas bajo el mensaje con los colores d
 
 ## 🎨 Tu estilo
 
-6 temas, 4 formas de mostrar ediciones, 4 estilos para borrados y animaciones que puedes apagar – todo en los ajustes del plugin. Haz clic, la vista previa cambia al instante.
+7 temas, 4 formas de mostrar ediciones, 4 estilos para borrados y animaciones que puedes apagar – todo en los ajustes del plugin. Haz clic, la vista previa cambia al instante.
 
-<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (predeterminado)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – neón, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastel, brillitos</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – verde sobre negro</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – rosa y cian</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – sin colores</sub></td></tr></table>
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (predeterminado)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – neón, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastel, brillitos</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – verde sobre negro</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – rosa y cian</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – sin colores</sub></td></tr><tr><td align="center"><img src="../img/themes/xmas.png" width="300"><br><sub>🎄 Navidad – nieve, luces y Papá Noel</sub></td></tr></table>
 
 - **Cómo se ven las ediciones:** Cuadro bajo el mensaje · En el mensaje (cambios marcados en el texto) · Compacto – una etiqueta, clic para abrir · Minimal – solo el texto antiguo en gris
 - **Cómo se ven los borrados:** Etiqueta roja · Texto rojo · Tachado · Atenuado

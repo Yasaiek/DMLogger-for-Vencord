@@ -2,6 +2,12 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.7.0
+
+- New style: 🎄 Christmas. Edit boxes get falling snow, fairy lights, a candy-cane edge and snowdrifts, the label of a deleted message a snowcap and Santa. With animations set to Fun, the lights run, the label swings and Santa's sleigh flies across the box. Pick it in the plugin's settings under Theme; Animations: Off keeps it still.
+- Discord Phoenix gets the same style's colors.
+- With "reduce motion" switched on in the system, no style moves any more.
+
 ## 1.6.3
 
 - Vencord: the text of edits in the DMLogger panel is readable again – newer Discord sets no text colour in that window, so it came out black. The panel and the edit box now use Discord's text colour (also under its new name), with a light fallback.

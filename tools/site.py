@@ -103,9 +103,9 @@ for code, name in LANGS:
     P = pi[code]
     th = "docs/img/themes/" if code == "en" else "../img/themes/"
     md.append("\n## %s\n\n%s\n" % (d["site.looksT"], d["site.looksD"]))
-    names = ["discord", "cyber", "anime", "terminal", "vapor", "minimal"]
+    names = ["discord", "cyber", "anime", "terminal", "vapor", "minimal", "xmas"]
     cells = ['<td align="center"><img src="%s%s.png" width="300"><br><sub>%s</sub></td>' % (th, n, P["th_" + n]) for n in names]
-    md.append("<table><tr>" + "".join(cells[:3]) + "</tr><tr>" + "".join(cells[3:]) + "</tr></table>\n")
+    md.append("<table><tr>" + "".join(cells[:3]) + "</tr><tr>" + "".join(cells[3:6]) + "</tr><tr>" + "".join(cells[6:]) + "</tr></table>\n")
     md.append("- **%s:** %s" % (P["sLayout"], " · ".join(P["ly_" + x] for x in ("below", "inline", "compact", "minimal"))))
     md.append("- **%s:** %s" % (P["sDelLayout"], " · ".join(P["dl_" + x] for x in ("badge", "tint", "strike", "faded"))))
     md.append("- **%s:** %s\n" % (P["sAnim"], " · ".join(P["an_" + x] for x in ("off", "subtle", "fun"))))

@@ -44,9 +44,9 @@ In Phoenix le modifiche appaiono come righe sotto il messaggio nei colori del tu
 
 ## 🎨 Il tuo stile
 
-6 temi, 4 modi di mostrare le modifiche, 4 stili per gli eliminati e animazioni disattivabili – tutto nelle impostazioni del plugin. Clicca, l'anteprima cambia dal vivo.
+7 temi, 4 modi di mostrare le modifiche, 4 stili per gli eliminati e animazioni disattivabili – tutto nelle impostazioni del plugin. Clicca, l'anteprima cambia dal vivo.
 
-<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (predefinito)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – neon, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastello, brillantini</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminale – verde su nero</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – rosa e ciano</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – senza colori</sub></td></tr></table>
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (predefinito)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – neon, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastello, brillantini</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminale – verde su nero</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – rosa e ciano</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – senza colori</sub></td></tr><tr><td align="center"><img src="../img/themes/xmas.png" width="300"><br><sub>🎄 Natale – neve, lucine e Babbo Natale</sub></td></tr></table>
 
 - **Aspetto delle modifiche:** Riquadro sotto il messaggio · Nel messaggio (modifiche segnate nel testo) · Compatto – piccola etichetta, clicca per aprire · Minimal – solo il vecchio testo in grigio
 - **Aspetto degli eliminati:** Etichetta rossa · Testo rosso · Barrato · Sbiadito

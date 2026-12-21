@@ -1,5 +1,11 @@
 # DMLogger – tr
 
+## 1.7.0
+
+- Yeni stil: 🎄 Yılbaşı. Düzenleme kutularına yağan kar, ışıklar, şeker bastonu kenar ve kar yığınları; silinen mesajın etiketine kar başlığı ve Noel Baba geldi. Animasyonlar «Çılgın» iken ışıklar koşar, etiket sallanır ve kızak kutunun içinden uçar. Eklenti ayarlarında Tema altından seçilir; animasyonlar kapalıyken her şey durur.
+- Discord Phoenix bu stilin renklerini aldı.
+- Sistemde hareketi azaltma açıksa artık hiçbir stil hareket etmez.
+
 ## 1.6.3
 
 - Vencord: DMLogger panelindeki düzenleme metni yeniden okunuyor – yeni Discord bu pencerede metin rengi vermiyor, metin siyah çıkıyordu. Panel ve düzenleme kutusu artık Discord'un metin rengini (yeni adıyla da) ve açık bir yedek rengi kullanıyor.

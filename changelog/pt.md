@@ -1,5 +1,11 @@
 # DMLogger – pt
 
+## 1.7.0
+
+- Novo estilo: 🎄 Natal. As caixas de edição ganham neve caindo, luzinhas, uma borda de bengala doce e montes de neve; a etiqueta de uma mensagem apagada ganha uma capa de neve e o Papai Noel. Com as animações «Doidas», as luzes correm, a etiqueta balança e o trenó atravessa a caixa. Escolha nas configurações do plugin, em Tema; sem animações tudo fica parado.
+- O Discord Phoenix recebe as cores deste estilo.
+- Se o sistema pedir menos movimento, nenhum estilo se mexe mais.
+
 ## 1.6.3
 
 - Vencord: o texto das edições no painel do DMLogger voltou a ser legível – o Discord mais novo não define cor de texto nessa janela, e ele saía preto. O painel e a caixa de edição usam agora a cor de texto do Discord (também com o nome novo), com uma cor clara de reserva.

@@ -1,5 +1,11 @@
 # DMLogger – de
 
+## 1.7.0
+
+- Neuer Stil: 🎄 Weihnachten. Die Bearbeitungs-Boxen bekommen fallenden Schnee, eine Lichterkette, einen Zuckerstangen-Rand und Schneewehen, das Etikett gelöschter Nachrichten eine Schneehaube und den Weihnachtsmann. Bei verrückten Animationen laufen die Lichter, das Etikett schaukelt und der Schlitten fliegt durch die Box. Auswahl in den Plugin-Einstellungen unter Design; ohne Animationen bleibt alles still.
+- Discord Phoenix bekommt die Farben dieses Stils.
+- Ist im System „Bewegung reduzieren“ aktiv, bewegt sich kein Stil mehr.
+
 ## 1.6.3
 
 - Vencord: Der Text von Bearbeitungen im DMLogger-Panel ist wieder lesbar – das neuere Discord setzt in diesem Fenster keine Textfarbe, er war schwarz. Panel und Bearbeitungsbox nutzen jetzt Discords Textfarbe (auch unter ihrem neuen Namen) mit hellem Ersatz.

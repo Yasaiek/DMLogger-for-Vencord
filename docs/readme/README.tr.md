@@ -44,9 +44,9 @@ Phoenix'te düzenlemeler mesajın altında temanın renklerinde satırlar olarak
 
 ## 🎨 Senin tarzın
 
-6 tema, düzenlemeler için 4 görünüm, silinenler için 4 stil ve kapatılabilen animasyonlar – hepsi eklenti ayarlarında. Tıkla, önizleme anında değişir.
+7 tema, düzenlemeler için 4 görünüm, silinenler için 4 stil ve kapatılabilen animasyonlar – hepsi eklenti ayarlarında. Tıkla, önizleme anında değişir.
 
-<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (varsayılan)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Siber – neon, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastel, ışıltı</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – siyah üstüne yeşil</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – pembe ve camgöbeği</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – renksiz</sub></td></tr></table>
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (varsayılan)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Siber – neon, glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – pastel, ışıltı</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – siyah üstüne yeşil</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – pembe ve camgöbeği</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – renksiz</sub></td></tr><tr><td align="center"><img src="../img/themes/xmas.png" width="300"><br><sub>🎄 Yılbaşı – kar, ışıklar ve Noel Baba</sub></td></tr></table>
 
 - **Düzenlemeler nasıl görünsün:** Mesajın altında kutu · Mesajın içinde (değişiklikler metinde işaretli) · Kompakt – küçük etiket, açmak için tıkla · Minimal – yalnızca gri eski metin
 - **Silinenler nasıl görünsün:** Kırmızı etiket · Kırmızı metin · Üstü çizili · Soluk

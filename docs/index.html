@@ -201,9 +201,11 @@ footer { padding: 70px 0 40px; text-align: center; color: var(--dim); font-size:
 const LANGS = { en: "English", pl: "Polski", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", pt: "Português", ru: "Русский", uk: "Українська", tr: "Türkçe", ja: "日本語", zh: "简体中文" };
 // style switcher: the plugin's own option names, the preview reloads with the chosen look
 let PI = {}, LOOK = { theme: "discord", edit: "below", del: "badge", anim: "subtle" }, FAST = "1";
+// at Christmas (1 December - 6 January) the preview starts in the Christmas style
+{ const d = new Date(), m = d.getMonth(); if (m === 11 || (m === 0 && d.getDate() <= 6) || /[?&]xmas=1/.test(location.search)) LOOK.theme = "xmas", LOOK.anim = "fun"; }
 // which DMLogger the preview shows: the Vencord plugin or the Phoenix one (Sunbird), drawn with what Sunbird allows
 let CLIENT = "vencord";
-const LOOK_OPTS = [["theme", "sTheme", "th_", ["discord", "cyber", "anime", "terminal", "vapor", "minimal"], "site.lkTheme"], ["edit", "sLayout", "ly_", ["below", "inline", "compact", "minimal"], "site.lkEdit"],
+const LOOK_OPTS = [["theme", "sTheme", "th_", ["discord", "cyber", "anime", "terminal", "vapor", "xmas", "minimal"], "site.lkTheme"], ["edit", "sLayout", "ly_", ["below", "inline", "compact", "minimal"], "site.lkEdit"],
   ["del", "sDelLayout", "dl_", ["badge", "tint", "strike", "faded"], "site.lkDel"], ["anim", "sAnim", "an_", ["off", "subtle", "fun"], "site.lkAnim"]];
 function renderLooks(c) {
   const P = PI[c] || PI.en || {}, E = PI.en || {}, pt = k => P[k] ?? E[k] ?? k;
@@ -219,7 +221,7 @@ function renderLooks(c) {
 }
 // the preview frame loads once per language; a new look goes to it as a message and is drawn at once. A frame that
 // has not said it takes messages (still loading, or an older copy from the browser's cache) is loaded anew instead.
-const MOCK_V = "3";
+const MOCK_V = "4";
 let mockLang = "", mockLive = false;
 addEventListener("message", e => { if (e.data && e.data.mockReady >= 2) mockLive = true; });
 function loadMock(c) {
@@ -295,6 +297,15 @@ fetch("https://api.github.com/repos/Yasaiek/DMLogger-for-Vencord/releases").then
   const go = () => { const p = document.querySelector('#phoenix .phx'); if (!p) return; p.scrollIntoView({ behavior: 'smooth', block: 'center' }); p.classList.remove('pulse'); void p.offsetWidth; p.classList.add('pulse'); };
   document.querySelectorAll('.cta .btn.primary').forEach((b) => b.addEventListener('click', () => setTimeout(go, 700)));
   const n = document.getElementById('nextBtn'); if (n) n.addEventListener('click', (e) => { e.preventDefault(); go(); });
+})();
+</script>
+<script>
+// Christmas, 1 December - 6 January (or ?xmas=1): snow, fairy lights and Santa behind the pointer
+(() => {
+  const d = new Date(), m = d.getMonth();
+  if (m !== 11 && !(m === 0 && d.getDate() <= 6) && !/[?&]xmas=1/.test(location.search)) return;
+  window.FX_SEL = ".card, .shot, .dc, .phx, .sup, .qa";
+  for (const f of ["fx.js", "santa.js"]) { const s = document.createElement("script"); s.src = f; s.async = false; s.dataset.icon = "icon.svg"; document.body.append(s); }
 })();
 </script>
 </body>

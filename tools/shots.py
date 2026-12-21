@@ -38,7 +38,7 @@ for lang in LANGS:
 # theme gallery for the READMEs (English texts, the same pictures for every language)
 os.makedirs("docs/img/themes", exist_ok=True)
 for theme, edit, dl in (("discord", "below", "badge"), ("cyber", "below", "badge"), ("anime", "below", "tint"),
-                        ("terminal", "below", "strike"), ("vapor", "compact", "badge"), ("minimal", "minimal", "faded")):
+                        ("terminal", "below", "strike"), ("vapor", "compact", "badge"), ("minimal", "minimal", "faded"), ("xmas", "below", "badge")):
     out = os.path.abspath("docs/img/themes/%s.png" % theme)
     subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
                     "--window-size=640,440", "--virtual-time-budget=4000", "--screenshot=" + out,

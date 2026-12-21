@@ -1,5 +1,11 @@
 # DMLogger – it
 
+## 1.7.0
+
+- Nuovo stile: 🎄 Natale. I riquadri delle modifiche hanno neve che cade, lucine, un bordo a bastoncino di zucchero e cumuli di neve; l'etichetta di un messaggio eliminato ha un cappuccio di neve e Babbo Natale. Con le animazioni «Pazze» le lucine corrono, l'etichetta dondola e la slitta attraversa il riquadro. Si sceglie nelle impostazioni del plugin, alla voce Tema; senza animazioni resta tutto fermo.
+- Discord Phoenix riceve i colori di questo stile.
+- Se il sistema chiede di ridurre il movimento, nessuno stile si muove più.
+
 ## 1.6.3
 
 - Vencord: il testo delle modifiche nel pannello di DMLogger è di nuovo leggibile – il Discord più recente non imposta un colore del testo in quella finestra, e usciva nero. Pannello e riquadro delle modifiche usano ora il colore del testo di Discord (anche col nuovo nome), con uno chiaro di riserva.

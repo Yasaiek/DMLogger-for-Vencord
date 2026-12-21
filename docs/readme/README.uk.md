@@ -44,9 +44,9 @@ DMLogger — плагін для Vencord, що зберігає видалені
 
 ## 🎨 Твій стиль
 
-6 тем, 4 види правок, 4 стилі видалених і анімації, які можна вимкнути – усе в налаштуваннях плагіна. Поклацай, попередній перегляд змінюється одразу.
+7 тем, 4 види правок, 4 стилі видалених і анімації, які можна вимкнути – усе в налаштуваннях плагіна. Поклацай, попередній перегляд змінюється одразу.
 
-<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (типова)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Кібер – неон, глітч</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Аніме UwU – пастель, блискітки</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Термінал – зелене на чорному</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Вейпорвейв – рожевий і блакитний</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Мінімал – без кольорів</sub></td></tr></table>
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (типова)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Кібер – неон, глітч</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Аніме UwU – пастель, блискітки</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Термінал – зелене на чорному</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Вейпорвейв – рожевий і блакитний</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Мінімал – без кольорів</sub></td></tr><tr><td align="center"><img src="../img/themes/xmas.png" width="300"><br><sub>🎄 Різдво – сніг, гірлянда й Санта</sub></td></tr></table>
 
 - **Як виглядають правки:** Блок під повідомленням · У повідомленні (зміни позначені в тексті) · Компактно – мітка, натисни, щоб відкрити · Мінімально – лише старий текст сірим
 - **Як виглядають видалені:** Червона мітка · Червоний текст · Закреслено · Приглушено

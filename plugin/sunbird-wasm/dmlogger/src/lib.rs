@@ -131,7 +131,7 @@ use crate::{
    },
 };
 
-pub const VERSION: &str = "1.6.3";
+pub const VERSION: &str = "1.7.0";
 const CACHE_MAX: usize = 20_000;
 
 // tags: fixed ones below 100, the log page's own from 1000 (page.rs)
@@ -164,12 +164,13 @@ pub struct Theme {
    pub label: u32,
 }
 
-const THEMES: [(&str, &str, Theme); 6] = [
+const THEMES: [(&str, &str, Theme); 7] = [
    ("discord", "Discord", Theme { del: 0xfff2_3f43, ed: 0xfff0_b232, ins: 0xff23_a55a, label: 0xff94_9ba4 }),
    ("cyber", "Cyber", Theme { del: 0xffff_2bd6, ed: 0xff00_e5ff, ins: 0xff39_ff14, label: 0xff7d_f9ff }),
    ("anime", "Anime UwU", Theme { del: 0xffff_5fa2, ed: 0xffa7_8bfa, ins: 0xff34_d399, label: 0xfff9_a8d4 }),
    ("terminal", "Terminal", Theme { del: 0xffff_5555, ed: 0xff33_ff66, ins: 0xff33_ff66, label: 0xff2f_bf55 }),
    ("vapor", "Vaporwave", Theme { del: 0xffff_71ce, ed: 0xff01_cdfe, ins: 0xff05_ffa1, label: 0xffb9_67ff }),
+   ("xmas", "Christmas", Theme { del: 0xffff_4d5a, ed: 0xffff_cf5c, ins: 0xff4a_de80, label: 0xff9f_d8b8 }),
    ("minimal", "Minimal", Theme { del: 0xff94_9ba4, ed: 0xff94_9ba4, ins: 0xffdb_dee1, label: 0xff94_9ba4 }),
 ];
 pub const FADED: u32 = 0xff6d_6f78;
@@ -201,6 +202,7 @@ fn define_settings(lang: &str) {
       ("anime", w.th_anime),
       ("terminal", w.th_terminal),
       ("vapor", w.th_vapor),
+      ("xmas", w.th_xmas),
       ("minimal", w.th_minimal),
    ];
    let deleted = [("badge", w.dl_badge), ("tint", w.dl_tint), ("strike", w.dl_strike), ("faded", w.dl_faded)];
@@ -953,7 +955,7 @@ struct DmLogger;
 #[sunbird_sdk::plugin(
    grants: [rewrite, discord_write],
    description: "DMLogger: keeps deleted and edited messages from your DMs – in the chat and in a log with avatars",
-   version: "1.6.3",
+   version: "1.7.0",
    author: "Yasaiek",
 )]
 impl Plugin for DmLogger {

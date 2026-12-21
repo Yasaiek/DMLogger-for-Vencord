@@ -18,7 +18,7 @@ SHARED = {
     "s_groups": "logGroups", "ctx_log": "ctxLog", "ctx_stop": "stopLog", "pv_edit": "pvEdit", "pv_del": "pvDel",
     "del": "del", "ed1": "ed1", "edN": "edN", "edit_n": "editN", "latest": "lastE", "before": "before",
     "after": "after", "th_discord": "th_discord", "th_cyber": "th_cyber", "th_anime": "th_anime",
-    "th_terminal": "th_terminal", "th_vapor": "th_vapor", "th_minimal": "th_minimal", "dl_badge": "dl_badge",
+    "th_terminal": "th_terminal", "th_vapor": "th_vapor", "th_xmas": "th_xmas", "th_minimal": "th_minimal", "dl_badge": "dl_badge",
     "dl_tint": "dl_tint", "dl_strike": "dl_strike", "dl_faded": "dl_faded",
 }
 

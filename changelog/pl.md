@@ -1,5 +1,11 @@
 # DMLogger – pl
 
+## 1.7.0
+
+- Nowy styl: 🎄 Święta. Na ramkach edycji pada śnieg, wiszą lampki, z boku jest laska cukrowa, a na dole zaspy; plakietka usuniętej wiadomości ma czapę śniegu i Mikołaja. Przy animacjach „Szalone” lampki biegają, plakietka się buja, a przez ramkę przelatują sanie Mikołaja. Wybierzesz go w ustawieniach pluginu, w polu Motyw; animacje „Wyłączone” zatrzymują ruch.
+- Discord Phoenix dostał kolory tego stylu.
+- Gdy w systemie jest włączone ograniczanie ruchu, żaden styl już się nie rusza.
+
 ## 1.6.3
 
 - Vencord: tekst edycji w panelu DMLoggera znów jest czytelny – nowszy Discord nie ustawia w tym oknie koloru tekstu, więc wychodził czarny. Panel i ramka edycji biorą teraz kolor tekstu Discorda (także pod jego nową nazwą), z jasnym zapasowym.

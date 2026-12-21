@@ -1,5 +1,11 @@
 # DMLogger – fr
 
+## 1.7.0
+
+- Nouveau style : 🎄 Noël. Les cadres de modification ont de la neige qui tombe, une guirlande, un bord en sucre d'orge et des congères ; l'étiquette d'un message supprimé porte un bonnet de neige et le Père Noël. Avec les animations « Folles », la guirlande défile, l'étiquette se balance et le traîneau traverse le cadre. À choisir dans les réglages du plugin, sous Thème ; sans animations, tout reste immobile.
+- Discord Phoenix reçoit les couleurs de ce style.
+- Si le système demande de réduire les animations, plus aucun style ne bouge.
+
 ## 1.6.3
 
 - Vencord : le texte des modifications dans le panneau DMLogger est de nouveau lisible – le Discord récent ne fixe aucune couleur de texte dans cette fenêtre, il sortait en noir. Le panneau et l'encadré de modification prennent la couleur de texte de Discord (aussi sous son nouveau nom), avec une couleur claire de secours.

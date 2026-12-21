@@ -44,9 +44,9 @@ In Phoenix erscheinen Bearbeitungen als Zeilen unter der Nachricht in den Farben
 
 ## 🎨 Dein Stil
 
-6 Designs, 4 Arten für Bearbeitungen, 4 Stile für Gelöschtes und abschaltbare Animationen – alles in den Plugin-Einstellungen. Klick dich durch, die Vorschau ändert sich live.
+7 Designs, 4 Arten für Bearbeitungen, 4 Stile für Gelöschtes und abschaltbare Animationen – alles in den Plugin-Einstellungen. Klick dich durch, die Vorschau ändert sich live.
 
-<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (Standard)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – Neon, Glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – Pastell, Glitzer</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – Grün auf Schwarz</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – Pink & Cyan</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – ohne Farben</sub></td></tr></table>
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (Standard)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Cyber – Neon, Glitch</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Anime UwU – Pastell, Glitzer</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Terminal – Grün auf Schwarz</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Vaporwave – Pink & Cyan</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Minimal – ohne Farben</sub></td></tr><tr><td align="center"><img src="../img/themes/xmas.png" width="300"><br><sub>🎄 Weihnachten – Schnee, Lichterkette und Weihnachtsmann</sub></td></tr></table>
 
 - **Wie Bearbeitungen aussehen:** Kasten unter der Nachricht · In der Nachricht (Änderungen im Text markiert) · Kompakt – kleines Label, zum Öffnen klicken · Minimal – nur der alte Text in Grau
 - **Wie gelöschte aussehen:** Rotes Label · Roter Text · Durchgestrichen · Verblasst

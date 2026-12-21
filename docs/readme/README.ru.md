@@ -44,9 +44,9 @@ DMLogger — плагин для Vencord, который сохраняет уд
 
 ## 🎨 Твой стиль
 
-6 тем, 4 вида правок, 4 стиля удалённых и анимации, которые можно выключить – всё в настройках плагина. Пощёлкай, предпросмотр меняется сразу.
+7 тем, 4 вида правок, 4 стиля удалённых и анимации, которые можно выключить – всё в настройках плагина. Пощёлкай, предпросмотр меняется сразу.
 
-<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (по умолчанию)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Кибер – неон, глитч</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Аниме UwU – пастель, блёстки</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Терминал – зелёный на чёрном</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Вейпорвейв – розовый и голубой</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Минимал – без цветов</sub></td></tr></table>
+<table><tr><td align="center"><img src="../img/themes/discord.png" width="300"><br><sub>🎮 Discord (по умолчанию)</sub></td><td align="center"><img src="../img/themes/cyber.png" width="300"><br><sub>🤖 Кибер – неон, глитч</sub></td><td align="center"><img src="../img/themes/anime.png" width="300"><br><sub>🌸 Аниме UwU – пастель, блёстки</sub></td></tr><tr><td align="center"><img src="../img/themes/terminal.png" width="300"><br><sub>💻 Терминал – зелёный на чёрном</sub></td><td align="center"><img src="../img/themes/vapor.png" width="300"><br><sub>🌴 Вейпорвейв – розовый и голубой</sub></td><td align="center"><img src="../img/themes/minimal.png" width="300"><br><sub>◻ Минимал – без цветов</sub></td></tr><tr><td align="center"><img src="../img/themes/xmas.png" width="300"><br><sub>🎄 Новый год – снег, гирлянда и Дед Мороз</sub></td></tr></table>
 
 - **Как выглядят правки:** Блок под сообщением · В сообщении (изменения отмечены в тексте) · Компактно – метка, нажми, чтобы открыть · Минимально – только старый текст серым
 - **Как выглядят удалённые:** Красная метка · Красный текст · Зачёркнуто · Приглушённо

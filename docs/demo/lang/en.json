@@ -117,7 +117,7 @@
  "site.bug": "Report a bug",
  "site.mockNote": "This is how it looks in Discord 👀 – the plugin's real look and texts. Click “show full versions” or the 📄 icon by the message box.",
  "site.looksT": "🎨 Your style",
- "site.looksD": "6 themes, 4 ways to show edits, 4 ways to show deleted messages and animations you can switch off – all in the plugin's settings. Click around, the preview changes live.",
+ "site.looksD": "7 themes, 4 ways to show edits, 4 ways to show deleted messages and animations you can switch off – all in the plugin's settings. Click around, the preview changes live.",
  "site.lkTheme": "The colors of everything DMLogger adds: labels, edit boxes, the marked words.",
  "site.lkEdit": "What you see at a message someone changed: a box with BEFORE / AFTER, the changes right in the text, a small chip, or just the old text.",
  "site.lkDel": "How a message someone deleted stays in the chat: with a label, in color, struck through or faded.",
