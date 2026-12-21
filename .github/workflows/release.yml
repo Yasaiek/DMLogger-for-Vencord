@@ -110,6 +110,7 @@ jobs:
           # Sunbird's plugin index for this repo (repos.rs in Sunbird): "url" is relative to this file
           index = [{
               "name": "dmlogger",
+              "version": sys.argv[1],
               "description": "Keeps deleted and edited messages from your DMs – in the chat and in a log with avatars",
               "url": "dmlogger.wasm",
               "sha256": sha("dmlogger.wasm"),

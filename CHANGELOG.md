@@ -2,6 +2,11 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.7.1
+
+- Discord Phoenix: ready for Sunbird 0.8.7 and newer Discord builds, which keep Sunbird's plugins in a new folder (Discord-PhoenixData\sunbird). The installer finds it, installs DMLogger there and brings your log and settings over, also from folders Discord has set aside.
+- Uninstalling DMLogger removes it from the set-aside folders too, so Sunbird doesn't bring it back.
+
 ## 1.7.0
 
 - New style: 🎄 Christmas. Edit boxes get falling snow, fairy lights, a candy-cane edge and snowdrifts, the label of a deleted message a snowcap and Santa. With animations set to Fun, the lights run, the label swings and Santa's sleigh flies across the box. Pick it in the plugin's settings under Theme; Animations: Off keeps it still.

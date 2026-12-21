@@ -15,7 +15,7 @@ DMLogger は DM の削除・編集されたメッセージを残す Vencord プ�
 
 > **🔥 Discord Phoenix** – DMLogger は、Rust で作り直された Discord の新アプリ Phoenix でも、プラグインローダー Sunbird 経由で動くようになりました。Sunbird をインストールして一度 Sunbird から Discord を起動し、インストーラーで Discord Phoenix（Sunbird）を選んでください。または Sunbird 用プラグイン（.zip）をダウンロードし、設定 → Sunbird → Plugins → + File で dmlogger.wasm を追加します。削除されたメッセージは赤くチャットに残り、編集されたメッセージには前の内容が表示されます。DMLogger は Sunbird が自動で更新します。
 >
-> ⚠️ Sunbird が 0.8.2 に更新されてから Phoenix で DMLogger が消えた？ 通常の Discord インストールの Phoenix では、Sunbird 0.8.2 はプラグインを新しいフォルダー（Discord\\phoenix\\sunbird）に置き、古いフォルダーを置き去りにしました。Discord を閉じてインストーラー（1.5.7 以降）を一度実行してください。DMLogger を新しいフォルダーに入れ、ログと設定を移します。ほかの Sunbird プラグインやテーマは Sunbird で追加し直す必要があります。
+> ⚠️ Sunbird か Discord の更新後に Phoenix で DMLogger が消えた？ 通常の Discord インストールの Phoenix では、Sunbird のプラグインフォルダーがこれまでに二度移動しています。Sunbird 0.8.2 で Discord\\phoenix\\sunbird に、新しい Discord では Discord-PhoenixData\\sunbird に（Sunbird 0.8.5 以降）。Discord を閉じてインストーラー（1.7.1 以降）を一度実行してください。DMLogger を正しいフォルダーに入れ、ログと設定を移します。ほかの Sunbird プラグインやテーマが見当たらない場合は、Sunbird で追加し直してください。
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Sunbird 用プラグイン（.zip）</b></a> · <a href="https://sunbird.tools/">Sunbird を入手</a>
 

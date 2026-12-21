@@ -1,5 +1,10 @@
 # DMLogger – tr
 
+## 1.7.1
+
+- Discord Phoenix: Sunbird 0.8.7'ye ve Sunbird eklentilerini yeni bir klasörde (Discord-PhoenixData\sunbird) tutan yeni Discord sürümlerine hazır. Yükleyici bu klasörü bulur, DMLogger'ı oraya kurar, günlüğünü ve ayarlarını taşır; Discord'un kenara ayırdığı klasörlerden de.
+- Kaldırma işlemi DMLogger'ı kenara ayrılan klasörlerden de siler, böylece Sunbird onu geri getirmez.
+
 ## 1.7.0
 
 - Yeni stil: 🎄 Yılbaşı. Düzenleme kutularına yağan kar, ışıklar, şeker bastonu kenar ve kar yığınları; silinen mesajın etiketine kar başlığı ve Noel Baba geldi. Animasyonlar «Çılgın» iken ışıklar koşar, etiket sallanır ve kızak kutunun içinden uçar. Eklenti ayarlarında Tema altından seçilir; animasyonlar kapalıyken her şey durur.

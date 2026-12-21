@@ -15,7 +15,7 @@ DMLogger — плагін для Vencord, що зберігає видалені
 
 > **🔥 Discord Phoenix** – DMLogger тепер працює в Phoenix — новому застосунку Discord на Rust — через Sunbird, завантажувач плагінів для нього. Встановіть Sunbird і один раз запустіть через нього Discord, потім запустіть інсталятор і виберіть Discord Phoenix (Sunbird). Або завантажте плагін для Sunbird (.zip) і додайте dmlogger.wasm у Налаштування → Sunbird → Plugins → + File. Видалені повідомлення лишаються в чаті червоним, у змінених видно попередній текст, а Sunbird сам оновлює DMLogger.
 >
-> ⚠️ DMLogger зник із Phoenix після оновлення Sunbird до 0.8.2? Для Phoenix зі звичайної установки Discord Sunbird 0.8.2 тримає плагіни в новій теці (Discord\\phoenix\\sunbird), а стару покинув. Закрий Discord і один раз запусти інсталятор (1.5.7 або новіший): він покладе DMLogger у нову теку й перенесе твій журнал і налаштування. Інші плагіни й теми Sunbird доведеться додати в Sunbird знову.
+> ⚠️ DMLogger зник із Phoenix після оновлення Sunbird або Discord? Для Phoenix зі звичайної установки Discord тека плагінів Sunbird переїжджала вже двічі: до Discord\\phoenix\\sunbird (Sunbird 0.8.2), а з новішими версіями Discord — до Discord-PhoenixData\\sunbird (Sunbird 0.8.5 або новіший). Закрий Discord і один раз запусти інсталятор (1.7.1 або новіший): він покладе DMLogger у потрібну теку й перенесе твій журнал і налаштування. Якщо бракує інших плагінів чи тем Sunbird, додай їх у Sunbird знову.
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Плагін для Sunbird (.zip)</b></a> · <a href="https://sunbird.tools/">Завантажити Sunbird</a>
 

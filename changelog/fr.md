@@ -1,5 +1,10 @@
 # DMLogger – fr
 
+## 1.7.1
+
+- Discord Phoenix : prêt pour Sunbird 0.8.7 et les versions récentes de Discord, qui gardent les plugins de Sunbird dans un nouveau dossier (Discord-PhoenixData\sunbird). L'installateur le trouve, y installe DMLogger et reprend ton journal et tes réglages, y compris depuis les dossiers mis de côté par Discord.
+- La désinstallation retire aussi DMLogger des dossiers mis de côté, donc Sunbird ne le fait plus revenir.
+
 ## 1.7.0
 
 - Nouveau style : 🎄 Noël. Les cadres de modification ont de la neige qui tombe, une guirlande, un bord en sucre d'orge et des congères ; l'étiquette d'un message supprimé porte un bonnet de neige et le Père Noël. Avec les animations « Folles », la guirlande défile, l'étiquette se balance et le traîneau traverse le cadre. À choisir dans les réglages du plugin, sous Thème ; sans animations, tout reste immobile.

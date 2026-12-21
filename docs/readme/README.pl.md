@@ -15,7 +15,7 @@ DMLogger to plugin do Vencorda, który zatrzymuje usunięte i edytowane wiadomo�
 
 > **🔥 Discord Feniks (Phoenix)** – DMLogger działa już w Feniksie (Phoenix) – nowej aplikacji Discorda przepisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda i raz uruchom przez niego Discorda, potem odpal instalator i wybierz Discord Phoenix (Sunbird). Albo pobierz wtyczkę do Sunbirda (.zip) i dodaj dmlogger.wasm w Ustawienia → Sunbird → Plugins → + File. Usunięte wiadomości zostają na czacie na czerwono, przy edytowanych widać poprzednią treść, a Sunbird sam aktualizuje DMLoggera.
 >
-> ⚠️ DMLogger zniknął z Phoenixa po aktualizacji Sunbirda do 0.8.2? Dla Phoenixa ze zwykłej instalacji Discorda Sunbird 0.8.2 trzyma pluginy w nowym folderze (Discord\\phoenix\\sunbird), a stary zostawił. Zamknij Discorda i raz uruchom instalator (1.5.7 lub nowszy): wrzuci DMLoggera do nowego folderu i przeniesie Twój log i ustawienia. Inne pluginy i motywy Sunbirda trzeba dodać w Sunbirdzie jeszcze raz.
+> ⚠️ DMLogger zniknął z Phoenixa po aktualizacji Sunbirda albo Discorda? Dla Phoenixa ze zwykłej instalacji Discorda folder pluginów Sunbirda przeniósł się już dwa razy: do Discord\\phoenix\\sunbird (Sunbird 0.8.2), a w nowszych wersjach Discorda do Discord-PhoenixData\\sunbird (Sunbird 0.8.5 lub nowszy). Zamknij Discorda i raz uruchom instalator (1.7.1 lub nowszy): wrzuci DMLoggera do właściwego folderu i przeniesie Twój log i ustawienia. Jeśli brakuje innych pluginów albo motywów Sunbirda, dodaj je w Sunbirdzie jeszcze raz.
 >
 > <a href="https://github.com/Yasaiek/DMLogger-for-Vencord/releases/latest/download/dmlogger-sunbird.zip"><b>⬇ Wtyczka do Sunbirda (.zip)</b></a> · <a href="https://sunbird.tools/">Pobierz Sunbirda</a>
 
