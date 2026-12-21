@@ -1,5 +1,10 @@
 # DMLogger – de
 
+## 1.7.2
+
+- Weihnachtsstil: Der Weihnachtsmann wird am Rand der Bearbeitungsbox nicht mehr abgeschnitten. Er fliegt flüssig über ihre ganze Breite, egal wie breit sie ist, und verblasst vor dem Rand.
+- Weihnachtsstil: ein neues Etikett für gelöschte Nachrichten. Der Schnee liegt auf der Kante und verdeckt den Text nicht mehr, an der Ecke hängt eine Weihnachtsmütze, und es schaukelt sanfter.
+
 ## 1.7.1
 
 - Discord Phoenix: bereit für Sunbird 0.8.7 und neuere Discord-Versionen, die Sunbirds Plugins in einem neuen Ordner ablegen (Discord-PhoenixData\sunbird). Der Installer findet ihn, installiert DMLogger dort und übernimmt dein Log und deine Einstellungen, auch aus Ordnern, die Discord beiseitegelegt hat.

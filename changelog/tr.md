@@ -1,5 +1,10 @@
 # DMLogger – tr
 
+## 1.7.2
+
+- Noel stili: Noel Baba artık düzenleme kutusunun kenarında kesilmiyor. Kutu ne kadar geniş olursa olsun baştan sona akıcı şekilde uçuyor ve kenara varmadan yavaşça kayboluyor.
+- Noel stili: silinen mesajlar için yeni etiket. Kar kenarın üstünde duruyor ve yazıyı kapatmıyor, köşede bir Noel Baba şapkası asılı ve sallanma daha yumuşak.
+
 ## 1.7.1
 
 - Discord Phoenix: Sunbird 0.8.7'ye ve Sunbird eklentilerini yeni bir klasörde (Discord-PhoenixData\sunbird) tutan yeni Discord sürümlerine hazır. Yükleyici bu klasörü bulur, DMLogger'ı oraya kurar, günlüğünü ve ayarlarını taşır; Discord'un kenara ayırdığı klasörlerden de.

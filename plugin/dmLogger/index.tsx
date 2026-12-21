@@ -40,7 +40,7 @@ type ModalProps = { transitionState: any; onClose: () => void; };
 const Native = VencordNative.pluginHelpers.DMLogger as PluginNative<typeof import("./native")>;
 
 /** Wersja pluginu — wydanie na GitHubie powstaje, gdy ta liczba wzrośnie. */
-export const PLUGIN_VERSION = "1.7.1";
+export const PLUGIN_VERSION = "1.7.2";
 const REPO_URL = "https://github.com/Yasaiek/DMLogger-for-Vencord";
 
 // ---------- języki (12, jak instalator) ----------
@@ -849,9 +849,11 @@ const THEME_CSS = `
 .dml-t-terminal .dml-badge::before { content: "["; } .dml-t-terminal .dml-badge::after { content: "]_"; }
 .dml-t-vapor .dml-badge { background: linear-gradient(90deg, #ff71ce, #b967ff, #01cdfe); letter-spacing: .08em; }
 /* święta: czapa śniegu na plakietce, lampki, śnieg i laska cukrowa na ramce, w "szalonych" przelatuje Mikołaj */
-.dml-t-xmas .dml-badge { position: relative; margin-top: 7px; border-radius: 7px; background: linear-gradient(180deg, #e8333f, #a8142a); box-shadow: 0 2px 10px rgba(232,51,63,.35); transform-origin: 50% 0; }
-.dml-t-xmas .dml-badge::before { content: ""; position: absolute; left: 3px; right: 3px; top: -4px; height: 7px; border-radius: 5px 5px 3px 3px; background: radial-gradient(ellipse 7px 5px at 50% 40%, #fff 92%, transparent) 0 0 / 11px 7px repeat-x; pointer-events: none; }
-.dml-t-xmas .dml-badge::after { content: " 🎅"; }
+.dml-t-xmas .dml-badge { position: relative; margin: 12px 8px 2px 0; padding: 4px 14px 2px 10px; border-radius: 8px; line-height: 17px; background: linear-gradient(180deg, #dc3340, #a51a30); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 2px 7px rgba(0,0,0,.28); text-shadow: 0 1px 1px rgba(70,0,12,.45); transform-origin: 50% 0; }
+.dml-t-xmas .dml-badge.sm { padding: 4px 10px 2px 7px; opacity: 1; }
+.dml-t-xmas .dml-badge::before { content: ""; position: absolute; left: 2px; right: 2px; top: -4px; height: 9px; border-radius: 5px 5px 4px 4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='9' viewBox='0 0 52 9'%3E%3Cpath d='M0 3.2C4 1 8 1 12 2.4 17 .2 23 .2 28 2.2 33 .6 38 1 42 2.6 46 1.6 49 2 52 3.2V6C49 6 48.500 5.600 46 5.600 43.500 5.600 43.500 8 41.500 8 39.500 8 39.500 5.800 37 5.800 30 5.800 28 6.400 23 6.200 20.500 6.100 20.500 7.200 18.700 7.200 17 7.200 17 5.800 14.500 5.800 8 5.800 4 6 0 6Z' fill='%23fff'/%3E%3Cpath d='M0 6C4 6 8 5.800 14.500 5.800 17 5.800 17 7.200 18.700 7.200 20.500 7.200 20.500 6.100 23 6.200 28 6.400 30 5.800 37 5.800 39.500 5.800 39.500 8 41.500 8 43.500 8 43.500 5.600 46 5.600 48.500 5.600 49 6 52 6' fill='none' stroke='%23cfe0f2' stroke-width='.700'/%3E%3C/svg%3E") 0 0 repeat-x; pointer-events: none; }
+.dml-t-xmas .dml-badge::after { content: ""; position: absolute; right: -9px; top: -12px; width: 24px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'%3E%3Cpath d='M3.500 14.500C4 7 8.500 2.500 13 2.500 17.500 2.500 20.500 6 21 10.500L18.200 11C17.800 9.200 17 8 15.800 7.600 17 9.800 17.500 12 17.500 14.500Z' fill='%23f0444f' stroke='%238f1226' stroke-width='.600'/%3E%3Cpath d='M12.500 4C9.500 5.500 7.500 9 7.200 13.500' fill='none' stroke='%23fff' stroke-opacity='.28' stroke-width='1.200' stroke-linecap='round'/%3E%3Crect x='1.200' y='12.800' width='18.600' height='5.600' rx='2.800' fill='%23fff' stroke='%23c9d8ea' stroke-width='.600'/%3E%3Ccircle cx='20' cy='12' r='2.700' fill='%23fff' stroke='%23c9d8ea' stroke-width='.600'/%3E%3C/svg%3E") no-repeat; transform: rotate(16deg); pointer-events: none; }
+.dml-t-xmas .dml-badge.sm::after { right: -12px; top: -13px; transform: rotate(16deg) scale(.8); }
 .dml-t-minimal .dml-badge { background: transparent; color: var(--text-muted, #949ba4); border: 1px solid var(--background-modifier-accent, rgba(255,255,255,.15)); font-weight: 600; }
 .dml-c-tint { color: var(--dml-del) !important; }
 .dml-c-strike { text-decoration: line-through; text-decoration-color: var(--dml-del); text-decoration-thickness: 2px; opacity: .75; }
@@ -910,8 +912,9 @@ const THEME_CSS = `
 @keyframes dml-blink { 50% { opacity: 0; } }
 @keyframes dml-snow { to { transform: translateY(90px); } }
 @keyframes dml-chase { to { transform: translateX(-96px); } }
-@keyframes dml-jingle { 0%, 60%, 100% { transform: rotate(0); } 66% { transform: rotate(-5deg); } 74% { transform: rotate(4deg); } 82% { transform: rotate(-3deg); } 90% { transform: rotate(2deg); } }
-@keyframes dml-sleigh { 0% { transform: translate(0, 10px) rotate(-5deg); } 25% { transform: translate(430px, -4px) rotate(3deg); } 50%, 100% { transform: translate(860px, 6px) rotate(-2deg); } }
+@keyframes dml-jingle { 0%, 60%, 100% { transform: rotate(0); } 66% { transform: rotate(-2deg); } 74% { transform: rotate(1.6deg); } 82% { transform: rotate(-1.1deg); } 90% { transform: rotate(.6deg); } }
+@keyframes dml-sleigh { 0% { translate: 8px 0; opacity: 0; } 6%, 47% { opacity: 1; } 55%, 100% { translate: calc(100% - 104px) 0; opacity: 0; } }
+@keyframes dml-ride { from { transform: translateY(7px) rotate(-3deg); } to { transform: translateY(0) rotate(3deg); } }
 @keyframes dml-spin { to { transform: rotate(360deg); } }
 @keyframes dml-hue { to { filter: hue-rotate(360deg); } }
 .dml-an-subtle .dml-ebox, .dml-an-subtle .dml-chip, .dml-an-subtle .dml-min, .dml-an-subtle .dml-inl,
@@ -928,7 +931,7 @@ const THEME_CSS = `
 .dml-an-fun.dml-t-xmas .dml-ebox::before { animation: dml-snow 6s linear infinite; }
 .dml-an-fun.dml-t-xmas .dml-ebox::after, .dml-an-fun.dml-t-xmas.dml-wrap::after { animation: dml-chase 3.2s steps(4) infinite; }
 .dml-an-fun.dml-t-xmas .dml-badge { animation: dml-pop .45s cubic-bezier(.3,1.8,.5,1) both, dml-jingle 3.4s .6s ease-in-out infinite; }
-.dml-an-fun.dml-t-xmas .dml-h::before { content: ""; position: absolute; z-index: -1; left: -100px; top: 12px; width: 96px; height: 30px; background: var(--dml-sleigh) no-repeat; animation: dml-sleigh 11s .8s linear infinite; pointer-events: none; }
+.dml-an-fun.dml-t-xmas .dml-h::before { content: ""; position: absolute; z-index: -1; left: 0; top: 12px; width: 100%; height: 30px; background: var(--dml-sleigh) no-repeat; transform-origin: 48px 15px; opacity: 0; animation: dml-sleigh 11s .8s linear infinite, dml-ride 1.9s ease-in-out infinite alternate; pointer-events: none; }
 .dml-an-fun.dml-t-xmas .dml-h::after { animation: dml-twinkle 1.4s ease-in-out infinite; }
 .dml-an-fun.dml-t-xmas .dml-min::before { animation: dml-spin 5s linear infinite; }
 .dml-an-off *, .dml-an-off { animation: none !important; transition: none !important; }

@@ -1,5 +1,10 @@
 # DMLogger – pt
 
+## 1.7.2
+
+- Estilo de Natal: o Papai Noel não é mais cortado na borda da caixa de edição. Ele atravessa suavemente toda a largura, seja qual for, e some aos poucos antes da borda.
+- Estilo de Natal: nova etiqueta para mensagens apagadas. A neve fica na borda sem cobrir o texto, um gorro de Papai Noel fica pendurado no canto e o balanço é mais suave.
+
 ## 1.7.1
 
 - Discord Phoenix: pronto para o Sunbird 0.8.7 e as versões mais novas do Discord, que guardam os plugins do Sunbird numa pasta nova (Discord-PhoenixData\sunbird). O instalador encontra essa pasta, instala o DMLogger nela e traz seu registro e suas configurações, também das pastas que o Discord separou.

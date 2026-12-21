@@ -1,5 +1,10 @@
 # DMLogger – pl
 
+## 1.7.2
+
+- Styl świąteczny: krawędź ramki edycji już nie przycina Mikołaja. Leci płynnie przez całą jej szerokość, niezależnie od rozmiaru, i znika łagodnie przed krawędzią.
+- Styl świąteczny: nowa etykieta usuniętych wiadomości. Śnieg leży na jej krawędzi i nie zasłania napisu, na rogu wisi czapka Mikołaja, a kołysanie jest delikatniejsze.
+
 ## 1.7.1
 
 - Discord Phoenix: gotowe na Sunbirda 0.8.7 i nowsze wersje Discorda, które trzymają pluginy Sunbirda w nowym folderze (Discord-PhoenixData\sunbird). Instalator go znajduje, instaluje tam DMLoggera i przenosi Twój log i ustawienia, także z folderów odłożonych przez Discorda.

@@ -1,5 +1,10 @@
 # DMLogger – fr
 
+## 1.7.2
+
+- Style de Noël : le père Noël n'est plus coupé au bord du cadre de modification. Il traverse toute sa largeur en douceur, quelle que soit sa taille, et s'estompe avant le bord.
+- Style de Noël : une nouvelle étiquette pour les messages supprimés. La neige repose sur le bord sans cacher le texte, un bonnet de Noël est accroché au coin et le balancement est plus doux.
+
 ## 1.7.1
 
 - Discord Phoenix : prêt pour Sunbird 0.8.7 et les versions récentes de Discord, qui gardent les plugins de Sunbird dans un nouveau dossier (Discord-PhoenixData\sunbird). L'installateur le trouve, y installe DMLogger et reprend ton journal et tes réglages, y compris depuis les dossiers mis de côté par Discord.

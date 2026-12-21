@@ -1,5 +1,10 @@
 # DMLogger – it
 
+## 1.7.2
+
+- Stile natalizio: Babbo Natale non viene più tagliato al bordo del riquadro di modifica. Lo attraversa fluido per tutta la larghezza, qualunque sia, e svanisce prima del bordo.
+- Stile natalizio: nuova etichetta per i messaggi eliminati. La neve sta sul bordo senza coprire il testo, all'angolo c'è un cappello di Babbo Natale e l'oscillazione è più dolce.
+
 ## 1.7.1
 
 - Discord Phoenix: pronto per Sunbird 0.8.7 e le versioni più recenti di Discord, che tengono i plugin di Sunbird in una nuova cartella (Discord-PhoenixData\sunbird). L'installer la trova, ci installa DMLogger e porta il tuo registro e le tue impostazioni, anche dalle cartelle messe da parte da Discord.

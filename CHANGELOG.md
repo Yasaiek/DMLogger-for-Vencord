@@ -2,6 +2,11 @@
 
 <!-- Translations of each version for the update window: changelog/<lang>.md (same "## x.y.z" headings). -->
 
+## 1.7.2
+
+- Christmas style: Santa is no longer cut off at the edge of the edit box. He flies smoothly across its whole width, however wide it is, and fades out before the edge.
+- Christmas style: a new label for deleted messages. The snow lies on its edge instead of covering the text, a Santa hat hangs on the corner, and it sways more gently.
+
 ## 1.7.1
 
 - Discord Phoenix: ready for Sunbird 0.8.7 and newer Discord builds, which keep Sunbird's plugins in a new folder (Discord-PhoenixData\sunbird). The installer finds it, installs DMLogger there and brings your log and settings over, also from folders Discord has set aside.
